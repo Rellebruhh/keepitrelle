@@ -1,7 +1,3 @@
-// TODO: Replace remaining placeholder fields (email, resumeUrl, and exact years/dates)
-// with your preferred public details. Drop additional photos into `public/images/`
-// and set each `src` from `null` to its public path.
-
 export interface NavItem {
   label: string;
   href: "/" | "/projects" | "/experience" | "/contact";
@@ -33,16 +29,9 @@ export interface Discipline {
   focusAreas: string[];
 }
 
-export interface QuickStat {
-  label: string;
-  value: string;
-  detail: string;
-}
-
 export interface ImageSlot {
   src: string | null;
   alt: string;
-  placeholderHint: string;
   caption?: string;
 }
 
@@ -63,7 +52,6 @@ export interface SiteConfig {
   resumeUrl: string | null;
   portrait: ImageSlot;
   bioParagraphs: string[];
-  quickStats: QuickStat[];
   disciplines: Discipline[];
   socialLinks: SocialLink[];
   navItems: NavItem[];
@@ -77,9 +65,9 @@ export const siteConfig: SiteConfig = {
   headlinePrefix: "From the",
   headlineAccent: "embers.",
   tagline:
-    "Freelancing engineer and developer studying BS Physics at UP Diliman — exploring AI quantization, parallel programming, and statistical mechanics while shipping resilient systems.",
+    "I’m a freelance engineer and developer studying physics at UP Diliman. I build software and explore how to run AI models on smaller devices.",
   availability: {
-    label: "Open for freelance & collabs",
+    label: "Available for work",
     active: true,
   },
   location: "Philippines",
@@ -91,33 +79,10 @@ export const siteConfig: SiteConfig = {
   portrait: {
     src: "/images/profile/portrait.jpg",
     alt: "Portrait of Jonrelle Gabrinao",
-    placeholderHint: "/images/profile/portrait.jpg",
   },
   bioParagraphs: [
-    "I'm Jonrelle Gabrinao, a freelancing engineer and developer, BS Physics student at the University of the Philippines Diliman, Fellow at the UP Data Science Society, Academic Affairs Member of the UP Physics Association, and AI & Automation intern / Learning Development Mentee at NYHA Robotics by Sentience Solutions Inc.",
-    "Right now my curiosity pulls toward three connected threads: compressing neural networks without losing rigor, writing parallel code that respects hardware, and grounding intuition in statistical mechanics — shipping open-source and client work along the way.",
-  ],
-  quickStats: [
-    {
-      label: "Research Papers",
-      value: "05",
-      detail: "Readable PDFs attached on /projects",
-    },
-    {
-      label: "Ongoing Research",
-      value: "01",
-      detail: "ShrinkItDown (in progress)",
-    },
-    {
-      label: "Open-Source Repos",
-      value: "05",
-      detail: "ML, Rust, edge AI & web builds",
-    },
-    {
-      label: "Fields of Interest",
-      value: "03",
-      detail: "Quantization, parallel & stat mech",
-    },
+    "I’m Jonrelle, a Freelance Engineer & Developer and BS Physics student at the University of the Philippines Diliman. My work ranges from web apps to sensors that run machine learning models.",
+    "The question I keep coming back to is how much you can do with limited resources. That’s what draws me to smaller neural networks, parallel programming and the physics of complex systems.",
   ],
   disciplines: [
     {
@@ -125,15 +90,15 @@ export const siteConfig: SiteConfig = {
       roman: "I",
       title: "AI Quantization",
       description:
-        "Investigating lower-precision representations, compression trade-offs, and efficient edge deployment so capable models run cleanly under tight memory and compute budgets.",
+        "How much memory can a model save before its predictions start to change? I study how lower precision affects accuracy on small devices.",
       focusAreas: ["Model Compression", "Edge Inference", "Calibration"],
     },
     {
       id: "parallel-computing",
       roman: "II",
-      title: "Parallel Programming & Computing",
+      title: "Parallel Computing",
       description:
-        "Thinking close to hardware across concurrency, throughput, and systems-level performance — building tools in Rust, Python, and C/C++ that stay fast and predictable.",
+        "I write C++, Rust and Python to explore which parts of a program can run at the same time and where the hardware starts to limit performance.",
       focusAreas: ["Concurrency", "Systems in Rust", "Compute Efficiency"],
     },
     {
@@ -141,8 +106,12 @@ export const siteConfig: SiteConfig = {
       roman: "III",
       title: "Statistical Mechanics",
       description:
-        "Drawing from BS Physics foundations to study energy landscapes, emergent behavior, probabilistic modeling, and the mathematical structure behind complex systems.",
-      focusAreas: ["Stochastic Systems", "Mathematical Modeling", "Physics × ML"],
+        "I’m interested in how the interactions of many small parts give rise to patterns we can measure across a whole system.",
+      focusAreas: [
+        "Stochastic Systems",
+        "Mathematical Modeling",
+        "Physics × ML",
+      ],
     },
   ],
   socialLinks: [
@@ -151,7 +120,8 @@ export const siteConfig: SiteConfig = {
       label: "GitHub",
       handle: "@Rellebruhh",
       href: "https://github.com/Rellebruhh",
-      description: "Open-source repositories, edge AI builds, and systems experiments.",
+      description:
+        "Open-source repositories, edge AI builds, and systems experiments.",
       platform: "github",
     },
     {
@@ -193,6 +163,5 @@ export const siteConfig: SiteConfig = {
     { label: "Experience", href: "/experience", shortLabel: "Experience" },
     { label: "Contact", href: "/contact", shortLabel: "Contact" },
   ],
-  footerNote:
-    "Personal archive of research papers, open-source builds, and quiet experiments — shaped from the embers.",
+  footerNote: "Physics, software and the things I build in between.",
 };

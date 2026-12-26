@@ -1,12 +1,8 @@
-// Verified from your attached LinkedIn Profile.pdf, resume PDF, GitHub profile,
-// and research papers. Drop photos into `public/images/experience/` and
-// `public/images/education/` and replace `src: null` when ready.
-
 export interface MediaSlot {
   src: string | null;
   alt: string;
-  placeholderHint: string;
   caption?: string;
+  aspect?: "3/4" | "4/3" | "square";
 }
 
 export interface ExperienceItem {
@@ -26,7 +22,7 @@ export interface EducationItem {
   id: string;
   institution: string;
   degree: string;
-  field: string;
+  field?: string;
   period: string;
   location: string;
   honors?: string;
@@ -93,12 +89,14 @@ export const experiences: ExperienceItem[] = [
     period: "Present",
     location: "Remote / Philippines",
     summary:
-      "Designing and building software systems, AI/ML workflows, full-stack web apps, and embedded/edge prototypes for clients and collaborative projects.",
-    highlights: [
-      "Available for scoped engineering, ML/AI workflow automation, and rapid prototype builds.",
-      "End-to-end delivery spanning Python, Rust, C/C++, TypeScript/Next.js, and hardware-connected systems.",
-    ],
+      "I build web apps and automation tools for clients, from the first prototype to a working system. Some projects also involve connecting sensors to software and running machine learning models on the device.",
+    highlights: [],
     stack: ["Python", "Rust", "C / C++", "TypeScript", "Next.js", "n8n"],
+    media: {
+      src: "/images/experience/freelance.jpeg",
+      alt: "Jonrelle outdoors with a lanyard and shoulder strap",
+      aspect: "3/4",
+    },
   },
   {
     id: "up-dss",
@@ -108,10 +106,8 @@ export const experiences: ExperienceItem[] = [
     period: "Dec 2026 — Present",
     location: "UP Diliman, Quezon City",
     summary:
-      "Fellow at the UP Data Science Society, contributing to collaborative learning and applied data science and machine learning initiatives.",
-    highlights: [
-      "Active fellow engaging with data science, machine learning, and statistical modeling projects at UP Diliman.",
-    ],
+      "I work with other UP students on data science projects. We use Python and Pandas to explore datasets and apply statistical models and machine learning to the questions we’re investigating.",
+    highlights: [],
     stack: ["Python", "Machine Learning", "Pandas", "Data Science"],
   },
   {
@@ -122,10 +118,8 @@ export const experiences: ExperienceItem[] = [
     period: "Nov 2026 — Present",
     location: "UP Diliman, Quezon City",
     summary:
-      "Member of the Academic Affairs committee at the UP Physics Association, supporting academic initiatives and peer learning for physics students.",
-    highlights: [
-      "Supporting academic programs and collaborative study initiatives within the UP Diliman physics community.",
-    ],
+      "I help the Academic Affairs committee organize activities where physics students can study together, compare approaches to a problem and work through difficult concepts.",
+    highlights: [],
     stack: ["Physics", "Academic Affairs", "Mathematical Modeling"],
   },
   {
@@ -136,18 +130,29 @@ export const experiences: ExperienceItem[] = [
     period: "Mar 2026 — Present",
     location: "Philippines",
     summary:
-      "Part of NYHA's initiatives to build democratized robotics education in the Philippines, working across learning development, robotics, and AI/automation workflows.",
-    highlights: [
-      "Supporting accessible robotics education initiatives and hands-on learning content.",
-      "Building AI and automation workflows following earlier participation in the NYHA Robotics 3-Day Learning Program (2023).",
-    ],
+      "I first joined NYHA’s three-day robotics program in 2023. Now I help develop hands-on lessons for students and build AI and automation workflows using Python and n8n.",
+    highlights: [],
     stack: ["Python", "AI & Automation", "Robotics", "Arduino", "ROS2", "n8n"],
     media: {
-      // TODO: Drop a photo at `public/images/experience/nyha-robotics.jpg`.
-      src: null,
-      alt: "NYHA Robotics photo placeholder",
-      placeholderHint: "/images/experience/nyha-robotics.jpg",
-      caption: "Optional team, workshop, or robotics lab photo.",
+      src: "/images/experience/nyha.jpeg",
+      alt: "NYHA Robotics group at the Polytechnic University of the Philippines, Taguig",
+    },
+  },
+  {
+    id: "brainiac-coaching",
+    role: "Quiz Bowl Mentor & Coach",
+    organization: "Taguig Science High School",
+    type: "Volunteer",
+    period: "December 11, 2026",
+    location: "Taguig, Philippines",
+    summary:
+      "I returned to Taguig Science High School to volunteer as a mentor and coach for our quiz bowl team. The students won the Year 5 championship at Brainiac: Clash of the Sci-Tech Champs.",
+    highlights: [],
+    stack: [],
+    media: {
+      src: "/images/experience/brainiac_champs.jpg",
+      alt: "The group with medals, the championship certificate and trophy",
+      caption: "Brainiac Quiz Bowl · Year 5 champions",
     },
   },
   {
@@ -158,12 +163,16 @@ export const experiences: ExperienceItem[] = [
     period: "Aug 2025 — May 2026",
     location: "Taguig, Metro Manila, Philippines",
     summary:
-      "Led TagPaw PH, a student-founded venture developing NFC pet tags — overseeing product systems, services, innovation, and team execution.",
+      "I led the student team behind TagPaw PH. We designed NFC pet tags and managed the work of turning a prototype into a product we could deliver to pet owners.",
     highlights: [
-      "Placed Top 10 National Finalist in the JA Philippines Business Skills Pass.",
-      "Focused on customer safety, reliable product delivery, and building a collaborative team culture.",
+      "Our team was a national top 10 finalist in the JA Philippines Business Skills Pass.",
     ],
     stack: ["Product Leadership", "NFC Hardware", "Operations"],
+    media: {
+      src: "/images/experience/ceo.jpeg",
+      alt: "Presenting the TagPaw PH production process to an audience",
+      aspect: "4/3",
+    },
   },
   {
     id: "yipa-club",
@@ -173,10 +182,8 @@ export const experiences: ExperienceItem[] = [
     period: "2024 — 2026",
     location: "Taguig Science High School",
     summary:
-      "Served as Grade 11 Representative (2024–2025) and Secretary (2025–2026) for Taguig Science High School's intellectual property advocacy club.",
-    highlights: [
-      "Coordinated documentation and club operations for student IP awareness and the YIPA Research Convention 2025.",
-    ],
+      "I represented Grade 11 before becoming club secretary. I kept records and helped coordinate activities that introduced students to intellectual property and research.",
+    highlights: ["Helped organize the 2025 YIPA Research Convention."],
     stack: ["Leadership", "Documentation", "Research Advocacy"],
   },
   {
@@ -187,11 +194,16 @@ export const experiences: ExperienceItem[] = [
     period: "Sep 2024 — May 2026",
     location: "Taguig, Metro Manila, Philippines",
     summary:
-      "Completed nearly two years of entrepreneurship, business skills, and applied leadership training through JA Philippines programs.",
+      "I spent nearly two years studying entrepreneurship with JA Philippines. I put the lessons in business strategy and operations to work while leading TagPaw PH.",
     highlights: [
       "Completed the Business Skills Pass Program (2024–2025) and led TagPaw PH through Company of the Year 2025.",
     ],
     stack: ["Entrepreneurship", "Business Strategy", "Leadership"],
+    media: {
+      src: "/images/experience/japhil.jpg",
+      alt: "JA Philippines participants in business attire posing together",
+      aspect: "4/3",
+    },
   },
 ];
 
@@ -199,12 +211,11 @@ export const education: EducationItem[] = [
   {
     id: "up-diliman",
     institution: "University of the Philippines Diliman",
-    degree: "Bachelor of Science",
-    field: "Physics",
-    period: "May 2026 — Jun 2030 (Expected)",
+    degree: "Bachelor of Science in Physics",
+    period: "August 2026 — Present",
     location: "Quezon City, Philippines",
     summary:
-      "Undergraduate physics training grounding current interests in statistical mechanics, parallel computing, and AI quantization. Active in the UP Data Science Society and UP Physics Association.",
+      "I study physics at UP Diliman, where I’m a fellow of the UP Data Science Society and a member of the UP Physics Association’s Academic Affairs committee.",
     coursework: [
       "Statistical Mechanics",
       "Mathematical Physics",
@@ -212,11 +223,9 @@ export const education: EducationItem[] = [
       "Linear Algebra",
     ],
     media: {
-      // TODO: Drop a campus photo at `public/images/education/up-diliman.jpg`.
-      src: null,
-      alt: "University of the Philippines Diliman campus photo placeholder",
-      placeholderHint: "/images/education/up-diliman.jpg",
-      caption: "Campus or National Institute of Physics photo (add later).",
+      src: "/images/education/nip.jpg",
+      alt: "Students on the steps of the National Institute of Physics at UP Diliman",
+      aspect: "4/3",
     },
     featured: true,
   },
@@ -229,7 +238,7 @@ export const education: EducationItem[] = [
     location: "Taguig City, Philippines",
     honors: "With High Honors · Best in Research Award",
     summary:
-      "Completed quantitative, computational, and robotics research spanning edge AI drowsiness detection, mathematical hemodynamic modeling, and multi-energy cold-chain transport.",
+      "I worked on three research projects here. I built a driver alert system, modeled blood flow through a heart defect and helped design a portable cooler for medical supplies.",
     thesisTitle:
       "EyeDriveSafe: Transfer Learning-Based Facial Behavioral Analysis for Driver Drowsiness Detection",
     coursework: [
@@ -239,11 +248,8 @@ export const education: EducationItem[] = [
       "Physics & Chemistry",
     ],
     media: {
-      // TODO: Drop a graduation/SHS photo at `public/images/education/taguig-science-hs.jpg`.
-      src: null,
-      alt: "Taguig Science High School milestone photo placeholder",
-      placeholderHint: "/images/education/taguig-science-hs.jpg",
-      caption: "Graduation, research defense, or campus photo (add later).",
+      src: "/images/education/taguig-scie.jpeg",
+      alt: "Receiving a certificate on stage at Taguig Science High School",
     },
     featured: false,
   },
@@ -256,7 +262,7 @@ export const education: EducationItem[] = [
     location: "Taguig City, Philippines",
     honors: "With Honors · Best in TVL–ICT · Leadership Awardee",
     summary:
-      "Built early foundations in ICT, mathematics, science research, and student club leadership, alongside community and national programs.",
+      "I studied ICT, mathematics and science, took on student leadership roles and joined community programs.",
     coursework: [
       "Technical-Vocational — ICT",
       "Research & Statistics",
@@ -264,10 +270,9 @@ export const education: EducationItem[] = [
       "Natural Sciences",
     ],
     media: {
-      src: null,
-      alt: "Taguig Science High School Junior High milestone photo placeholder",
-      placeholderHint: "/images/education/taguig-science-hs-jhs.jpg",
-      caption: "Junior High milestone photo (optional).",
+      src: "/images/education/jhs.jpeg",
+      alt: "Junior high classmates celebrating with a certificate at their recognition ceremony",
+      aspect: "square",
     },
     featured: false,
   },
@@ -493,7 +498,15 @@ export const stackGroups: StackGroup[] = [
   {
     id: "languages",
     category: "Languages",
-    items: ["Python", "C", "C++", "Rust", "JavaScript", "TypeScript", "HTML / CSS"],
+    items: [
+      "Python",
+      "C",
+      "C++",
+      "Rust",
+      "JavaScript",
+      "TypeScript",
+      "HTML / CSS",
+    ],
   },
   {
     id: "ai-data",
@@ -524,7 +537,14 @@ export const stackGroups: StackGroup[] = [
   {
     id: "tooling-web",
     category: "Tooling & Web",
-    items: ["Next.js", "Tailwind CSS", "Docker", "n8n", "Git & GitHub", "Vercel"],
+    items: [
+      "Next.js",
+      "Tailwind CSS",
+      "Docker",
+      "n8n",
+      "Git & GitHub",
+      "Vercel",
+    ],
   },
 ];
 
@@ -552,7 +572,8 @@ export const competitions: CompetitionItem[] = [
   },
   {
     id: "ioai-ph-2026",
-    event: "International Olympiad in Artificial Intelligence — Philippines 2026",
+    event:
+      "International Olympiad in Artificial Intelligence — Philippines 2026",
     organizer: "IOAI PH · National",
     year: "2026",
     outcome: "Semi-Finalist",

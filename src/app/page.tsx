@@ -1,42 +1,55 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import {
   ArrowRight,
-  Briefcase,
   Code2,
   FlaskConical,
   GraduationCap,
   MapPin,
 } from "lucide-react";
 
-import {
-  EmberUnderline,
-  HeroReveal,
-  LineRise,
-  SectionReveal,
-  StaggerItem,
-} from "@/components/home/HomeMotion";
+import { SectionReveal, StaggerItem } from "@/components/home/HomeMotion";
 import { CoiledSwordSvg } from "@/components/souls/CoiledSwordSvg";
 import { DarksignBackdrop } from "@/components/souls/DarksignBackdrop";
 import { RuneDivider } from "@/components/souls/RuneDivider";
 import { PortfolioImage } from "@/components/ui/PortfolioImage";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { education, experiences } from "@/data/experience";
-import { projects } from "@/data/projects";
+import { education } from "@/data/experience";
+import { getMergedProjects } from "@/lib/github-projects";
+import { Embers } from "@/components/home/Embers";
+import { Personal } from "@/components/home/Personal";
 import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: `${siteConfig.name} — Portfolio`,
-  },
-  description: siteConfig.tagline,
-};
+export const metadata = pageMetadata("/", "Portfolio", siteConfig.tagline);
 
-export default function HomePage() {
+export const revalidate = 3600;
+
+export default async function HomePage() {
+  const { items: projects } = await getMergedProjects();
+  const stats = [
+    ["Papers", projects.filter((p) => p.pdf).length, "Read in the archive"],
+    [
+      "In progress",
+      projects.filter(
+        (p) => p.category === "research" && p.status === "In Progress",
+      ).length,
+      "Ongoing research",
+    ],
+    [
+      "Repositories",
+      new Set(projects.map((p) => p.links.github).filter(Boolean)).size,
+      "Public projects on GitHub",
+    ],
+    ["Interests", siteConfig.disciplines.length, "Fields I’m exploring"],
+  ].map(([label, count, detail]) => ({
+    label,
+    value: String(count).padStart(2, "0"),
+    detail,
+  }));
+
   const featuredEducation =
     education.find((entry) => entry.featured) ?? education[0];
-  const latestExperience = experiences[0];
 
   const featuredProject =
     projects.find((item) => item.category === "project" && item.featured) ??
@@ -45,7 +58,7 @@ export default function HomePage() {
     projects.find((item) => item.category === "research" && item.featured) ??
     projects.find((item) => item.category === "research");
   const featuredWorks = [featuredProject, featuredResearch].filter(
-    (item): item is (typeof projects)[number] => Boolean(item)
+    (item): item is (typeof projects)[number] => Boolean(item),
   );
 
   return (
@@ -57,188 +70,86 @@ export default function HomePage() {
       >
         <DarksignBackdrop />
 
-        <div className="relative z-10 mx-auto max-w-6xl px-6 pb-20 pt-14 sm:px-8 sm:pb-24 sm:pt-20 lg:px-10 lg:pb-28 lg:pt-24">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-            {/* Left column: Identity, headline, CTAs */}
-            <div className="lg:col-span-7">
-              <HeroReveal fade={false} delay={0}>
-                <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em]">
-                  <span className="text-rune-gold">I / Profile</span>
-                  <span
-                    aria-hidden="true"
-                    className="h-px w-6 bg-hairline-ember"
-                  />
-                  <span className="text-ash-text">{siteConfig.role}</span>
-                </div>
-
-                <h1 className="mt-5 font-serif text-bone">
-                  <LineRise delay={0.04} className="pb-1">
-                    <span className="block text-[clamp(1.65rem,2.6vw,2.15rem)] font-medium leading-tight tracking-[0.015em] text-bone/95">
-                      {siteConfig.name}
-                    </span>
-                  </LineRise>
-                  <LineRise delay={0.14} className="mt-1 pb-3">
-                    <span className="block text-[clamp(3.15rem,6.8vw,5.4rem)] font-normal leading-[0.98] tracking-[-0.025em] text-bone">
-                      {siteConfig.headlinePrefix}{" "}
-                      <EmberUnderline delay={0.48}>
-                        <em className="font-normal italic text-ember">
-                          {siteConfig.headlineAccent}
-                        </em>
-                      </EmberUnderline>
-                    </span>
-                  </LineRise>
-                </h1>
-              </HeroReveal>
-
-              <HeroReveal delay={0.1}>
-                <p className="mt-6 max-w-xl text-base leading-[1.7] text-ash-text sm:text-[1.0625rem]">
-                  {siteConfig.tagline}
-                </p>
-
-                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ash-text">
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin
-                      className="h-3.5 w-3.5 text-rune-gold"
-                      aria-hidden="true"
-                    />
-                    <span>{siteConfig.location}</span>
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="hidden h-1 w-1 rounded-full bg-hairline-ember sm:inline-block"
-                  />
-                  <span className="inline-flex items-center gap-2">
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "h-1.5 w-1.5 rounded-full",
-                        siteConfig.availability.active
-                          ? "bg-ember shadow-[0_0_8px_rgba(232,141,90,0.85)]"
-                          : "bg-ash-text/60"
-                      )}
-                    />
-                    <span className="text-bone/85">
-                      {siteConfig.availability.label}
-                    </span>
-                  </span>
-                </div>
-              </HeroReveal>
-
-              <HeroReveal delay={0.18}>
-                <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                  <Link
-                    href="/projects"
-                    className="group inline-flex items-center gap-2.5 rounded-sm bg-ember px-5 py-3 text-sm font-medium text-obsidian shadow-[0_12px_30px_-14px_rgba(217,119,66,0.6)] transition-all duration-300 hover:bg-ember-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-glow focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
-                  >
-                    <span>Explore Projects &amp; Research</span>
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                  <Link
-                    href="/experience"
-                    className="inline-flex items-center gap-2 rounded-sm border border-hairline bg-ash/75 px-5 py-3 text-sm font-medium text-bone backdrop-blur-sm transition-colors duration-300 hover:border-hairline-ember hover:bg-slate-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
-                  >
-                    <span>View Experience</span>
-                  </Link>
-                </div>
-
-                {latestExperience && (
-                  <div className="mt-9 border-t border-hairline pt-4">
-                    <Link
-                      href="/experience#career"
-                      className="group inline-flex max-w-full flex-col gap-1 text-xs text-ash-text transition-colors duration-300 hover:text-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2"
-                    >
-                      <span className="inline-flex items-center gap-1.5">
-                        <Briefcase
-                          className="h-3.5 w-3.5 shrink-0 text-rune-gold"
-                          aria-hidden="true"
-                        />
-                        <span className="font-mono uppercase tracking-[0.14em] text-rune-gold/90">
-                          Latest
-                        </span>
-                      </span>
-                      <span className="flex flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2">
-                        <span className="text-bone/90">
-                          {latestExperience.role}
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className="hidden text-ash-text/60 sm:inline"
-                        >
-                          ·
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 transition-colors duration-300 group-hover:text-bone/90">
-                          <span>{latestExperience.organization}</span>
-                          <ArrowRight
-                            className="h-3 w-3 shrink-0 text-ember transition-transform duration-300 group-hover:translate-x-0.5"
-                            aria-hidden="true"
-                          />
-                        </span>
-                      </span>
-                    </Link>
-                  </div>
-                )}
-              </HeroReveal>
+        <div className="relative z-10 mx-auto grid w-full max-w-[1240px] items-center gap-14 px-6 py-16 sm:px-10 lg:min-h-[min(790px,88svh)] lg:grid-cols-[1fr_30%] lg:py-24">
+          <div className="intro-copy">
+            <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.22em] text-rune-gold">
+              <span className="h-px w-7 bg-rune-gold/70" /> I / Profile
             </div>
+            <h1 className="mt-6 font-serif text-bone">
+              <span className="block text-3xl font-medium tracking-wide sm:text-4xl">
+                {siteConfig.name}
+              </span>
+              <span className="mt-2 block text-[clamp(2.55rem,11.6vw,5.45rem)] leading-[1.12] tracking-[-.032em] lg:text-[clamp(4rem,5.75vw,5.45rem)]">
+                {siteConfig.headlinePrefix}{" "}
+                <Embers>{siteConfig.headlineAccent}</Embers>
+              </span>
+            </h1>
+            <p className="mt-7 max-w-[28rem] text-base leading-[1.8] text-pretty text-[#d3cec6] sm:text-[17px]">
+              {siteConfig.tagline}
+            </p>
+            <div className="mt-5 flex items-center gap-2 text-sm text-[#bcb4ac]">
+              <MapPin className="size-4 text-rune-gold" aria-hidden="true" />{" "}
+              {siteConfig.location}
+            </div>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/projects" className="action">
+                Explore projects <ArrowRight aria-hidden="true" size={16} />
+              </Link>
+              <Link href="/experience" className="action secondary">
+                Experience
+              </Link>
+            </div>
+          </div>
+          <div className="portrait-frame relative mx-auto w-full max-w-[21rem] lg:mr-0">
+            <div className="relative">
+              {/* Soft ambient rim */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-5 rounded-full bg-[radial-gradient(circle_at_55%_25%,rgba(217,119,66,0.14),transparent_65%)]"
+              />
 
-            {/* Right column: Framed vertical portrait slot */}
-            <HeroReveal
-              delay={0.14}
-              className="mx-auto w-full max-w-[21rem] sm:max-w-[23rem] lg:col-span-5 lg:ml-auto lg:mr-0 lg:max-w-[24.5rem]"
-            >
-              <div className="relative">
-                {/* Soft ambient rim */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-5 rounded-full bg-[radial-gradient(circle_at_55%_25%,rgba(217,119,66,0.14),transparent_65%)]"
-                />
+              {/* Rune corner ticks */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-2 -top-2 h-4 w-4 border-l border-t border-rune-gold/60"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-2 -top-2 h-4 w-4 border-r border-t border-rune-gold/60"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-2 -left-2 h-4 w-4 border-b border-l border-rune-gold/60"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-2 -right-2 h-4 w-4 border-b border-r border-rune-gold/60"
+              />
 
-                {/* Rune corner ticks */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -left-2 -top-2 h-4 w-4 border-l border-t border-rune-gold/60"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-2 -top-2 h-4 w-4 border-r border-t border-rune-gold/60"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-2 -left-2 h-4 w-4 border-b border-l border-rune-gold/60"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-2 -right-2 h-4 w-4 border-b border-r border-rune-gold/60"
-                />
-
-                <figure className="ember-float relative rounded-sm border border-hairline bg-ash/85 p-2.5 shadow-[0_32px_90px_-28px_rgba(0,0,0,0.88)] backdrop-blur-sm">
-                  <div className="relative overflow-hidden rounded-sm">
-                    <PortfolioImage
-                      src={siteConfig.portrait.src}
-                      alt={siteConfig.portrait.alt}
-                      placeholderHint={siteConfig.portrait.placeholderHint}
-                      aspect="3/4"
-                      priority
-                      unoptimized
-                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 368px, 392px"
-                      label="Portrait"
-                      className="rounded-none border-0"
-                      imgClassName="object-top"
-                    />
-                  </div>
-                  <figcaption className="flex items-center justify-between px-1.5 pb-1 pt-3 text-xs">
-                    <span className="font-serif italic text-bone/85">
-                      {siteConfig.name}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ash-text">
-                      {siteConfig.shortBrand} / 01
-                    </span>
-                  </figcaption>
-                </figure>
-              </div>
-            </HeroReveal>
+              <figure className="relative rounded-sm border border-hairline bg-ash/85 p-2.5 shadow-[0_32px_90px_-28px_rgba(0,0,0,0.88)] backdrop-blur-sm">
+                <div className="relative overflow-hidden rounded-sm">
+                  <PortfolioImage
+                    src={siteConfig.portrait.src}
+                    alt={siteConfig.portrait.alt}
+                    aspect="3/4"
+                    priority
+                    unoptimized
+                    sizes="(max-width: 640px) 90vw, (max-width: 1024px) 368px, 392px"
+                    label="Portrait"
+                    className="rounded-none border-0"
+                    imgClassName="object-top"
+                  />
+                </div>
+                <figcaption className="flex items-center justify-between px-1.5 pb-1 pt-3 text-xs">
+                  <span className="font-serif italic text-bone/85">
+                    {siteConfig.name}
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ash-text">
+                    {siteConfig.shortBrand} / 01
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>
@@ -251,8 +162,8 @@ export default function HomePage() {
         <SectionReveal>
           <SectionHeading
             eyebrow="II / FOCUS"
-            title="Interests &"
-            accent="fields."
+            title="What I’m"
+            accent="exploring."
           />
         </SectionReveal>
 
@@ -265,26 +176,31 @@ export default function HomePage() {
                   "leading-[1.78]",
                   index === 0
                     ? "text-base text-bone/90 sm:text-[1.09rem]"
-                    : "text-base text-ash-text sm:text-[1.02rem]"
+                    : "text-base text-ash-text sm:text-[1.02rem]",
                 )}
               >
                 {paragraph}
               </p>
             ))}
+            <a
+              href="#about"
+              className="inline-flex items-center gap-2 text-sm text-ember-glow hover:underline"
+            >
+              Get to know me <ArrowRight size={15} aria-hidden="true" />
+            </a>
           </SectionReveal>
 
           <SectionReveal delay={0.12} className="lg:col-span-5">
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-hairline bg-hairline">
-              {siteConfig.quickStats.map((stat, index) => {
+              {stats.map((stat, index) => {
                 const spanFull =
-                  siteConfig.quickStats.length % 2 === 1 &&
-                  index === siteConfig.quickStats.length - 1;
+                  stats.length % 2 === 1 && index === stats.length - 1;
                 return (
                   <div
                     key={stat.label}
                     className={cn(
                       "flex flex-col justify-between bg-ash p-5 sm:p-6",
-                      spanFull && "col-span-2"
+                      spanFull && "col-span-2",
                     )}
                   >
                     <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-rune-gold">
@@ -345,7 +261,7 @@ export default function HomePage() {
         <RuneDivider glyph="diamond" />
       </div>
 
-      {/* 3. Education Snapshot */}
+      {/* 3. III / Education */}
       {featuredEducation && (
         <section
           id="education"
@@ -354,30 +270,29 @@ export default function HomePage() {
         >
           <SectionReveal>
             <div className="mb-6 flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="h-px w-6 bg-hairline-ember"
-              />
+              <span aria-hidden="true" className="h-px w-6 bg-hairline-ember" />
               <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-rune-gold">
-                Education Snapshot
+                III / Education
               </span>
             </div>
 
             <article className="kindled-card overflow-hidden rounded-sm">
               <div className="grid grid-cols-1 lg:grid-cols-12">
-                <div className="flex items-center border-b border-hairline bg-obsidian/35 p-3 sm:p-4 lg:col-span-6 lg:border-b-0 lg:border-r lg:p-5">
-                  <PortfolioImage
-                    src={featuredEducation.media.src}
-                    alt={featuredEducation.media.alt}
-                    placeholderHint={featuredEducation.media.placeholderHint}
-                    aspect="16/10"
-                    sizes="(max-width: 1024px) 100vw, 560px"
-                    label="Campus"
-                    className="w-full"
-                  />
+                <div className="flex flex-col justify-center gap-4 border-b border-hairline bg-obsidian/40 p-6 sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-r">
+                  <span className="font-mono text-xs uppercase tracking-widest text-rune-gold">
+                    Coursework
+                  </span>
+                  {featuredEducation.coursework?.map((course) => (
+                    <span
+                      key={course}
+                      className="border-b border-hairline pb-3 font-serif text-2xl text-bone"
+                    >
+                      {course}
+                    </span>
+                  ))}
                 </div>
 
-                <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:p-10">
+                <div className="@container min-w-0 flex flex-col justify-between p-6 sm:p-8 lg:col-span-7 lg:p-10">
                   <div>
                     <div className="flex flex-wrap items-center gap-3">
                       <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.12em] text-rune-gold">
@@ -396,7 +311,7 @@ export default function HomePage() {
 
                     <h2
                       id="education-snapshot-heading"
-                      className="mt-4 font-serif text-3xl font-medium leading-[1.12] text-bone sm:text-[2.15rem]"
+                      className="mt-4 font-serif text-[min(2.15rem,7.4cqw)] font-medium leading-tight tracking-tight text-bone"
                     >
                       {featuredEducation.degree}
                       {featuredEducation.field ? (
@@ -424,7 +339,7 @@ export default function HomePage() {
                       href="/experience#education"
                       className="group inline-flex items-center gap-2 text-sm font-medium text-bone transition-colors duration-300 hover:text-ember-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-ash"
                     >
-                      <span>Full academic &amp; career chronicle</span>
+                      <span>See my education and experience</span>
                       <ArrowRight
                         className="h-4 w-4 text-ember transition-transform duration-300 group-hover:translate-x-1"
                         aria-hidden="true"
@@ -450,9 +365,9 @@ export default function HomePage() {
         <SectionReveal>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
-              eyebrow="III / SELECTED WORK"
+              eyebrow="IV / SELECTED WORK"
               title="Featured"
-              accent="works."
+              accent="work."
             />
             <Link
               href="/projects"
@@ -478,9 +393,9 @@ export default function HomePage() {
                 >
                   <div className="overflow-hidden border-b border-hairline bg-obsidian/45 p-2.5">
                     <PortfolioImage
+                      repository={Boolean(item.links.github)}
                       src={item.coverImage.src}
                       alt={item.coverImage.alt}
-                      placeholderHint={item.coverImage.placeholderHint}
                       aspect="16/10"
                       sizes="(max-width: 768px) 100vw, 560px"
                       label={isResearch ? "Research" : "Project"}
@@ -495,7 +410,7 @@ export default function HomePage() {
                           "inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em]",
                           isResearch
                             ? "border-rune-gold/30 bg-rune-gold/10 text-rune-gold"
-                            : "border-hairline-ember bg-ember/10 text-ember-glow"
+                            : "border-hairline-ember bg-ember/10 text-ember-glow",
                         )}
                       >
                         {isResearch ? (
@@ -517,7 +432,7 @@ export default function HomePage() {
                       {item.title}
                     </h3>
 
-                    <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ash-text">
+                    <p className="mt-3 text-sm leading-relaxed text-ash-text">
                       {item.summary}
                     </p>
 
@@ -534,7 +449,9 @@ export default function HomePage() {
 
                     <div className="mt-auto pt-6">
                       <div className="flex items-center justify-between border-t border-hairline pt-4 text-sm text-bone/90 transition-colors duration-300 group-hover:text-ember-glow">
-                        <span>Inspect case study</span>
+                        <span>
+                          {isResearch ? "Read paper" : "View project"}
+                        </span>
                         <ArrowRight
                           className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                           aria-hidden="true"
@@ -549,7 +466,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Closing Summon CTA */}
+      <Personal />
       <section
         aria-labelledby="closing-cta-heading"
         className="relative overflow-hidden border-t border-hairline bg-ash/45"
@@ -566,21 +483,20 @@ export default function HomePage() {
             </div>
 
             <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.24em] text-rune-gold">
-              IV / Correspondence
+              VI / Contact
             </p>
 
             <h2
               id="closing-cta-heading"
               className="mt-4 font-serif text-4xl font-normal leading-[1.08] tracking-[-0.02em] text-bone sm:text-5xl"
             >
-              Open for collaboration &amp;{" "}
-              <em className="font-normal italic text-ember">conversations.</em>
+              Let’s work{" "}
+              <em className="font-normal italic text-ember">together.</em>
             </h2>
 
             <p className="mx-auto mt-5 max-w-lg text-sm leading-[1.75] text-ash-text sm:text-base">
-              Whether you are hiring, exploring a research partnership, or
-              simply want to exchange notes on engineering and applied systems,
-              I would be glad to hear from you.
+              Have a project in mind or a research question you’d like to
+              explore? I’d love to hear about it.
             </p>
 
             <div className="mt-9 flex justify-center">
@@ -588,7 +504,7 @@ export default function HomePage() {
                 href="/contact"
                 className="group inline-flex items-center gap-2.5 rounded-sm bg-ember px-6 py-3 text-sm font-medium text-obsidian shadow-[0_12px_30px_-14px_rgba(217,119,66,0.65)] transition-all duration-300 hover:bg-ember-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-glow focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
               >
-                <span>Go to Contact</span>
+                <span>Get in touch</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
                   aria-hidden="true"

@@ -1,5 +1,4 @@
-// Real projects, ongoing research, and research papers with embedded native PDFs.
-// Add cover/gallery images into `public/images/projects/` later and replace `src: null`.
+// The project drawer loads a paper only when its entry is opened.
 // Keep exactly 1 project and 1 research item marked `featured: true` for the Home page.
 
 export type WorkCategory = "project" | "research";
@@ -15,7 +14,6 @@ export type WorkStatus =
 export interface ProjectImageSlot {
   src: string | null;
   alt: string;
-  placeholderHint: string;
   caption?: string;
 }
 
@@ -41,6 +39,7 @@ export interface ProjectItem {
   featured: boolean;
   /** Highlights this item in the dedicated center spotlight on /projects. */
   spotlight?: boolean;
+  trailer?: { src: string; captions: string };
   /** Origin of this entry (curated locally or auto-synced from GitHub). */
   source?: "curated" | "github";
   /** Optional GitHub star count populated by live server sync. */
@@ -69,28 +68,25 @@ export const projects: ProjectItem[] = [
     title: "Renshu",
     category: "project",
     year: "2026",
-    role: "Creator · Building with Codex",
-    status: "In Progress",
+    role: "Creator",
     featured: false,
     spotlight: true,
     summary:
-      "Something new is currently being built with Codex. Reserved center spotlight — full write-up, screenshots, and repository link coming soon.",
+      "Turn your notes into practice questions. Study on your own, revisit the ones you miss, or invite classmates to a live quiz.",
     description: [
-      "Renshu is an active project currently in the oven with Codex. This spotlight stays intentionally minimal until the first working build is ready to share publicly.",
+      "I built Renshu to make it easier to practice recalling an idea instead of reading the same page over and over.",
     ],
     highlights: [
-      "Active build in progress with Codex.",
-      "Architecture notes, demo, and preview imagery will be added upon release.",
+      "Practice with multiple choice, fill-in-the-blank and labeling questions.",
+      "Keep track of study sessions with a focus timer, streaks and reminders.",
     ],
-    tags: ["In Progress", "Codex"],
+    tags: ["Study tools", "Live quizzes", "Active recall"],
     coverImage: {
-      // TODO: Drop a preview image at `public/images/projects/renshu.jpg`.
-      src: null,
-      alt: "Preview image placeholder for Renshu",
-      placeholderHint: "/images/projects/renshu.jpg",
-      caption: "Renshu preview — coming soon.",
+      src: "/images/projects/renshu.jpg",
+      alt: "Renshu cats lined up under the app’s wordmark",
     },
-    links: {},
+    trailer: { src: "/media/renshu.mp4", captions: "/media/renshu.vtt" },
+    links: { demo: "https://core-seven-liart.vercel.app/" },
   },
 
   /* ------------------------------------------------------------------ */
@@ -106,30 +102,27 @@ export const projects: ProjectItem[] = [
     status: "Published",
     featured: true,
     summary:
-      "Portable, IoT-enabled driver drowsiness detector deploying MobileNetV2 0.35 transfer learning on Arduino Uno Q for real-time facial behavioral analysis.",
+      "A portable device that watches for signs of drowsiness and alerts the driver. It runs the detection model on an Arduino Uno Q.",
     description: [
-      "Drowsy driving remains a major road safety hazard in the Philippines. EyeDriveSafe deploys a compact MobileNetV2 0.35 CNN trained on 8,930 images via Edge Impulse onto an Arduino Uno Q, computing rolling Drowsy Frame Ratio (DFR) and Drowsy Episode Count (DEC) metrics to drive a three-tier AWAKE–WARNING–ALERT state machine.",
-      "Beyond on-device inference, the system streams live telemetry to a local Flask + Socket.IO dashboard, syncs with Arduino IoT Cloud via MQTT, and generates post-session fatigue reports via GPT-4.1-mini. The viewer includes only the III Paper tab (51 pages).",
+      "We trained a compact MobileNetV2 model on 8,930 images using Edge Impulse. The device measures the share of frames that show drowsiness and counts separate episodes. It uses both measures to choose between three alert levels.",
+      "A local Flask dashboard shows live readings. The device also syncs with Arduino IoT Cloud, and GPT-4.1-mini generates a fatigue report after each session.",
     ],
     highlights: [
       "Best STM Research Award (UST SHS TUKLAS 2026) and Best in Research Award (Taguig Science High School).",
-      "97.7% validation accuracy, 0.07 validation loss, and 0.98 AUC-ROC (70% controlled simulation accuracy); rated 4.54 / 5 across 30 respondents.",
+      "Accuracy was 97.7% on the validation set and 70% in a controlled simulation. Validation loss was 0.07 and ROC AUC was 0.98. Thirty respondents gave the system an average rating of 4.54 out of 5.",
       "Published codebase and paper archived under Zenodo DOI 10.5281/zenodo.20680096.",
     ],
     tags: ["Computer Vision", "Edge AI", "MobileNetV2", "IoT", "Arduino"],
     coverImage: {
-      // TODO: Drop a cover/hardware photo at `public/images/projects/eyedrivesafe.jpg`.
-      src: null,
-      alt: "EyeDriveSafe hardware prototype placeholder",
-      placeholderHint: "/images/projects/eyedrivesafe.jpg",
-      caption: "EyeDriveSafe hardware prototype and dashboard (image coming later).",
+      src: "/images/projects/eyedrivesafe.jpeg",
+      alt: "The EyeDriveSafe team presenting the steering wheel and sensor prototype",
     },
     pdf: {
       url: "/papers/eyedrivesafe-paper.pdf",
       fileName: "eyedrivesafe-paper.pdf",
       pages: 51,
       sizeLabel: "1.1 MB",
-      venue: "Taguig Science High School · STEM Quantitative Research (III Paper Tab)",
+      venue: "Taguig Science High School · STEM Quantitative Research",
       authors: [
         "Jonrelle Mae B. Gabrinao",
         "Anwar G. Abdullah",
@@ -159,23 +152,20 @@ export const projects: ProjectItem[] = [
     status: "Completed",
     featured: false,
     summary:
-      "Mathematical model combining positional risk, relative anatomical size, and volume load into a single index for Ventricular Septal Defect risk stratification.",
+      "A mathematical model that combines the location and size of a ventricular septal defect with the load on the heart. I tested the score on simulated patient groups.",
     description: [
-      "Risk assessment for Ventricular Septal Defect (VSD) typically relies on separate echocardiographic metrics. This Regional Science and Technology Fair 2025 study (MCSI – DO15) proposes a unified Hemodynamic Load (HL) score integrating location-based risk (Lλ), relative defect-to-aortic ratio (αVSD/αAo), and volume load (Qp/Qs).",
-      "Positional risk weights were calibrated from published outcome data (Cox et al., 2020; n = 350 infants) and evaluated across 200 generated virtual patient cohorts using independent-samples t-tests to test stratification between surgical and conservative profiles.",
+      "For the 2025 Regional Science and Technology Fair, I built a score that combines three measurements of a ventricular septal defect. It accounts for where the opening is, its size relative to the aorta and the ratio of pulmonary to systemic blood flow.",
+      "I used published outcomes for 350 infants (Cox et al., 2020) to estimate the weights for each location. I then tested how well the score separated surgical and conservative treatment profiles across 200 simulated cohorts.",
     ],
     highlights: [
       "Calibrated subtype-specific Lλ ranges from 0.4–0.6 (muscular) up to 1.3–1.5 (supracristal/malalignment).",
       "Demonstrated statistically significant separation between high- and low-risk virtual cohorts.",
-      "Explicitly frames prospective patient-level clinical validation as required before adoption.",
+      "The score still needs to be tested with real patient data before clinical use.",
     ],
     tags: ["Mathematical Modeling", "Computational Medicine", "Statistics"],
     coverImage: {
-      // TODO: Drop a key figure/plot at `public/images/projects/vsd-hl-score.jpg`.
       src: null,
-      alt: "VSD Hemodynamic Load model figure placeholder",
-      placeholderHint: "/images/projects/vsd-hl-score.jpg",
-      caption: "Key model curve or stratification chart (image coming later).",
+      alt: "VSD Hemodynamic Load model figure",
     },
     pdf: {
       url: "/papers/vsd-hemodynamic-load-math-paper.pdf",
@@ -200,30 +190,28 @@ export const projects: ProjectItem[] = [
     status: "Completed",
     featured: false,
     summary:
-      "Active thermoelectric medical cooler with AC/battery/solar switching, ESP32 sensor telemetry, and rapid visual temperature-compliance indicators.",
+      "A portable cooler for medical supplies. It tracks temperature and switches between wall power, battery and solar power.",
     description: [
-      "Built for BRAINIAC: Clash of the Sci-Tech Champs (Robotics, Advanced Level), VOX targets cold-chain reliability during short medical transport transitions in tropical, resource-constrained Philippine settings.",
-      "The prototype combines a TEC1-12706 Peltier module, passive insulation, AC/battery/solar multi-source switching, DHT22 sensing, and an I2C LCD with an integrity score indicator.",
+      "For the advanced robotics event at BRAINIAC, our team built a cooler to keep medical supplies cold during short trips and power interruptions.",
+      "A Peltier module cools the insulated chamber. A DHT22 sensor feeds temperature readings to a display that shows whether the chamber is within the target range.",
     ],
     highlights: [
       "2nd Runner-Up at BRAINIAC: Clash of the Sci-Tech Champs (Robotics, Advanced Level).",
-      "Achieved ≤2 s mobile monitoring latency (≤10 s target), ≤5 s LCD compliance checks, and seamless power switching.",
-      "Documented real hardware limits: chamber reached 8–15 °C (vs. 2–8 °C target) and ≤4 h battery endurance (vs. ≥8 h).",
+      "The mobile monitor updated within two seconds and the display checked the temperature range within five seconds.",
+      "The chamber reached 8–15 °C against a target of 2–8 °C. Battery life topped out at four hours, half our eight-hour target.",
     ],
     tags: ["Robotics", "Embedded Systems", "ESP32", "IoT"],
     coverImage: {
-      // TODO: Drop a VOX prototype photo at `public/images/projects/vox.jpg`.
       src: null,
-      alt: "VOX medical transport box prototype placeholder",
-      placeholderHint: "/images/projects/vox.jpg",
-      caption: "VOX enclosure and wiring diagram (image coming later).",
+      alt: "VOX medical transport box prototype",
     },
     pdf: {
       url: "/papers/vox-medical-transport-box.pdf",
       fileName: "vox-medical-transport-box.pdf",
       pages: 13,
       sizeLabel: "376 KB",
-      venue: "BRAINIAC: Clash of the Sci-Tech Champs · Robotics (Advanced Level)",
+      venue:
+        "BRAINIAC: Clash of the Sci-Tech Champs · Robotics (Advanced Level)",
       authors: [
         "Jonrelle Mae Gabrinao",
         "Gin Xerxes Guevarra",
@@ -245,22 +233,19 @@ export const projects: ProjectItem[] = [
     status: "Completed",
     featured: false,
     summary:
-      "Low-cost Arduino Nano proof-of-concept boat integrating pH, temperature, and TDS sensors with real-time wireless water quality monitoring.",
+      "A remote-controlled boat that sends live readings of water temperature, pH and dissolved solids back to shore.",
     description: [
-      "Addressing freshwater degradation in Philippine ecosystems such as Laguna de Bay, Taal Lake, and the Pasig River, AquaScout evaluates an affordable Arduino Nano monitoring boat equipped with pH, temperature, and Total Dissolved Solids (TDS) sensors.",
-      "Using a pre-experimental controlled design, sensor outputs were validated against certified standard solutions alongside buoyancy, physical stability, and wireless transmission tests.",
+      "We built AquaScout around an Arduino Nano to explore a lower-cost way to monitor freshwater in the Philippines.",
+      "We checked the sensors against certified solutions, then tested how well the boat stayed afloat, kept its balance and transmitted readings.",
     ],
     highlights: [
-      "Low sensor MAE against certified standards: pH = 0.2, Temp = 0.3, and TDS = 11.",
-      "Stability rated 4.7 / 5, buoyancy 5 / 5, and >95% data transmission accuracy within 25 m.",
-      "54-page quantitative study establishing a foundation for autonomous water-quality navigation.",
+      "Mean absolute errors against the reference readings were 0.2 pH units, 0.3 °C for temperature and 11 ppm for total dissolved solids.",
+      "The boat scored 4.7 out of 5 for stability and 5 out of 5 for buoyancy. Transmission accuracy exceeded 95% within 25 meters.",
     ],
     tags: ["IoT", "Arduino", "Embedded Systems", "Environmental Tech"],
     coverImage: {
       src: null,
-      alt: "AquaScout prototype boat placeholder",
-      placeholderHint: "/images/projects/aquascout.jpg",
-      caption: "AquaScout water-quality boat prototype (image coming later).",
+      alt: "AquaScout prototype boat",
     },
     pdf: {
       url: "/papers/aquascout-paper.pdf",
@@ -294,28 +279,27 @@ export const projects: ProjectItem[] = [
     status: "Completed",
     featured: false,
     summary:
-      "Collaborative 2024 mathematical investigation conjecturing, testing, and justifying digital-sum invariants for consecutive numbers ending in a multiple of three raised to itself.",
+      "We studied a repeating pattern in the digits of sums built from three consecutive natural numbers.",
     description: [
-      "A 38-page collaborative Precalculus investigation exploring patterns in the digital sums of sums of three consecutive natural numbers where the final term is a multiple of three raised to itself.",
-      "Structured through systematic exploration, conjecture formulation, empirical testing across large integers, and deductive justification of three modulo-3 residue classes.",
+      "Take three consecutive numbers ending in a multiple of three. Raise the last number to its own power and add the other two. Then keep adding the digits of the result until only one digit remains.",
+      "We grouped the examples by the remainder when the index is divided by three and tested our predictions with larger numbers.",
     ],
     highlights: [
-      "Formulated and tested three conjectures yielding invariant digital sums of 3 (aₙ = 3n−2), 9 (aₙ = 3n−1), and 9 (aₙ = 3n).",
+      "The three groups gave the repeating pattern 3, 9, 9.",
       "Co-authored with 9 classmates under Precalculus faculty adviser John Cyrus E. Agustin (Nov 2024).",
     ],
     tags: ["Mathematical Modeling", "Number Theory", "Statistics"],
     coverImage: {
       src: null,
-      alt: "Digital sum mathematical investigation placeholder",
-      placeholderHint: "/images/projects/digital-sum-2024.jpg",
-      caption: "Mathematical investigation manuscript (image coming later).",
+      alt: "Digital sum mathematical investigation",
     },
     pdf: {
       url: "/papers/digital-sum-pattern-math-2024.pdf",
       fileName: "digital-sum-pattern-math-2024.pdf",
       pages: 38,
       sizeLabel: "393 KB",
-      venue: "Taguig Science High School · Precalculus Investigation (Nov 2024)",
+      venue:
+        "Taguig Science High School · Precalculus Investigation (Nov 2024)",
       authors: [
         "Azriel Henrix J. Erfe",
         "James Brian B. Engay",
@@ -348,22 +332,15 @@ export const projects: ProjectItem[] = [
     status: "In Progress",
     featured: false,
     summary:
-      "Ongoing research study exploring model compression and AI quantization. Manuscript, benchmarks, and results will be published here as experiments progress.",
+      "I’m studying how reducing numerical precision affects a neural network’s size and accuracy.",
     description: [
-      "ShrinkItDown is an active, ongoing research effort tied to my current focus on AI quantization and efficient computing.",
-      "TODO: Add problem statement, experimental setup, baseline precision formats, and manuscript PDF once the initial draft is ready.",
+      "I’m interested in what a model gives up when it has to fit on a smaller device. This study is still in progress.",
     ],
-    highlights: [
-      "Status: active research in progress — no PDF attached yet.",
-      "Aligned with current interests in AI Quantization and hardware-aware compute.",
-    ],
+    highlights: [],
     tags: ["AI Quantization", "Model Compression", "In Progress"],
     coverImage: {
-      // TODO: Drop a cover/plot at `public/images/projects/shrinkitdown.jpg`.
-      src: null,
-      alt: "ShrinkItDown ongoing research placeholder",
-      placeholderHint: "/images/projects/shrinkitdown.jpg",
-      caption: "ShrinkItDown benchmark figures — coming later.",
+      src: "/images/projects/shrinkitdown.jpeg",
+      alt: "Illustration of a developer and robot working at a laptop",
     },
     links: {},
   },
@@ -381,23 +358,19 @@ export const projects: ProjectItem[] = [
     status: "Open Source",
     featured: true,
     summary:
-      "Android screening tool for 20 Philippine OTC medicines and vitamins using ResNet-18, a conformally calibrated Mahalanobis guard, OCR, and FDA PH records.",
+      "An Android app that checks packaging for signs of counterfeit medicine. It covers 20 over-the-counter medicines and vitamins sold in the Philippines.",
     description: [
-      "Built for the Philippine Junior Data Science Challenge 2026 (Top 10 National Finalists), SureCure gives consumers a fast way to screen common over-the-counter medicines and vitamins for suspected counterfeits.",
-      "Users capture the pack front and barcode/lot/expiry panel. A fine-tuned ResNet-18 identifies the product, a conformally calibrated Mahalanobis distance guard flags unsupported packs, and on-device OCR cross-checks extracted codes against Food and Drug Administration (FDA) Philippines records.",
+      "For the 2026 Philippine Junior Data Science Challenge, our team built a prototype that checks two photos of a package, one of the front and one of the barcode, lot number and expiry date.",
+      "A ResNet-18 model identifies the product. The app flags unfamiliar packaging and reads printed codes on the device to compare them with Philippine FDA records. A packaging match alone can’t establish that a medicine is genuine.",
     ],
     highlights: [
       "Top 10 National Finalist at the Philippine Junior Data Science Challenge 2026.",
-      "Combines fine-tuned ResNet-18 classification with conformal Mahalanobis out-of-distribution rejection.",
-      "On-device OCR and structured comparison against FDA Philippines reference tables.",
+      "A distance check helps the model flag packs outside the set it learned to recognize.",
     ],
     tags: ["Computer Vision", "PyTorch", "ResNet-18", "Python", "Open Source"],
     coverImage: {
-      // TODO: Drop a SureCure screenshot at `public/images/projects/surecure.jpg`.
-      src: null,
-      alt: "SureCure mobile app and model pipeline placeholder",
-      placeholderHint: "/images/projects/surecure.jpg",
-      caption: "SureCure app flow and evaluation curves (image coming later).",
+      src: "/images/projects/surecure.jpeg",
+      alt: "SureCure scan history with two flagged packages",
     },
     links: {
       github: "https://github.com/Rellebruhh/SureCure",
@@ -413,23 +386,20 @@ export const projects: ProjectItem[] = [
     status: "Early Development",
     featured: false,
     summary:
-      "A catalog indexing software across 19 public sources with a Go harvester and Rust deduplication/safety engine to help builders map existing ideas.",
+      "A searchable catalog of software from 19 public sources, designed to help developers find similar projects.",
     description: [
-      "Similaire aims to catalog software across public indexes, APIs, and launch sites so builders can inspect existing solutions before starting something new.",
-      "Currently in early development: the data contract, safety policy, and fixture suites are in place. A Go harvester (`services/harvester/`) gathers metadata while a network-free Rust engine (`services/engine/`) cleans text, enforces safety gates, and merges duplicates.",
+      "I wanted to make it easier to check what already exists before starting a new build.",
+      "A Go service gathers software listings. A Rust engine then cleans the text, checks it against the safety rules and merges duplicate entries offline.",
     ],
     highlights: [
       "Strict separation between Go network harvesting and a sandboxed, no-network Rust processing engine.",
-      "Contract-first schema and policy-as-code takedown/safety rules reviewed via pull requests.",
-      "Planned web frontend and MCP server layers under active development.",
+      "Changes to the data format and content removal rules go through code review.",
+      "The web interface and MCP server are in development.",
     ],
     tags: ["Rust", "Go", "Systems", "Data Pipelines", "Open Source"],
     coverImage: {
-      // TODO: Drop a Similaire architecture diagram at `public/images/projects/similaire.jpg`.
-      src: null,
-      alt: "Similaire system architecture placeholder",
-      placeholderHint: "/images/projects/similaire.jpg",
-      caption: "Harvester and Rust safety-engine pipeline (image coming later).",
+      src: "/images/projects/similaire.jpeg",
+      alt: "Similaire showing an entry for Ollama",
     },
     links: {
       github: "https://github.com/Rellebruhh/Similaire",
@@ -445,23 +415,20 @@ export const projects: ProjectItem[] = [
     status: "Early Development",
     featured: false,
     summary:
-      "Turns existing Linux or Android devices into self-hosted home servers with interactive RAM allocation and encrypted remote access.",
+      "A tool for turning a Linux or Android device into a home server with adjustable memory limits and encrypted remote access.",
     description: [
-      "ServerAnythingYouWant (`sayw`) simplifies repurposing hardware you already own instead of renting cloud instances. It targets Debian 13 and Ubuntu 24.04+ on x86-64 and ARM64.",
-      "A local browser dashboard (`sayw open`) visualizes device RAM so users can allocate memory sliders, pick a website folder or app, toggle servers on and off, and expose links over encrypted connections.",
+      "I wanted to put spare hardware to work as a server. The Linux build targets Debian 13 and Ubuntu 24.04 or later on x86-64 and ARM64.",
+      "In the local dashboard, you can set a memory limit, choose a folder or app, start the server and share an encrypted link.",
     ],
     highlights: [
-      "Built in Rust with `.deb` packaging via `packaging/build.sh` for x86-64 and ARM64.",
-      "One-time local dashboard links with automatic 15-minute idle shutdown while servers keep running.",
-      "Private-by-default server lifecycle with full CLI parity.",
+      "Built in Rust and packaged for Debian on x86-64 and ARM64.",
+      "The local dashboard closes after 15 minutes of inactivity. Running servers stay online.",
+      "Servers start privately and can also be managed from the command line.",
     ],
     tags: ["Rust", "Systems", "Linux", "Self-Hosting", "Open Source"],
     coverImage: {
-      // TODO: Drop a sayw dashboard screenshot at `public/images/projects/sayw.jpg`.
-      src: null,
-      alt: "ServerAnythingYouWant dashboard placeholder",
-      placeholderHint: "/images/projects/sayw.jpg",
-      caption: "sayw RAM allocation dashboard (image coming later).",
+      src: "/images/projects/sayw.png",
+      alt: "Dashboard for setting the memory available to a server",
     },
     links: {
       github: "https://github.com/Rellebruhh/ServerAnythingYouWant",
@@ -477,26 +444,22 @@ export const projects: ProjectItem[] = [
     status: "Completed",
     featured: false,
     summary:
-      "Self-contained offline web prototype illustrating a tiered health-dataset access window with catalog search, open CSV previews, and application workflows.",
+      "An offline prototype for finding public health datasets, previewing sample files and requesting access to restricted records.",
     description: [
-      "Created for a 7-minute persuasive speech in Speech 30 at UP Diliman to make an abstract public-data proposal concrete and interactive.",
-      "Demonstrates three parts: a searchable public catalog, an open tier with instant sample CSV downloads, and an application tier for de-identified sensitive datasets with a fixed 10-working-day response commitment (sample data only; not affiliated with DOH, PhilHealth, or FDA).",
+      "For a seven-minute speech at UP Diliman, I built a demo so the audience could try my proposal for public access to health data.",
+      "Visitors can search a catalog, download sample CSV files or try a request form for restricted data. The proposed review period is ten working days.",
     ],
     highlights: [
-      "Zero-dependency single HTML file running offline across desktop and Android browsers.",
-      "Clearly scoped student concept prototype with explicit sample-data disclaimers.",
+      "The entire demo runs offline in a single HTML file on desktop and Android.",
+      "This student project uses sample data and has no affiliation with DOH, PhilHealth or the FDA.",
     ],
     tags: ["Web", "HTML", "UX Prototype", "Open Source"],
     coverImage: {
-      // TODO: Drop a prototype screenshot at `public/images/projects/research-access-window.jpg`.
-      src: null,
-      alt: "Research Access Window prototype placeholder",
-      placeholderHint: "/images/projects/research-access-window.jpg",
-      caption: "Offline health-data portal mockup (image coming later).",
+      src: "/images/projects/research-access.png",
+      alt: "Searchable catalog in the Research Access Window prototype",
     },
     links: {
-      github:
-        "https://github.com/Rellebruhh/research-access-window-prototype",
+      github: "https://github.com/Rellebruhh/research-access-window-prototype",
     },
   },
   {
@@ -505,24 +468,19 @@ export const projects: ProjectItem[] = [
     title: "Retracing Computers",
     category: "project",
     year: "Future",
-    role: "Personal Side Project (Upcoming)",
+    role: "Independent project",
     status: "Planned",
     featured: false,
     summary:
-      "A future fun project revisiting milestones in computing history — a placeholder repo parked for a later throwback build.",
+      "A planned series of experiments revisiting milestones in computing history.",
     description: [
-      "Planned personal exploration tracing how computing architectures, hardware, and programming paradigms evolved over time. Not yet started — kept here as a creative bookmark.",
+      "I want to trace how changes in hardware shaped the way people wrote programs.",
     ],
-    highlights: [
-      "Queued as a future fun side project.",
-      "Repository created to hold notes and throwback experiments.",
-    ],
+    highlights: [],
     tags: ["Computing History", "Planned", "Open Source"],
     coverImage: {
       src: null,
-      alt: "Retracing Computers future project placeholder",
-      placeholderHint: "/images/projects/retracing-computers.jpg",
-      caption: "Future computing-history throwback project.",
+      alt: "Retracing Computers future project",
     },
     links: {
       github: "https://github.com/Rellebruhh/Retracing-Computers",

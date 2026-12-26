@@ -4,12 +4,12 @@ import { useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-export type PortfolioImageAspect = "16/10" | "4/5" | "3/4" | "16/9" | "square";
+export type PortfolioImageAspect =
+  "4/3" | "16/10" | "4/5" | "3/4" | "16/9" | "square";
 
 export interface PortfolioImageProps {
   src: string | null;
   alt: string;
-  placeholderHint: string;
   aspect?: PortfolioImageAspect;
   className?: string;
   imgClassName?: string;
@@ -17,9 +17,11 @@ export interface PortfolioImageProps {
   unoptimized?: boolean;
   sizes?: string;
   label?: string;
+  repository?: boolean;
 }
 
 const ASPECT_CLASSES: Record<PortfolioImageAspect, string> = {
+  "4/3": "aspect-[4/3]",
   "16/10": "aspect-[16/10]",
   "4/5": "aspect-[4/5]",
   "3/4": "aspect-[3/4]",
@@ -27,18 +29,9 @@ const ASPECT_CLASSES: Record<PortfolioImageAspect, string> = {
   square: "aspect-square",
 };
 
-const ASPECT_LABELS: Record<PortfolioImageAspect, string> = {
-  "16/10": "16:10",
-  "4/5": "4:5",
-  "3/4": "3:4",
-  "16/9": "16:9",
-  square: "1:1",
-};
-
 export function PortfolioImage({
   src,
   alt,
-  placeholderHint,
   aspect = "16/10",
   className,
   imgClassName,
@@ -46,6 +39,7 @@ export function PortfolioImage({
   unoptimized = false,
   sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
   label,
+  repository = false,
 }: PortfolioImageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
@@ -59,7 +53,7 @@ export function PortfolioImage({
       className={cn(
         "relative w-full overflow-hidden rounded-sm border border-hairline bg-ash",
         ASPECT_CLASSES[aspect],
-        className
+        className,
       )}
     >
       {showImage && normalizedSrc ? (
@@ -80,20 +74,27 @@ export function PortfolioImage({
             onLoad={() => setLoadedSrc(normalizedSrc)}
             onError={() => setFailedSrc(normalizedSrc)}
             className={cn(
-              "object-cover transition-opacity duration-500 ease-out",
+              "object-contain transition-opacity duration-500 ease-out",
               priority || isLoaded ? "opacity-100" : "opacity-0",
-              imgClassName
+              imgClassName,
             )}
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-hairline"
-          />
         </>
+      ) : repository ? (
+        <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_center,#252d3b,#0d1117)]">
+          <Image
+            src="/images/github.svg"
+            alt="GitHub repository"
+            width={96}
+            height={96}
+            unoptimized
+            className="size-[40%] object-contain invert opacity-80"
+          />
+        </div>
       ) : (
         <div
           role="img"
-          aria-label={`${alt} — placeholder image slot`}
+          aria-label={label || alt}
           className="relative flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_35%,rgba(217,119,66,0.075),rgba(18,22,32,0.92)_52%,rgba(11,14,20,0.98)_100%)] p-5 text-center"
         >
           {/* Subtle atmospheric grid vignette */}
@@ -129,20 +130,6 @@ export function PortfolioImage({
             className="pointer-events-none absolute bottom-3 right-3 h-3.5 w-3.5 border-b border-r border-rune-gold/40"
           />
 
-          {/* Top metadata row */}
-          <div className="pointer-events-none absolute inset-x-5 top-4 flex items-center justify-between gap-2">
-            {label ? (
-              <span className="truncate font-mono text-[10px] uppercase tracking-[0.2em] text-rune-gold/80">
-                {label}
-              </span>
-            ) : (
-              <span />
-            )}
-            <span className="shrink-0 rounded-full border border-hairline bg-obsidian/70 px-2 py-0.5 font-mono text-[10px] tracking-[0.12em] text-muted-text">
-              {ASPECT_LABELS[aspect]}
-            </span>
-          </div>
-
           {/* Faint geometric emblem */}
           <svg
             aria-hidden="true"
@@ -150,7 +137,13 @@ export function PortfolioImage({
             className="relative mb-3 h-9 w-9 text-bone/20"
             fill="none"
           >
-            <circle cx="24" cy="24" r="18" stroke="currentColor" strokeWidth="0.8" />
+            <circle
+              cx="24"
+              cy="24"
+              r="18"
+              stroke="currentColor"
+              strokeWidth="0.8"
+            />
             <circle
               cx="24"
               cy="24"
@@ -168,7 +161,7 @@ export function PortfolioImage({
           </svg>
 
           <p className="relative max-w-full break-all rounded-sm border border-hairline bg-obsidian/70 px-2.5 py-1 font-mono text-[10.5px] leading-snug tracking-wide text-ash-text">
-            {placeholderHint}
+            {label || alt}
           </p>
         </div>
       )}

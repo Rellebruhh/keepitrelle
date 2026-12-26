@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Suspense } from "react";
 import { ProjectsArchive } from "@/components/projects/ProjectsArchive";
 import { RuneDivider } from "@/components/souls/RuneDivider";
@@ -7,11 +7,11 @@ import { getMergedProjects } from "@/lib/github-projects";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "Projects & Research",
-  description:
-    "Selected engineering builds, live-synced open-source GitHub repositories, and academic research publications.",
-};
+export const metadata = pageMetadata(
+  "/projects",
+  "Projects & Research",
+  "Explore Jonrelle Gabrinao’s software projects, embedded prototypes and research papers.",
+);
 
 function ProjectsArchiveFallback() {
   return (
@@ -50,7 +50,7 @@ function ProjectsArchiveFallback() {
 }
 
 export default async function ProjectsPage() {
-  const { items, liveSynced, syncedNewCount } = await getMergedProjects();
+  const { items } = await getMergedProjects();
 
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-16 md:px-10 md:py-24">
@@ -59,7 +59,7 @@ export default async function ProjectsPage() {
           eyebrow="I / ARCHIVE"
           title="Projects &"
           accent="research."
-          subtitle="A curated archive uniting engineered systems, live-synced open-source repositories from GitHub, and research papers readable directly in the browser. Paginated 6 entries per page."
+          subtitle="Try an app, explore the code or read a paper here in the archive."
           as="h1"
         />
       </header>
@@ -67,11 +67,7 @@ export default async function ProjectsPage() {
       <RuneDivider glyph="diamond" className="my-10 md:my-12" />
 
       <Suspense fallback={<ProjectsArchiveFallback />}>
-        <ProjectsArchive
-          items={items}
-          liveSynced={liveSynced}
-          syncedNewCount={syncedNewCount}
-        />
+        <ProjectsArchive items={items} />
       </Suspense>
     </div>
   );

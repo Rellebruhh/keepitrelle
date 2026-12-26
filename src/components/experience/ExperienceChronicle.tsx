@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -67,7 +66,6 @@ const RECOGNITION_META: Record<
 
 export function ExperienceChronicle() {
   const timelineRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
   const [expandedCompId, setExpandedCompId] = useState<string | null>(null);
   const [showAllCompetitions, setShowAllCompetitions] = useState(false);
 
@@ -80,6 +78,7 @@ export function ExperienceChronicle() {
     damping: 30,
     restDelta: 0.001,
   });
+  const tracerOpacity = useTransform(spineProgress, [0, 0.02], [0, 1]);
   const tracerTop = useTransform(spineProgress, [0, 1], ["0%", "100%"]);
 
   const visibleCompetitions = showAllCompetitions
@@ -87,13 +86,17 @@ export function ExperienceChronicle() {
     : competitions.slice(0, COMPETITIONS_PREVIEW_COUNT);
   const hiddenCompetitionsCount = Math.max(
     0,
-    competitions.length - COMPETITIONS_PREVIEW_COUNT
+    competitions.length - COMPETITIONS_PREVIEW_COUNT,
   );
 
   return (
     <div className="pt-14 sm:pt-16">
       {/* I. Career & Research Timeline */}
-      <section id="career" className="scroll-mt-24" aria-labelledby="career-heading">
+      <section
+        id="career"
+        className="scroll-mt-4"
+        aria-labelledby="career-heading"
+      >
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-rune-gold">
@@ -103,12 +106,12 @@ export function ExperienceChronicle() {
               id="career-heading"
               className="mt-2 font-serif text-3xl font-medium tracking-tight text-bone sm:text-4xl"
             >
-              Career &amp; research{" "}
-              <span className="italic text-ember">chronicle.</span>
+              Work &amp;{" "}
+              <span className="italic text-ember">volunteering.</span>
             </h2>
           </div>
           <p className="font-mono text-xs text-muted-text tabular-nums">
-            {String(experiences.length).padStart(2, "0")} roles recorded
+            {String(experiences.length).padStart(2, "0")} roles
           </p>
         </div>
 
@@ -116,25 +119,23 @@ export function ExperienceChronicle() {
           {/* Vertical ash hairline spine */}
           <div
             aria-hidden="true"
-            className="absolute bottom-3 left-[11px] top-3 border-l border-hairline sm:left-[13px]"
+            className="absolute bottom-3 left-[11px] top-9 sm:top-[2.625rem] border-l border-hairline sm:left-[13px]"
           />
 
           {/* Scroll-linked ember guide along the spine (inspired by story-road progression) */}
-          {!prefersReducedMotion && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-3 left-[11px] top-3 w-px sm:left-[13px]"
-            >
-              <motion.div
-                style={{ scaleY: spineProgress, transformOrigin: "top" }}
-                className="h-full w-full bg-gradient-to-b from-ember/80 via-ember-glow to-rune-gold/75 shadow-[0_0_8px_rgba(217,119,66,0.45)]"
-              />
-              <motion.span
-                style={{ top: tracerTop }}
-                className="absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[1px] bg-ember-glow shadow-[0_0_12px_rgba(232,141,90,0.9)]"
-              />
-            </div>
-          )}
+          <div
+            aria-hidden="true"
+            className="motion-reduce:hidden pointer-events-none absolute bottom-3 left-[11px] top-9 sm:top-[2.625rem] w-px sm:left-[13px]"
+          >
+            <motion.div
+              style={{ scaleY: spineProgress, transformOrigin: "top" }}
+              className="h-full w-full bg-gradient-to-b from-ember/80 via-ember-glow to-rune-gold/75 shadow-[0_0_8px_rgba(217,119,66,0.45)]"
+            />
+            <motion.span
+              style={{ top: tracerTop, opacity: tracerOpacity }}
+              className="absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[1px] bg-ember-glow shadow-[0_0_12px_rgba(232,141,90,0.9)]"
+            />
+          </div>
 
           <div className="space-y-8 sm:space-y-10">
             {experiences.map((item, idx) => (
@@ -166,7 +167,11 @@ export function ExperienceChronicle() {
                       initial={{ opacity: 0.25, scale: 0.65 }}
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={VIEWPORT}
-                      transition={{ duration: 0.55, delay: 0.2, ease: EASE_OUT }}
+                      transition={{
+                        duration: 0.55,
+                        delay: 0.2,
+                        ease: EASE_OUT,
+                      }}
                       className="h-2 w-2 rounded-full bg-ember shadow-[0_0_10px_rgba(232,141,90,0.65)] transition-colors duration-300 group-hover:bg-ember-glow"
                     />
                   </motion.span>
@@ -191,11 +196,17 @@ export function ExperienceChronicle() {
 
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-muted-text sm:flex-col sm:items-end sm:gap-1 sm:pt-1">
                       <span className="inline-flex items-center gap-1.5 tabular-nums text-ash-text">
-                        <Calendar className="h-3.5 w-3.5 text-ember/80" aria-hidden="true" />
+                        <Calendar
+                          className="h-3.5 w-3.5 text-ember/80"
+                          aria-hidden="true"
+                        />
                         {item.period}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-muted-text" aria-hidden="true" />
+                        <MapPin
+                          className="h-3.5 w-3.5 text-muted-text"
+                          aria-hidden="true"
+                        />
                         {item.location}
                       </span>
                     </div>
@@ -204,10 +215,12 @@ export function ExperienceChronicle() {
                   <div
                     className={cn(
                       "mt-5 grid gap-6",
-                      item.media && "lg:grid-cols-12 lg:items-start lg:gap-8"
+                      item.media && "lg:grid-cols-12 lg:items-start lg:gap-8",
                     )}
                   >
-                    <div className={cn(item.media ? "lg:col-span-7" : "max-w-3xl")}>
+                    <div
+                      className={cn(item.media ? "lg:col-span-7" : "max-w-3xl")}
+                    >
                       <p className="text-[0.95rem] leading-relaxed text-ash-text">
                         {item.summary}
                       </p>
@@ -231,12 +244,16 @@ export function ExperienceChronicle() {
                     </div>
 
                     {item.media && (
-                      <figure className="lg:col-span-5">
+                      <figure
+                        className={cn(
+                          "mx-auto w-full lg:col-span-5",
+                          item.media.aspect === "3/4" ? "max-w-52" : "max-w-md",
+                        )}
+                      >
                         <PortfolioImage
                           src={item.media.src}
                           alt={item.media.alt}
-                          placeholderHint={item.media.placeholderHint}
-                          aspect="16/10"
+                          aspect={item.media.aspect ?? "4/3"}
                           label="Experience Photo"
                           sizes="(min-width: 1024px) 420px, (min-width: 640px) 85vw, 100vw"
                           className="rounded-xl"
@@ -272,11 +289,12 @@ export function ExperienceChronicle() {
       <RuneDivider glyph="ember" className="my-16 sm:my-24" />
 
       {/* II. Education Showcase */}
-      <section id="education" className="scroll-mt-24">
+      <section id="education" className="scroll-mt-4">
         <SectionHeading
           eyebrow="II / ACADEMIA"
-          title="Education"
-          subtitle="Academic training, campus life, thesis work, and core coursework."
+          title="My"
+          accent="education."
+          subtitle="What I studied and the projects that grew out of it."
         />
 
         <div className="mt-10 space-y-8">
@@ -294,27 +312,35 @@ export function ExperienceChronicle() {
               className="kindled-card rounded-2xl p-6 sm:p-8"
             >
               <div className="grid gap-7 lg:grid-cols-12 lg:items-center lg:gap-9">
-                <figure className="lg:col-span-6">
-                  <PortfolioImage
-                    src={edu.media.src}
-                    alt={edu.media.alt}
-                    placeholderHint={edu.media.placeholderHint}
-                    aspect="16/10"
-                    label="Education Photo"
-                    sizes="(min-width: 1024px) 540px, 100vw"
-                    className="rounded-xl"
-                  />
-                  {edu.media.caption && (
-                    <figcaption className="mt-2.5 font-mono text-[11px] leading-relaxed text-muted-text">
-                      {edu.media.caption}
-                    </figcaption>
-                  )}
-                </figure>
+                {edu.media.src && (
+                  <figure className="mx-auto w-full max-w-[18rem] lg:col-span-4">
+                    <PortfolioImage
+                      src={edu.media.src}
+                      alt={edu.media.alt}
+                      aspect={edu.media.aspect ?? "3/4"}
+                      label="Education Photo"
+                      sizes="(min-width: 1024px) 540px, 100vw"
+                      className="rounded-xl"
+                    />
+                    {edu.media.caption && (
+                      <figcaption className="mt-2.5 font-mono text-[11px] leading-relaxed text-muted-text">
+                        {edu.media.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
 
-                <div className="flex flex-col lg:col-span-6">
+                <div
+                  className={cn(
+                    "flex min-w-0 flex-col @container",
+                    edu.media.src ? "lg:col-span-8" : "lg:col-span-12",
+                  )}
+                >
                   <div className="flex flex-wrap items-center justify-between gap-2.5">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-text">
-                      <span className="tabular-nums text-ash-text">{edu.period}</span>
+                      <span className="tabular-nums text-ash-text">
+                        {edu.period}
+                      </span>
                       <span aria-hidden="true" className="text-muted-text/60">
                         ·
                       </span>
@@ -323,23 +349,38 @@ export function ExperienceChronicle() {
 
                     {edu.honors && (
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-rune-gold/30 bg-rune-gold/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-rune-gold">
-                        <Award className="h-3 w-3 shrink-0" aria-hidden="true" />
+                        <Award
+                          className="h-3 w-3 shrink-0"
+                          aria-hidden="true"
+                        />
                         {edu.honors}
                       </span>
                     )}
                   </div>
 
                   <p className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-ember-glow/90">
-                    <GraduationCap className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <GraduationCap
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
                     {edu.institution}
                   </p>
 
-                  <h3 className="mt-1.5 font-serif text-2xl font-medium leading-tight text-bone sm:text-3xl">
+                  <h3
+                    className={cn(
+                      "mt-1.5 font-serif font-medium leading-tight text-bone",
+                      edu.featured
+                        ? "text-[min(1.875rem,7.4cqw)] tracking-tight"
+                        : "text-2xl sm:text-3xl",
+                    )}
+                  >
                     {edu.degree}
                   </h3>
-                  <p className="mt-0.5 font-serif text-lg italic text-ash-text">
-                    {edu.field}
-                  </p>
+                  {edu.field && (
+                    <p className="mt-0.5 font-serif text-lg italic text-ash-text">
+                      {edu.field}
+                    </p>
+                  )}
 
                   <p className="mt-4 text-[0.95rem] leading-relaxed text-ash-text">
                     {edu.summary}
@@ -395,7 +436,9 @@ export function ExperienceChronicle() {
                   className="flex items-baseline justify-between gap-3 border-b border-hairline/70 pb-2.5 text-sm"
                 >
                   <div className="min-w-0">
-                    <span className="font-medium text-bone/90">{sem.title}</span>
+                    <span className="font-medium text-bone/90">
+                      {sem.title}
+                    </span>
                     <span className="block font-mono text-[11px] text-muted-text">
                       {sem.organizer}
                     </span>
@@ -413,7 +456,7 @@ export function ExperienceChronicle() {
       <RuneDivider glyph="diamond" className="my-16 sm:my-24" />
 
       {/* III. Recognition & Credentials */}
-      <section id="recognition" className="scroll-mt-24">
+      <section id="recognition" className="scroll-mt-4">
         <SectionHeading
           eyebrow="III / CREDENTIALS"
           title="Recognition &"
@@ -441,7 +484,7 @@ export function ExperienceChronicle() {
                   <span
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em]",
-                      badgeClass
+                      badgeClass,
                     )}
                   >
                     <Icon className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -482,7 +525,7 @@ export function ExperienceChronicle() {
               <p className="font-mono text-[11px] tabular-nums text-muted-text">
                 {certificationGroups.reduce(
                   (total, group) => total + group.items.length,
-                  0
+                  0,
                 )}{" "}
                 certifications
               </p>
@@ -490,10 +533,7 @@ export function ExperienceChronicle() {
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {certificationGroups.map((group) => (
-                <div
-                  key={group.id}
-                  className="kindled-card rounded-2xl p-6"
-                >
+                <div key={group.id} className="kindled-card rounded-2xl p-6">
                   <div className="mb-4 flex items-center justify-between gap-3 border-b border-hairline pb-3">
                     <h4 className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-bone/90">
                       <BadgeCheck
@@ -542,13 +582,13 @@ export function ExperienceChronicle() {
       {/* IV. Technical Stack Matrix */}
       <section
         id="stack"
-        className="mt-20 scroll-mt-24 border-t border-hairline pt-16 sm:mt-24 sm:pt-20"
+        className="mt-20 scroll-mt-4 border-t border-hairline pt-16 sm:mt-24 sm:pt-20"
       >
         <SectionHeading
           eyebrow="IV / TOOLING"
           title="Technical"
           accent="stack."
-          subtitle="Core languages, frameworks, research utilities, and infrastructure."
+          subtitle="The languages and tools I use for software, electronics and research."
         />
 
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -599,7 +639,7 @@ export function ExperienceChronicle() {
         <section
           id="competitions"
           aria-labelledby="competitions-heading"
-          className="mt-16 scroll-mt-24 border-t border-hairline pt-12 sm:mt-20 sm:pt-14"
+          className="mt-16 scroll-mt-4 border-t border-hairline pt-12 sm:mt-20 sm:pt-14"
         >
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -614,8 +654,8 @@ export function ExperienceChronicle() {
                 <span className="italic text-ash-text">participation.</span>
               </h2>
               <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-muted-text sm:text-sm">
-                Hackathons, contests, and community events joined along the way —
-                logged quietly for completeness rather than as CV spotlights.
+                Hackathons, contests, and community events joined along the way
+                — logged quietly for completeness rather than as CV spotlights.
               </p>
             </div>
             <p className="font-mono text-[11px] tabular-nums text-muted-text">
@@ -666,7 +706,7 @@ export function ExperienceChronicle() {
                           aria-hidden="true"
                           className={cn(
                             "h-3.5 w-3.5 text-muted-text transition-transform duration-200",
-                            isOpen && "rotate-180 text-ember"
+                            isOpen && "rotate-180 text-ember",
                           )}
                         />
                       </div>
@@ -717,8 +757,17 @@ export function ExperienceChronicle() {
                               rel="noopener noreferrer"
                               className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-ash-text underline-offset-4 transition-colors hover:text-ember hover:underline"
                             >
-                              <span>Reference</span>
-                              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                              <span>
+                                {entry.link.includes("github.com")
+                                  ? "GitHub"
+                                  : entry.link.endsWith(".pdf")
+                                    ? "View PDF"
+                                    : "Event page"}
+                              </span>
+                              <ArrowUpRight
+                                className="h-3 w-3"
+                                aria-hidden="true"
+                              />
                             </a>
                           )}
                         </div>

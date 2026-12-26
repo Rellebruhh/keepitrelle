@@ -6,6 +6,8 @@ const EXCLUDED_REPOS = new Set([
   "keepitrelle",
   "personal-portfolio",
   "backend-assignment-1",
+  "renshu",
+  "core",
 ]);
 
 interface GitHubRepo {
@@ -20,6 +22,7 @@ interface GitHubRepo {
   stargazers_count: number;
   fork: boolean;
   archived: boolean;
+  private?: boolean;
   created_at: string;
   pushed_at: string;
 }
@@ -31,7 +34,11 @@ export interface MergedProjectsResult {
 }
 
 function normalizeGitHubUrl(url: string): string {
-  return url.trim().toLowerCase().replace(/\.git$/, "").replace(/\/+$/, "");
+  return url
+    .trim()
+    .toLowerCase()
+    .replace(/\.git$/, "")
+    .replace(/\/+$/, "");
 }
 
 function formatRepoTitle(name: string): string {
@@ -52,7 +59,9 @@ function toSafeSlug(name: string): string {
 function mapRepoToProjectItem(repo: GitHubRepo): ProjectItem {
   const slug = toSafeSlug(repo.name) || `repo-${repo.id}`;
   const yearSource = repo.pushed_at || repo.created_at;
-  const year = yearSource ? String(new Date(yearSource).getUTCFullYear()) : "2026";
+  const year = yearSource
+    ? String(new Date(yearSource).getUTCFullYear())
+    : "2026";
   const tagSet = new Set<string>(["Open Source"]);
 
   if (repo.language) {
@@ -71,7 +80,7 @@ function mapRepoToProjectItem(repo: GitHubRepo): ProjectItem {
 
   const summary =
     repo.description?.trim() ||
-    `Public${repo.language ? ` ${repo.language}` : ""} repository synced live from GitHub.`;
+    `Public${repo.language ? ` ${repo.language}` : ""} project on GitHub.`;
 
   const demo =
     repo.homepage && /^https?:\/\//i.test(repo.homepage.trim())
@@ -90,24 +99,12 @@ function mapRepoToProjectItem(repo: GitHubRepo): ProjectItem {
     source: "github",
     stars: repo.stargazers_count,
     summary,
-    description: [
-      summary,
-      "Automatically synced from GitHub on Vercel via incremental static regeneration. Visit the repository for source code, documentation, and latest commits.",
-    ],
-    highlights: [
-      repo.language
-        ? `Primary language: ${repo.language}.`
-        : "Public open-source repository on GitHub.",
-      repo.stargazers_count > 0
-        ? `GitHub stars: ${repo.stargazers_count}.`
-        : "Live-synced directly from github.com/Rellebruhh.",
-    ],
+    description: [],
+    highlights: repo.language ? [`Primary language: ${repo.language}.`] : [],
     tags: Array.from(tagSet).slice(0, 5),
     coverImage: {
       src: null,
-      alt: `${repo.name} repository preview placeholder`,
-      placeholderHint: `/images/projects/${slug}.jpg`,
-      caption: "Auto-synced from GitHub — drop a preview image anytime.",
+      alt: `${repo.name} repository`,
     },
     links: {
       github: repo.html_url,
@@ -137,6 +134,7 @@ export async function getMergedProjects(): Promise<MergedProjectsResult> {
       `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated&type=owner`,
       {
         headers,
+        signal: AbortSignal.timeout(5000),
         next: { revalidate: 3600 },
       },
     );
@@ -184,14 +182,32 @@ export async function getMergedProjects(): Promise<MergedProjectsResult> {
       };
     });
 
+    const slugs = new Set(curatedProjects.map((item) => item.slug));
     const autoSyncedItems = repos
       .filter((repo) => {
-        if (repo.fork || repo.archived) return false;
+        if (repo.private || repo.fork || repo.archived) return false;
+        const publicText = [
+          repo.name,
+          repo.description,
+          repo.homepage,
+          ...(repo.topics ?? []),
+        ].join(" ");
+        if (
+          /fly[ _-]?rank|backend[ _-]assignment[ _-]1|philippine[ _-]geography[ _-]olympiad|(?:\+63|0)9(?:[ -]?\d){9}/i.test(
+            publicText,
+          )
+        )
+          return false;
         if (EXCLUDED_REPOS.has(repo.name.toLowerCase())) return false;
         if (curatedUrls.has(normalizeGitHubUrl(repo.html_url))) return false;
         return true;
       })
-      .map(mapRepoToProjectItem);
+      .map((repo) => {
+        const item = mapRepoToProjectItem(repo);
+        while (slugs.has(item.slug)) item.slug += "-" + repo.id;
+        slugs.add(item.slug);
+        return item;
+      });
 
     return {
       items: [...enrichedCurated, ...autoSyncedItems],
