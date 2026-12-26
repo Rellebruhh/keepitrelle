@@ -52,6 +52,17 @@ export interface StackGroup {
   items: string[];
 }
 
+export interface CompetitionItem {
+  id: string;
+  event: string;
+  organizer: string;
+  year: string;
+  track?: string;
+  outcome?: string;
+  note?: string;
+  link?: string;
+}
+
 export const experiences: ExperienceItem[] = [
   {
     id: "role-01",
@@ -267,5 +278,45 @@ export const stackGroups: StackGroup[] = [
       "Vercel",
       "Observability",
     ],
+  },
+];
+
+// TODO: Replace with hackathons, contests, and community competitions you joined.
+// Kept intentionally understated on /experience (never spotlighted on Home or hero).
+export const competitions: CompetitionItem[] = [
+  {
+    id: "comp-01",
+    event: "National Hackathon or Innovation Challenge [Placeholder]",
+    organizer: "Organizer / Host Organization",
+    year: "2026",
+    track: "Applied AI / Systems",
+    outcome: "Finalist",
+    note: "Brief optional context: team role, prototype built, or problem statement tackled over the event window.",
+  },
+  {
+    id: "comp-02",
+    event: "University Programming or Data Contest [Placeholder]",
+    organizer: "Department / Student Chapter",
+    year: "2025",
+    track: "Algorithms / ML",
+    outcome: "Participant",
+    note: "Optional 1-line note on team setup, dataset, or key takeaway.",
+  },
+  {
+    id: "comp-03",
+    event: "Robotics or Hardware Build Challenge [Placeholder]",
+    organizer: "Organizer Name",
+    year: "2025",
+    track: "Embedded / Robotics",
+    outcome: "Shortlisted",
+    note: "Optional note covering sensor integration, control loop, or team contribution.",
+  },
+  {
+    id: "comp-04",
+    event: "Open Engineering or Pitch Event [Placeholder]",
+    organizer: "Community / Cohort Name",
+    year: "2024",
+    track: "Prototype Demo",
+    outcome: "Participant",
   },
 ];

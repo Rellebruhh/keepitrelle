@@ -1,16 +1,27 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useRef, useState } from "react";
 import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
+import {
+  ArrowUpRight,
   Award,
   BadgeCheck,
   BookOpen,
   Calendar,
+  ChevronDown,
   GraduationCap,
   Landmark,
   MapPin,
 } from "lucide-react";
 import {
+  competitions,
   education,
   experiences,
   recognitions,
@@ -22,9 +33,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { RuneDivider } from "@/components/souls/RuneDivider";
 import { cn } from "@/lib/utils";
 
-const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+const EASE_OUT = [0.2, 0.8, 0.2, 1] as const;
 const VIEWPORT = { once: true, amount: "some" as const };
 const ROMAN = ["I", "II", "III", "IV", "V", "VI"] as const;
+const COMPETITIONS_PREVIEW_COUNT = 5;
 
 const RECOGNITION_META: Record<
   RecognitionItem["kind"],
@@ -52,6 +64,30 @@ const RECOGNITION_META: Record<
 };
 
 export function ExperienceChronicle() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [expandedCompId, setExpandedCompId] = useState<string | null>(null);
+  const [showAllCompetitions, setShowAllCompetitions] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 68%", "end 72%"],
+  });
+  const spineProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+  const tracerTop = useTransform(spineProgress, [0, 1], ["0%", "100%"]);
+
+  const visibleCompetitions = showAllCompetitions
+    ? competitions
+    : competitions.slice(0, COMPETITIONS_PREVIEW_COUNT);
+  const hiddenCompetitionsCount = Math.max(
+    0,
+    competitions.length - COMPETITIONS_PREVIEW_COUNT
+  );
+
   return (
     <div className="pt-14 sm:pt-16">
       {/* I. Career & Research Timeline */}
@@ -74,12 +110,29 @@ export function ExperienceChronicle() {
           </p>
         </div>
 
-        <div className="relative pl-9 sm:pl-12">
+        <div ref={timelineRef} className="relative pl-9 sm:pl-12">
           {/* Vertical ash hairline spine */}
           <div
             aria-hidden="true"
             className="absolute bottom-3 left-[11px] top-3 border-l border-hairline sm:left-[13px]"
           />
+
+          {/* Scroll-linked ember guide along the spine (inspired by story-road progression) */}
+          {!prefersReducedMotion && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-3 left-[11px] top-3 w-px sm:left-[13px]"
+            >
+              <motion.div
+                style={{ scaleY: spineProgress, transformOrigin: "top" }}
+                className="h-full w-full bg-gradient-to-b from-ember/80 via-ember-glow to-rune-gold/75 shadow-[0_0_8px_rgba(217,119,66,0.45)]"
+              />
+              <motion.span
+                style={{ top: tracerTop }}
+                className="absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[1px] bg-ember-glow shadow-[0_0_12px_rgba(232,141,90,0.9)]"
+              />
+            </div>
+          )}
 
           <div className="space-y-8 sm:space-y-10">
             {experiences.map((item, idx) => (
@@ -436,6 +489,158 @@ export function ExperienceChronicle() {
           ))}
         </div>
       </section>
+
+      {/* V. Competitions & Participation (intentionally understated ledger) */}
+      {competitions.length > 0 && (
+        <section
+          id="competitions"
+          aria-labelledby="competitions-heading"
+          className="mt-16 scroll-mt-24 border-t border-hairline pt-12 sm:mt-20 sm:pt-14"
+        >
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-text">
+                V / ARCHIVE LOG
+              </p>
+              <h2
+                id="competitions-heading"
+                className="mt-1.5 font-serif text-2xl font-medium tracking-tight text-bone/90 sm:text-[1.75rem]"
+              >
+                Competitions &amp;{" "}
+                <span className="italic text-ash-text">participation.</span>
+              </h2>
+              <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-muted-text sm:text-sm">
+                Hackathons, contests, and community events joined along the way —
+                logged quietly for completeness rather than as CV spotlights.
+              </p>
+            </div>
+            <p className="font-mono text-[11px] tabular-nums text-muted-text">
+              {String(competitions.length).padStart(2, "0")} entries
+            </p>
+          </div>
+
+          <ul
+            role="list"
+            className="mt-7 divide-y divide-hairline border-y border-hairline"
+          >
+            {visibleCompetitions.map((entry) => {
+              const hasDetails = Boolean(entry.note || entry.link);
+              const isOpen = expandedCompId === entry.id;
+              return (
+                <li key={entry.id} className="py-0">
+                  {hasDetails ? (
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() =>
+                        setExpandedCompId(isOpen ? null : entry.id)
+                      }
+                      className="group flex w-full flex-col gap-2 py-3.5 text-left transition-colors duration-200 hover:bg-ash/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ember sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-2"
+                    >
+                      <div className="flex min-w-0 items-baseline gap-4">
+                        <span className="w-11 shrink-0 font-mono text-[11px] tabular-nums text-muted-text">
+                          {entry.year}
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-sm font-medium text-bone/85 transition-colors duration-200 group-hover:text-bone">
+                            {entry.event}
+                          </span>
+                          <span className="block font-mono text-[11px] text-muted-text">
+                            {entry.organizer}
+                            {entry.track ? ` · ${entry.track}` : ""}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex shrink-0 items-center gap-3 pl-15 sm:pl-0">
+                        {entry.outcome && (
+                          <span className="rounded-full border border-hairline bg-obsidian/60 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ash-text">
+                            {entry.outcome}
+                          </span>
+                        )}
+                        <ChevronDown
+                          aria-hidden="true"
+                          className={cn(
+                            "h-3.5 w-3.5 text-muted-text transition-transform duration-200",
+                            isOpen && "rotate-180 text-ember"
+                          )}
+                        />
+                      </div>
+                    </button>
+                  ) : (
+                    <div className="flex flex-col gap-2 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-2">
+                      <div className="flex min-w-0 items-baseline gap-4">
+                        <span className="w-11 shrink-0 font-mono text-[11px] tabular-nums text-muted-text">
+                          {entry.year}
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-sm font-medium text-bone/85">
+                            {entry.event}
+                          </span>
+                          <span className="block font-mono text-[11px] text-muted-text">
+                            {entry.organizer}
+                            {entry.track ? ` · ${entry.track}` : ""}
+                          </span>
+                        </div>
+                      </div>
+                      {entry.outcome && (
+                        <span className="w-fit shrink-0 rounded-full border border-hairline bg-obsidian/60 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ash-text sm:ml-0 ml-15">
+                          {entry.outcome}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  <AnimatePresence initial={false}>
+                    {hasDetails && isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.24, ease: EASE_OUT }}
+                        className="overflow-hidden"
+                      >
+                        <div className="flex flex-col gap-2.5 pb-4 pl-15 pr-4 sm:flex-row sm:items-center sm:justify-between sm:pl-[4.25rem]">
+                          {entry.note && (
+                            <p className="max-w-2xl text-xs leading-relaxed text-ash-text sm:text-[0.84rem]">
+                              {entry.note}
+                            </p>
+                          )}
+                          {entry.link && (
+                            <a
+                              href={entry.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-ash-text underline-offset-4 transition-colors hover:text-ember hover:underline"
+                            >
+                              <span>Reference</span>
+                              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </li>
+              );
+            })}
+          </ul>
+
+          {hiddenCompetitionsCount > 0 && (
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={() => setShowAllCompetitions((prev) => !prev)}
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-text transition-colors hover:text-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+              >
+                {showAllCompetitions
+                  ? "Show fewer entries"
+                  : `Show all (${competitions.length})`}
+              </button>
+            </div>
+          )}
+        </section>
+      )}
     </div>
   );
 }

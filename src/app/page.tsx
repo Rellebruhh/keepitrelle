@@ -9,7 +9,13 @@ import {
   MapPin,
 } from "lucide-react";
 
-import { HeroReveal, SectionReveal, StaggerItem } from "@/components/home/HomeMotion";
+import {
+  EmberUnderline,
+  HeroReveal,
+  LineRise,
+  SectionReveal,
+  StaggerItem,
+} from "@/components/home/HomeMotion";
 import { CoiledSwordSvg } from "@/components/souls/CoiledSwordSvg";
 import { DarksignBackdrop } from "@/components/souls/DarksignBackdrop";
 import { RuneDivider } from "@/components/souls/RuneDivider";
@@ -66,15 +72,21 @@ export default function HomePage() {
                 </div>
 
                 <h1 className="mt-5 font-serif text-bone">
-                  <span className="block text-[clamp(1.65rem,2.6vw,2.15rem)] font-medium leading-tight tracking-[0.015em] text-bone/95">
-                    {siteConfig.name}
-                  </span>
-                  <span className="mt-1.5 block text-[clamp(3.15rem,6.8vw,5.4rem)] font-normal leading-[0.94] tracking-[-0.025em] text-bone">
-                    {siteConfig.headlinePrefix}{" "}
-                    <em className="font-normal italic text-ember">
-                      {siteConfig.headlineAccent}
-                    </em>
-                  </span>
+                  <LineRise delay={0.04} className="pb-1">
+                    <span className="block text-[clamp(1.65rem,2.6vw,2.15rem)] font-medium leading-tight tracking-[0.015em] text-bone/95">
+                      {siteConfig.name}
+                    </span>
+                  </LineRise>
+                  <LineRise delay={0.14} className="mt-1 pb-3">
+                    <span className="block text-[clamp(3.15rem,6.8vw,5.4rem)] font-normal leading-[0.98] tracking-[-0.025em] text-bone">
+                      {siteConfig.headlinePrefix}{" "}
+                      <EmberUnderline delay={0.48}>
+                        <em className="font-normal italic text-ember">
+                          {siteConfig.headlineAccent}
+                        </em>
+                      </EmberUnderline>
+                    </span>
+                  </LineRise>
                 </h1>
               </HeroReveal>
 
@@ -201,7 +213,7 @@ export default function HomePage() {
                   className="pointer-events-none absolute -bottom-2 -right-2 h-4 w-4 border-b border-r border-rune-gold/60"
                 />
 
-                <figure className="relative rounded-sm border border-hairline bg-ash/85 p-2.5 shadow-[0_32px_90px_-28px_rgba(0,0,0,0.88)] backdrop-blur-sm">
+                <figure className="ember-float relative rounded-sm border border-hairline bg-ash/85 p-2.5 shadow-[0_32px_90px_-28px_rgba(0,0,0,0.88)] backdrop-blur-sm">
                   <PortfolioImage
                     src={siteConfig.portrait.src}
                     alt={siteConfig.portrait.alt}
