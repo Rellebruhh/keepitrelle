@@ -1,6 +1,6 @@
-// Verified from your attached resume, GitHub profile, and research papers.
-// Drop personal photos into `public/images/experience/` and `public/images/education/`
-// and replace `src: null` when ready.
+// Verified from your attached LinkedIn Profile.pdf, resume PDF, GitHub profile,
+// and research papers. Drop photos into `public/images/experience/` and
+// `public/images/education/` and replace `src: null` when ready.
 
 export interface MediaSlot {
   src: string | null;
@@ -73,38 +73,65 @@ export interface CompetitionItem {
 export const experiences: ExperienceItem[] = [
   {
     id: "freelance-engineer",
-    // TODO: Add specific client project highlights or services you want emphasized.
     role: "Freelance Engineer & Developer",
     organization: "Independent",
     type: "Freelance",
     period: "Present",
-    location: "Remote / Metro Manila, Philippines",
+    location: "Remote / Philippines",
     summary:
       "Designing and building software systems, AI/ML workflows, full-stack web apps, and embedded/edge prototypes for clients and collaborative projects.",
     highlights: [
       "Available for scoped engineering, ML/AI workflow automation, and rapid prototype builds.",
       "End-to-end delivery spanning Python, Rust, C/C++, TypeScript/Next.js, and hardware-connected systems.",
     ],
-    stack: ["Python", "Rust", "C / C++", "TypeScript", "Next.js", "AI Workflows"],
+    stack: ["Python", "Rust", "C / C++", "TypeScript", "Next.js", "n8n"],
+  },
+  {
+    id: "up-dss",
+    role: "Fellow",
+    organization: "UP Data Science Society",
+    type: "Organization",
+    period: "Dec 2026 — Present",
+    location: "UP Diliman, Quezon City",
+    summary:
+      "Fellow at the UP Data Science Society, contributing to collaborative learning and applied data science and machine learning initiatives.",
+    highlights: [
+      "Active fellow engaging with data science, machine learning, and statistical modeling projects at UP Diliman.",
+    ],
+    stack: ["Python", "Machine Learning", "Pandas", "Data Science"],
+  },
+  {
+    id: "up-physa",
+    role: "Academic Affairs Member",
+    organization: "UP Physics Association",
+    type: "Organization",
+    period: "Nov 2026 — Present",
+    location: "UP Diliman, Quezon City",
+    summary:
+      "Member of the Academic Affairs committee at the UP Physics Association, supporting academic initiatives and peer learning for physics students.",
+    highlights: [
+      "Supporting academic programs and collaborative study initiatives within the UP Diliman physics community.",
+    ],
+    stack: ["Physics", "Academic Affairs", "Mathematical Modeling"],
   },
   {
     id: "nyha-robotics",
-    // TODO: Confirm exact start/end months and add concrete impact bullets.
-    role: "AI & Automation Intern",
-    organization: "NYHA Robotics",
+    role: "Learning Development Mentee · AI & Automation Intern",
+    organization: "NYHA Robotics by Sentience Solutions Inc.",
     type: "Internship",
-    period: "Present",
+    period: "Mar 2026 — Present",
     location: "Philippines",
     summary:
-      "Worked across AI and automation workflows supporting NYHA Robotics following earlier robotics training through the NYHA Robotics Learning Program (2023).",
+      "Part of NYHA's initiatives to build democratized robotics education in the Philippines, working across learning development, robotics, and AI/automation workflows.",
     highlights: [
-      "TODO: Add 2–3 concise bullets summarizing systems, pipelines, or automations shipped during your internship.",
+      "Supporting accessible robotics education initiatives and hands-on learning content.",
+      "Building AI and automation workflows following earlier participation in the NYHA Robotics 3-Day Learning Program (2023).",
     ],
-    stack: ["Python", "AI & Automation", "Robotics", "Docker", "n8n"],
+    stack: ["Python", "AI & Automation", "Robotics", "Arduino", "ROS2", "n8n"],
     media: {
       // TODO: Drop a photo at `public/images/experience/nyha-robotics.jpg`.
       src: null,
-      alt: "NYHA Robotics internship photo placeholder",
+      alt: "NYHA Robotics photo placeholder",
       placeholderHint: "/images/experience/nyha-robotics.jpg",
       caption: "Optional team, workshop, or robotics lab photo.",
     },
@@ -123,19 +150,47 @@ export const experiences: ExperienceItem[] = [
     ],
     stack: ["Python", "HTTP APIs", "Backend Engineering"],
   },
+  {
+    id: "tagpaw-ph",
+    role: "Chief Executive Officer",
+    organization: "TagPaw PH",
+    type: "Leadership",
+    period: "Aug 2025 — May 2026",
+    location: "Taguig, Metro Manila, Philippines",
+    summary:
+      "Led TagPaw PH, a student-founded venture developing NFC pet tags — overseeing product systems, services, innovation, and team execution.",
+    highlights: [
+      "Placed Top 10 National Finalist in the JA Philippines Business Skills Pass.",
+      "Focused on customer safety, reliable product delivery, and building a collaborative team culture.",
+    ],
+    stack: ["Product Leadership", "NFC Hardware", "Operations"],
+  },
+  {
+    id: "ja-philippines",
+    role: "Student Trainee",
+    organization: "JA Philippines, Inc.",
+    type: "Program",
+    period: "Sep 2024 — May 2026",
+    location: "Taguig, Metro Manila, Philippines",
+    summary:
+      "Completed nearly two years of entrepreneurship, business skills, and applied leadership training through JA Philippines programs.",
+    highlights: [
+      "Completed the Business Skills Pass Program (2024–2025) and led TagPaw PH through Company of the Year 2025.",
+    ],
+    stack: ["Entrepreneurship", "Business Strategy", "Leadership"],
+  },
 ];
 
 export const education: EducationItem[] = [
   {
     id: "up-diliman",
-    // TODO: Add your exact entry year, expected graduation year, and coursework.
     institution: "University of the Philippines Diliman",
     degree: "Bachelor of Science",
     field: "Physics",
-    period: "Present",
+    period: "May 2026 — Jun 2030 (Expected)",
     location: "Quezon City, Philippines",
     summary:
-      "Undergraduate physics training grounding current interests in statistical mechanics, parallel computing, and AI quantization.",
+      "Undergraduate physics training grounding current interests in statistical mechanics, parallel computing, and AI quantization. Active in the UP Data Science Society and UP Physics Association.",
     coursework: [
       "Statistical Mechanics",
       "Mathematical Physics",
@@ -156,9 +211,9 @@ export const education: EducationItem[] = [
     institution: "Taguig Science High School",
     degree: "Senior High School Diploma",
     field: "Science, Technology, Engineering, and Mathematics (STEM)",
-    period: "2024 — 2026",
+    period: "2024 — Mar 2026",
     location: "Taguig City, Philippines",
-    honors: "With High Honors (2024–2025)",
+    honors: "With High Honors · Best in Research Award",
     summary:
       "Completed quantitative, computational, and robotics research spanning edge AI drowsiness detection, mathematical hemodynamic modeling, and multi-energy cold-chain transport.",
     thesisTitle:
@@ -183,7 +238,7 @@ export const education: EducationItem[] = [
     institution: "Taguig Science High School",
     degree: "Junior High School",
     field: "Science High School Curriculum",
-    period: "2020 — 2024",
+    period: "Oct 2020 — 2024",
     location: "Taguig City, Philippines",
     honors: "With Honors · Best in TVL–ICT · Leadership Awardee",
     summary:
@@ -206,6 +261,15 @@ export const education: EducationItem[] = [
 
 export const recognitions: RecognitionItem[] = [
   {
+    id: "rec-ust-tuklas-2026",
+    title: "Best STM Research Award — TUKLAS 2026",
+    issuer: "University of Santo Tomas — SHS Research Congress",
+    year: "2026",
+    kind: "Honor",
+    description:
+      "Awarded Best Science, Technology, and Mathematics Research for EyeDriveSafe; also recognized with the Best in Research Award at Taguig Science High School.",
+  },
+  {
     id: "rec-eyedrivesafe-doi",
     title: "EyeDriveSafe (Zenodo Record)",
     issuer: "Zenodo · Taguig Science High School",
@@ -225,21 +289,30 @@ export const recognitions: RecognitionItem[] = [
   },
   {
     id: "rec-academic-honors",
-    title: "With High Honors & JHS Academic Honors",
+    title: "Academic Honors & Leadership Awards",
     issuer: "Taguig Science High School",
     year: "2020 — 2025",
     kind: "Honor",
     description:
-      "With High Honors (2024–2025), With Honors (2020–2024), Best in Technical-Vocational – ICT (2023–2024), and Leadership Awardee (2023–2024).",
+      "With High Honors (2024–2025), With Honors (2020–2024), Outstanding Performance in TVL–ICT ('23–'24), and Leadership Award ('23–'24).",
   },
   {
-    id: "rec-dstf-2025",
-    title: "2nd Place — Division Science & Technology Fair",
-    issuer: "SDO-TAPAT · Mathematics & Computational Science (Individual)",
-    year: "2025",
-    kind: "Honor",
+    id: "rec-cert-ml",
+    title: "Calculus for ML & Data Science · Advanced Learning Algorithms",
+    issuer: "Online Specialization & Kaggle Python",
+    year: "2025–2026",
+    kind: "Certification",
     description:
-      "Placed 2nd in the Mathematics and Computational Science individual category at the Division Science and Technology Fair 2025.",
+      "Completed Calculus for Machine Learning and Data Science, Advanced Learning Algorithms, and Kaggle Python.",
+  },
+  {
+    id: "rec-cert-n8n",
+    title: "n8n101 & n8n103 — Workflow & AI Automation",
+    issuer: "n8n Academy",
+    year: "2026",
+    kind: "Certification",
+    description:
+      "Completed N8N101 (Essentials: Your First Workflows) and n8n103 (In Practice: AI, Testing, and Best Practices).",
   },
 ];
 
@@ -274,31 +347,31 @@ export const stackGroups: StackGroup[] = [
   {
     id: "languages",
     category: "Languages",
-    items: ["Python", "C", "C++", "Rust", "JavaScript", "TypeScript", "HTML5"],
+    items: ["Python", "C", "C++", "Rust", "JavaScript", "TypeScript", "HTML / CSS"],
   },
   {
     id: "ai-data",
-    category: "AI & Applied Math",
+    category: "AI & Data Science",
     items: [
       "AI Quantization",
       "PyTorch",
-      "Edge Impulse",
-      "MobileNetV2",
-      "ResNet-18",
-      "Statistical Modeling",
+      "OpenCV",
+      "NumPy",
       "Pandas",
+      "Matplotlib",
+      "Edge Impulse",
     ],
   },
   {
-    id: "systems-edge",
+    id: "systems-robotics",
     category: "Systems & Robotics",
     items: [
       "Parallel Computing",
-      "Arduino Uno Q",
+      "ROS2",
+      "Arduino / Uno Q",
       "ESP32",
       "Flask & Socket.IO",
       "MQTT / IoT Cloud",
-      "Linux / Ubuntu",
     ],
   },
   {
@@ -318,8 +391,26 @@ export const competitions: CompetitionItem[] = [
     year: "2026",
     track: "SureCure — Counterfeit Medicine Screening",
     outcome: "Top 10 National Finalist",
-    note: "Served as ML Lead on SureCure: an Android screening tool for 20 common Philippine OTC medicines and vitamins using a fine-tuned ResNet-18, conformally calibrated Mahalanobis guard, OCR, and FDA Philippines verification.",
+    note: "Served as ML Lead on SureCure (Nov 2026): an Android screening tool for 20 common Philippine OTC medicines and vitamins using a fine-tuned ResNet-18, conformally calibrated Mahalanobis guard, OCR, and FDA Philippines verification.",
     link: "https://github.com/Rellebruhh/SureCure",
+  },
+  {
+    id: "brainiac-vox",
+    event: "BRAINIAC: Clash of the Sci-Tech Champs",
+    organizer: "Robotics · Advanced Level Category",
+    year: "2026",
+    track: "VOX — Medical Transport Box",
+    outcome: "2nd Runner-Up",
+    note: "Co-developed VOX, a multi-energy (AC, battery, solar) thermoelectric medical transport box with ESP32 real-time monitoring and integrity indicators.",
+    link: "/papers/vox-medical-transport-box.pdf",
+  },
+  {
+    id: "bida-lourdes",
+    event: "BIDA Lourdes Best Robotics Project",
+    organizer: "Our Lady of Lourdes",
+    year: "2026",
+    track: "Applied Medical Robotics",
+    outcome: "3rd Runner-Up",
   },
   {
     id: "ppo-2026",
@@ -329,14 +420,20 @@ export const competitions: CompetitionItem[] = [
     outcome: "Merit Awardee",
   },
   {
-    id: "brainiac-vox",
-    event: "BRAINIAC: Clash of the Sci-Tech Champs",
-    organizer: "Robotics · Advanced Level Category",
-    year: "2026",
-    track: "VOX — Medical Transport Box",
-    outcome: "Final Paper Presented",
-    note: "Co-developed VOX, a multi-energy (AC, battery, solar) thermoelectric medical transport box with ESP32 real-time monitoring and integrity indicators.",
-    link: "/papers/vox-medical-transport-box.pdf",
+    id: "ja-bsp-tagpaw",
+    event: "JA Philippines Business Skills Pass",
+    organizer: "JA Philippines",
+    year: "2025–2026",
+    track: "TagPaw PH (NFC Pet Tags · CEO)",
+    outcome: "Top 10 National Finalist",
+  },
+  {
+    id: "ja-dengue-slayer",
+    event: "JA Philippines — The Master Dengue Slayer",
+    organizer: "JA Philippines",
+    year: "2025",
+    track: "Kamias Humidifier Prototype",
+    outcome: "Top 12 Finalist",
   },
   {
     id: "dstf-2025",
