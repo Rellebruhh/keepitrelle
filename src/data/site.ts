@@ -1,6 +1,6 @@
-// TODO: Replace all placeholder strings, links, metrics, and image paths below
-// with your real profile details. Drop actual photos into `public/images/` and
-// set each `src` from `null` to its public path (for example, "/images/profile/portrait.jpg").
+// TODO: Replace remaining placeholder fields (email, resumeUrl, and exact years/dates)
+// with your preferred public details. Drop additional photos into `public/images/`
+// and set each `src` from `null` to its public path.
 
 export interface NavItem {
   label: string;
@@ -14,7 +14,15 @@ export interface SocialLink {
   handle: string;
   href: string;
   description: string;
-  platform: "github" | "linkedin" | "scholar" | "email" | "x";
+  platform:
+    | "github"
+    | "linkedin"
+    | "facebook"
+    | "youtube"
+    | "instagram"
+    | "scholar"
+    | "email"
+    | "x";
 }
 
 export interface Discipline {
@@ -64,118 +72,118 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   name: "Jonrelle Gabrinao",
   shortBrand: "JG",
-  // TODO: Replace with your current title, degree focus, or engineering role.
-  role: "AI Engineer & Applied Researcher [Placeholder]",
+  role: "AI/ML Researcher & Systems Engineer · BS Physics",
   headlinePrefix: "From the",
   headlineAccent: "embers.",
-  // TODO: Replace with a single concise sentence summarizing what you build or study.
   tagline:
-    "Engineering resilient software systems and disciplined machine learning research — shaped patiently from rough prototypes into dependable work.",
+    "BS Physics student at UP Diliman exploring AI quantization, parallel programming, and statistical mechanics — turning research ideas into dependable systems.",
   availability: {
-    // TODO: Update your current recruiting, collaboration, or research availability.
-    label: "Open to opportunities",
+    label: "Open for collaborative & learning projects",
     active: true,
   },
-  // TODO: Replace with your city/region (or "Remote / City, Country").
-  location: "City, Country [Placeholder]",
-  // TODO: Replace with your real public contact email address.
+  location: "Philippines",
+  // TODO: Replace with your preferred public contact email address.
   email: "hello@example.com",
-  // TODO: Place your CV PDF at `public/resume.pdf` and change this value to "/resume.pdf".
+  // TODO: Export your Canva CV as PDF to `public/resume.pdf` and set this to "/resume.pdf"
+  // (or set a public view-only URL). Kept null so visitors aren't sent to a login wall.
   resumeUrl: null,
   portrait: {
-    // TODO: Add your portrait photo at `public/images/profile/portrait.jpg` and set `src` to "/images/profile/portrait.jpg".
-    src: null,
-    alt: "Portrait placeholder for Jonrelle Gabrinao",
+    src: "/images/profile/portrait.jpg",
+    alt: "Portrait of Jonrelle Gabrinao",
     placeholderHint: "/images/profile/portrait.jpg",
   },
-  // TODO: Replace with 2 concise paragraphs describing your background, interests, and approach.
   bioParagraphs: [
-    "Placeholder biography paragraph: outline your academic training, core engineering craft, and the technical questions that pull your work forward. Keep the opening focused on what you build and the problems you care about solving well.",
-    "Placeholder philosophy paragraph: summarize how you bridge rigorous experimentation with practical software delivery — from reproducible evaluations and clean interfaces to systems that stay calm under real-world load.",
+    "I'm Jonrelle Gabrinao, a BS Physics student at the University of the Philippines Diliman and former AI & Automation intern at NYHA Robotics. Most of my time sits at the intersection of machine learning research, embedded and edge inference, and systems programming.",
+    "Right now my curiosity pulls toward three connected threads: compressing neural networks without losing rigor, writing parallel code that respects hardware, and grounding intuition in statistical mechanics — shipping open-source experiments along the way.",
   ],
-  // TODO: Replace with real, verifiable numbers (e.g., shipped projects, publications, years of study/experience).
   quickStats: [
     {
-      label: "Focus Areas",
+      label: "Research Papers",
       value: "03",
-      detail: "ML, systems & applied research",
+      detail: "Readable PDFs attached on /projects",
     },
     {
-      label: "Template Works",
+      label: "Ongoing Research",
+      value: "01",
+      detail: "ShrinkItDown (in progress)",
+    },
+    {
+      label: "Open-Source Repos",
       value: "06",
-      detail: "Projects & research placeholders",
+      detail: "ML, Rust, edge AI & web builds",
     },
     {
-      label: "Experience",
-      value: "X+ yrs",
-      detail: "Replace with real tenure",
-    },
-    {
-      label: "Publications",
-      value: "0X",
-      detail: "Papers, preprints, or theses",
+      label: "Fields of Interest",
+      value: "03",
+      detail: "Quantization, parallel & stat mech",
     },
   ],
-  // TODO: Tailor these three core disciplines to match your actual strengths and focus areas.
   disciplines: [
     {
-      id: "ai-ml",
+      id: "ai-quantization",
       roman: "I",
-      title: "AI & Machine Learning",
+      title: "AI Quantization",
       description:
-        "Placeholder description for modeling, representation learning, evaluation harnesses, and translating research papers into reproducible training and inference pipelines.",
-      focusAreas: ["Model Evaluation", "Applied NLP", "PyTorch Pipelines"],
+        "Investigating lower-precision representations, compression trade-offs, and efficient edge deployment so capable models run cleanly under tight memory and compute budgets.",
+      focusAreas: ["Model Compression", "Edge Inference", "Calibration"],
     },
     {
-      id: "systems-engineering",
+      id: "parallel-computing",
       roman: "II",
-      title: "Systems & Engineering",
+      title: "Parallel Programming & Computing",
       description:
-        "Placeholder description for full-stack architecture, typed APIs, dependable data workflows, and restrained interfaces engineered for clarity and longevity.",
-      focusAreas: ["TypeScript & Next.js", "Distributed APIs", "Observability"],
+        "Thinking close to hardware across concurrency, throughput, and systems-level performance — building tools in Rust, Python, and C/C++ that stay fast and predictable.",
+      focusAreas: ["Concurrency", "Systems in Rust", "Compute Efficiency"],
     },
     {
-      id: "applied-research",
+      id: "statistical-mechanics",
       roman: "III",
-      title: "Applied Research",
+      title: "Statistical Mechanics",
       description:
-        "Placeholder description for structured literature synthesis, benchmark design, error analysis, and technical writing grounded in measurable evidence.",
-      focusAreas: ["Benchmark Design", "Ablation Studies", "Technical Writing"],
+        "Drawing from BS Physics foundations to study energy landscapes, emergent behavior, probabilistic modeling, and the mathematical structure behind complex systems.",
+      focusAreas: ["Stochastic Systems", "Mathematical Modeling", "Physics × ML"],
     },
   ],
-  // TODO: Replace every handle, href, and description below with your real profiles.
   socialLinks: [
     {
       id: "github",
       label: "GitHub",
-      handle: "@your-github-handle",
-      href: "https://github.com/your-github-handle",
-      description: "Code repositories, experiments, and open-source tools. (Placeholder URL)",
+      handle: "@Rellebruhh",
+      href: "https://github.com/Rellebruhh",
+      description: "Open-source repositories, edge AI builds, and systems experiments.",
       platform: "github",
     },
     {
       id: "linkedin",
       label: "LinkedIn",
-      handle: "in/your-linkedin-handle",
-      href: "https://www.linkedin.com/in/your-linkedin-handle",
-      description: "Career history, academic background, and professional messages. (Placeholder URL)",
+      handle: "in/jonrelle-gabrinao",
+      href: "https://www.linkedin.com/in/jonrelle-gabrinao-44b74932b/",
+      description: "Academic background, roles, and professional messages.",
       platform: "linkedin",
     },
     {
-      id: "scholar",
-      label: "Google Scholar",
-      handle: "Scholar Profile",
-      href: "https://scholar.google.com/citations?user=PLACEHOLDER",
-      description: "Publications, preprints, and citation index. (Placeholder URL)",
-      platform: "scholar",
+      id: "facebook",
+      label: "Facebook",
+      handle: "ezrabruhh",
+      href: "https://www.facebook.com/ezrabruhh",
+      description: "Updates, projects, and direct messages.",
+      platform: "facebook",
     },
     {
-      id: "email",
-      label: "Email",
-      handle: "hello@example.com",
-      href: "mailto:hello@example.com",
-      description: "Direct correspondence for research, roles, or collaboration. (Placeholder email)",
-      platform: "email",
+      id: "youtube",
+      label: "YouTube",
+      handle: "@kaizerrr23",
+      href: "https://www.youtube.com/@kaizerrr23",
+      description: "Demos, builds, and occasional video notes.",
+      platform: "youtube",
+    },
+    {
+      id: "instagram",
+      label: "Instagram",
+      handle: "@relle.exe",
+      href: "https://www.instagram.com/relle.exe",
+      description: "Snapshots and behind-the-scenes work.",
+      platform: "instagram",
     },
   ],
   navItems: [
@@ -184,7 +192,6 @@ export const siteConfig: SiteConfig = {
     { label: "Experience", href: "/experience", shortLabel: "Experience" },
     { label: "Contact", href: "/contact", shortLabel: "Contact" },
   ],
-  // TODO: Customize or shorten this quiet colophon note displayed in the site footer.
   footerNote:
-    "Structured portfolio archive — quiet craftsmanship across engineering builds and applied research.",
+    "Personal archive of research papers, open-source builds, and quiet experiments — shaped from the embers.",
 };
