@@ -110,7 +110,7 @@ export const siteConfig: SiteConfig = {
     },
     {
       label: "Open-Source Repos",
-      value: "06",
+      value: "05",
       detail: "ML, Rust, edge AI & web builds",
     },
     {

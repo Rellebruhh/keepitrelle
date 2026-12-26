@@ -151,20 +151,6 @@ export const experiences: ExperienceItem[] = [
     },
   },
   {
-    id: "flyrank-backend",
-    role: "Backend AI Engineering Track",
-    organization: "Flyrank AI",
-    type: "Internship Track",
-    period: "2026",
-    location: "Remote",
-    summary:
-      "Built minimal Python HTTP API services exposing system status and hardware metrics endpoints as part of the Backend AI Engineering track.",
-    highlights: [
-      "Implemented `/system` and `/metrics` JSON endpoints using Python's standard library (`BaseHTTPRequestHandler`).",
-    ],
-    stack: ["Python", "HTTP APIs", "Backend Engineering"],
-  },
-  {
     id: "tagpaw-ph",
     role: "Chief Executive Officer",
     organization: "TagPaw PH",

@@ -5,6 +5,7 @@ const EXCLUDED_REPOS = new Set([
   "rellebruhh",
   "keepitrelle",
   "personal-portfolio",
+  "backend-assignment-1",
 ]);
 
 interface GitHubRepo {
