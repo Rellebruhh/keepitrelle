@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Film, Play } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Film, LockKeyhole, Play } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 
 export function Trailer({
@@ -87,20 +87,24 @@ export function Trailer({
   );
 }
 
-export function LaunchRenshu({ url }: { url: string }) {
+export function LaunchRenshu() {
+  const noticeId = useId();
   return (
     <div>
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="action"
+      <button
+        type="button"
+        aria-disabled="true"
+        aria-describedby={noticeId}
+        onClick={(event) => event.currentTarget.focus({ preventScroll: true })}
+        className="peer inline-flex min-h-12 cursor-not-allowed items-center gap-2 rounded-sm border border-[#ad97c7]/40 bg-[#ad97c7]/10 px-5 text-sm font-medium text-[#e0d5ed] hover:border-[#d8baf7]/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dfc1f9]"
       >
-        Open Renshu <ArrowUpRight size={16} aria-hidden="true" />
-      </a>
-      <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#c3bfd0]">
-        If the app doesn’t open right away, wait a moment and refresh the new
-        tab.
+        <LockKeyhole size={16} aria-hidden="true" /> Open Renshu
+      </button>
+      <p
+        id={noticeId}
+        className="mt-3 max-w-sm text-xs leading-relaxed text-[#c3bfd0] opacity-0 transition-opacity peer-hover:opacity-100 peer-focus:opacity-100 [@media(hover:none)]:opacity-100"
+      >
+        Renshu is still in testing. You’ll be able to open it here when it’s released.
       </p>
     </div>
   );
@@ -148,7 +152,7 @@ export function RenshuSpotlight({
               </li>
             ))}
           </ul>
-          {item.links.demo && <LaunchRenshu url={item.links.demo} />}
+          <LaunchRenshu />
         </div>
       </div>
     </section>

@@ -247,7 +247,7 @@ select:focus-visible {
   outline: 2px solid #f2b471;
   outline-offset: 3px;
 }
-button:enabled,
+button:enabled:not([aria-disabled="true"]),
 summary,
 select {
   cursor: pointer;

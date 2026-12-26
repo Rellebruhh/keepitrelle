@@ -86,7 +86,7 @@ export const projects: ProjectItem[] = [
       alt: "Renshu cats lined up under the app’s wordmark",
     },
     trailer: { src: "/media/renshu.mp4", captions: "/media/renshu.vtt" },
-    links: { demo: "https://core-seven-liart.vercel.app/" },
+    links: {},
   },
 
   /* ------------------------------------------------------------------ */
