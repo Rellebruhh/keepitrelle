@@ -59,6 +59,7 @@ export interface SiteConfig {
   };
   location: string;
   email: string;
+  secondaryEmail?: string;
   resumeUrl: string | null;
   portrait: ImageSlot;
   bioParagraphs: string[];
@@ -83,6 +84,7 @@ export const siteConfig: SiteConfig = {
   },
   location: "Philippines",
   email: "jmgabrinao78@gmail.com",
+  secondaryEmail: "jbgabrinao@up.edu.ph",
   // TODO: Upload a redacted public CV PDF (without home address or reference phone numbers)
   // to `public/resume.pdf` and set this value to "/resume.pdf".
   resumeUrl: null,
@@ -98,7 +100,7 @@ export const siteConfig: SiteConfig = {
   quickStats: [
     {
       label: "Research Papers",
-      value: "03",
+      value: "05",
       detail: "Readable PDFs attached on /projects",
     },
     {
