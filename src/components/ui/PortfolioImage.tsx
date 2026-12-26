@@ -14,6 +14,7 @@ export interface PortfolioImageProps {
   className?: string;
   imgClassName?: string;
   priority?: boolean;
+  unoptimized?: boolean;
   sizes?: string;
   label?: string;
 }
@@ -42,6 +43,7 @@ export function PortfolioImage({
   className,
   imgClassName,
   priority = false,
+  unoptimized = false,
   sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
   label,
 }: PortfolioImageProps) {
@@ -73,6 +75,7 @@ export function PortfolioImage({
             alt={alt}
             fill
             priority={priority}
+            unoptimized={unoptimized}
             sizes={sizes}
             onLoad={() => setLoadedSrc(normalizedSrc)}
             onError={() => setFailedSrc(normalizedSrc)}

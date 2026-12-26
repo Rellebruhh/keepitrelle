@@ -72,20 +72,19 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   name: "Jonrelle Gabrinao",
   shortBrand: "JG",
-  role: "AI/ML Researcher & Systems Engineer · BS Physics",
+  role: "Freelance Engineer & Developer · AI/ML Researcher · BS Physics",
   headlinePrefix: "From the",
   headlineAccent: "embers.",
   tagline:
-    "BS Physics student at UP Diliman exploring AI quantization, parallel programming, and statistical mechanics — turning research ideas into dependable systems.",
+    "Freelancing engineer and developer studying BS Physics at UP Diliman — exploring AI quantization, parallel programming, and statistical mechanics while shipping resilient systems.",
   availability: {
-    label: "Open for collaborative & learning projects",
+    label: "Available for freelance, research & collaborations",
     active: true,
   },
-  location: "Philippines",
-  // TODO: Replace with your preferred public contact email address.
-  email: "hello@example.com",
-  // TODO: Export your Canva CV as PDF to `public/resume.pdf` and set this to "/resume.pdf"
-  // (or set a public view-only URL). Kept null so visitors aren't sent to a login wall.
+  location: "Metro Manila, Philippines",
+  email: "jmgabrinao78@gmail.com",
+  // TODO: Upload a redacted public CV PDF (without home address or reference phone numbers)
+  // to `public/resume.pdf` and set this value to "/resume.pdf".
   resumeUrl: null,
   portrait: {
     src: "/images/profile/portrait.jpg",
@@ -93,8 +92,8 @@ export const siteConfig: SiteConfig = {
     placeholderHint: "/images/profile/portrait.jpg",
   },
   bioParagraphs: [
-    "I'm Jonrelle Gabrinao, a BS Physics student at the University of the Philippines Diliman and former AI & Automation intern at NYHA Robotics. Most of my time sits at the intersection of machine learning research, embedded and edge inference, and systems programming.",
-    "Right now my curiosity pulls toward three connected threads: compressing neural networks without losing rigor, writing parallel code that respects hardware, and grounding intuition in statistical mechanics — shipping open-source experiments along the way.",
+    "I'm Jonrelle Gabrinao, a freelancing engineer and developer, BS Physics student at the University of the Philippines Diliman, and AI & Automation intern at NYHA Robotics. My work spans machine learning research, edge/embedded inference, robotics, and systems programming in Python, C/C++, and Rust.",
+    "Right now my curiosity pulls toward three connected threads: compressing neural networks without losing rigor, writing parallel code that respects hardware, and grounding intuition in statistical mechanics — shipping open-source and client work along the way.",
   ],
   quickStats: [
     {
