@@ -500,35 +500,6 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    id: "backend-assignment-1",
-    slug: "minimal-backend-ai-api",
-    title: "Minimal Backend AI API",
-    category: "project",
-    year: "2026",
-    role: "Backend Track Intern",
-    status: "Completed",
-    featured: false,
-    summary:
-      "Zero-dependency Python HTTP service exposing `/system` and `/metrics` JSON endpoints for the Flyrank AI Internship Backend Engineering Track.",
-    description: [
-      "A lightweight server built directly on Python's standard library (`BaseHTTPRequestHandler`) to practice clean HTTP routing, request handling, and structured JSON telemetry without external web frameworks.",
-    ],
-    highlights: [
-      "Serves `/system` service status and `/metrics` hardware metrics on port 8000.",
-      "Runs cleanly with zero third-party packages.",
-    ],
-    tags: ["Python", "Systems", "Open Source"],
-    coverImage: {
-      src: null,
-      alt: "Minimal Backend AI API placeholder",
-      placeholderHint: "/images/projects/backend-api.jpg",
-      caption: "Endpoint response snapshot (image coming later).",
-    },
-    links: {
-      github: "https://github.com/Rellebruhh/backend-assignment-1",
-    },
-  },
-  {
     id: "retracing-computers",
     slug: "retracing-computers",
     title: "Retracing Computers",
