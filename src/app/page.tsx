@@ -214,21 +214,18 @@ export default function HomePage() {
                 />
 
                 <figure className="ember-float relative rounded-sm border border-hairline bg-ash/85 p-2.5 shadow-[0_32px_90px_-28px_rgba(0,0,0,0.88)] backdrop-blur-sm">
-                  <div className="relative overflow-hidden rounded-sm ring-1 ring-inset ring-hairline">
+                  <div className="relative overflow-hidden rounded-sm">
                     <PortfolioImage
                       src={siteConfig.portrait.src}
                       alt={siteConfig.portrait.alt}
                       placeholderHint={siteConfig.portrait.placeholderHint}
-                      aspect="square"
+                      aspect="3/4"
                       priority
+                      unoptimized
                       sizes="(max-width: 640px) 90vw, (max-width: 1024px) 368px, 392px"
                       label="Portrait"
                       className="rounded-none border-0"
-                      imgClassName="object-top brightness-[0.94] contrast-[1.03] saturate-[0.93]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 shadow-[inset_0_0_48px_rgba(11,14,20,0.42)]"
+                      imgClassName="object-top"
                     />
                   </div>
                   <figcaption className="flex items-center justify-between px-1.5 pb-1 pt-3 text-xs">

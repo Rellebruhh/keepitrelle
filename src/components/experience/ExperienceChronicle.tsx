@@ -25,6 +25,7 @@ import {
   education,
   experiences,
   recognitions,
+  seminars,
   stackGroups,
   type RecognitionItem,
 } from "@/data/experience";
@@ -376,6 +377,36 @@ export function ExperienceChronicle() {
             </motion.article>
           ))}
         </div>
+
+        {/* Compact Seminars & Trainings list */}
+        {seminars.length > 0 && (
+          <div className="mt-12 border-t border-hairline pt-8">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-text">
+              Seminars &amp; Trainings
+            </p>
+            <ul
+              role="list"
+              className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2"
+            >
+              {seminars.map((sem) => (
+                <li
+                  key={sem.id}
+                  className="flex items-baseline justify-between gap-3 border-b border-hairline/70 pb-2.5 text-sm"
+                >
+                  <div className="min-w-0">
+                    <span className="font-medium text-bone/90">{sem.title}</span>
+                    <span className="block font-mono text-[11px] text-muted-text">
+                      {sem.organizer}
+                    </span>
+                  </div>
+                  <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-text">
+                    {sem.year}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       <RuneDivider glyph="diamond" className="my-16 sm:my-24" />

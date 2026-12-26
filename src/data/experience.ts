@@ -1,5 +1,6 @@
-// TODO: Confirm exact dates, add personal photos into `public/images/experience/`
-// and `public/images/education/`, and replace `src: null` when your images are ready.
+// Verified from your attached resume, GitHub profile, and research papers.
+// Drop personal photos into `public/images/experience/` and `public/images/education/`
+// and replace `src: null` when ready.
 
 export interface MediaSlot {
   src: string | null;
@@ -45,6 +46,13 @@ export interface RecognitionItem {
   description: string;
 }
 
+export interface SeminarItem {
+  id: string;
+  title: string;
+  organizer: string;
+  year: string;
+}
+
 export interface StackGroup {
   id: string;
   category: string;
@@ -64,19 +72,35 @@ export interface CompetitionItem {
 
 export const experiences: ExperienceItem[] = [
   {
+    id: "freelance-engineer",
+    // TODO: Add specific client project highlights or services you want emphasized.
+    role: "Freelance Engineer & Developer",
+    organization: "Independent",
+    type: "Freelance",
+    period: "Present",
+    location: "Remote / Metro Manila, Philippines",
+    summary:
+      "Designing and building software systems, AI/ML workflows, full-stack web apps, and embedded/edge prototypes for clients and collaborative projects.",
+    highlights: [
+      "Available for scoped engineering, ML/AI workflow automation, and rapid prototype builds.",
+      "End-to-end delivery spanning Python, Rust, C/C++, TypeScript/Next.js, and hardware-connected systems.",
+    ],
+    stack: ["Python", "Rust", "C / C++", "TypeScript", "Next.js", "AI Workflows"],
+  },
+  {
     id: "nyha-robotics",
-    // TODO: Confirm exact start/end months and add concrete impact bullets from your CV.
-    role: "AI & Automation Intern (Former)",
+    // TODO: Confirm exact start/end months and add concrete impact bullets.
+    role: "AI & Automation Intern",
     organization: "NYHA Robotics",
     type: "Internship",
-    period: "Dates TBD",
+    period: "Present",
     location: "Philippines",
     summary:
-      "Worked across AI and automation workflows supporting NYHA Robotics — add specific deliverables and metrics here once your CV details are finalized.",
+      "Worked across AI and automation workflows supporting NYHA Robotics following earlier robotics training through the NYHA Robotics Learning Program (2023).",
     highlights: [
       "TODO: Add 2–3 concise bullets summarizing systems, pipelines, or automations shipped during your internship.",
     ],
-    stack: ["Python", "AI & Automation", "Docker", "n8n"],
+    stack: ["Python", "AI & Automation", "Robotics", "Docker", "n8n"],
     media: {
       // TODO: Drop a photo at `public/images/experience/nyha-robotics.jpg`.
       src: null,
@@ -87,7 +111,6 @@ export const experiences: ExperienceItem[] = [
   },
   {
     id: "flyrank-backend",
-    // TODO: Confirm exact track dates/status from your Flyrank AI Internship assignment.
     role: "Backend AI Engineering Track",
     organization: "Flyrank AI",
     type: "Internship Track",
@@ -105,7 +128,7 @@ export const experiences: ExperienceItem[] = [
 export const education: EducationItem[] = [
   {
     id: "up-diliman",
-    // TODO: Add your exact entry year, expected graduation year, honors, and coursework.
+    // TODO: Add your exact entry year, expected graduation year, and coursework.
     institution: "University of the Philippines Diliman",
     degree: "Bachelor of Science",
     field: "Physics",
@@ -129,13 +152,13 @@ export const education: EducationItem[] = [
     featured: true,
   },
   {
-    id: "taguig-science-hs",
-    // TODO: Confirm exact SHS years and any honors/awards you want listed.
+    id: "taguig-science-hs-shs",
     institution: "Taguig Science High School",
     degree: "Senior High School Diploma",
-    field: "STEM Strand",
-    period: "Graduated 2026",
+    field: "Science, Technology, Engineering, and Mathematics (STEM)",
+    period: "2024 — 2026",
     location: "Taguig City, Philippines",
+    honors: "With High Honors (2024–2025)",
     summary:
       "Completed quantitative, computational, and robotics research spanning edge AI drowsiness detection, mathematical hemodynamic modeling, and multi-energy cold-chain transport.",
     thesisTitle:
@@ -147,11 +170,35 @@ export const education: EducationItem[] = [
       "Physics & Chemistry",
     ],
     media: {
-      // TODO: Drop a school/graduation photo at `public/images/education/taguig-science-hs.jpg`.
+      // TODO: Drop a graduation/SHS photo at `public/images/education/taguig-science-hs.jpg`.
       src: null,
       alt: "Taguig Science High School milestone photo placeholder",
       placeholderHint: "/images/education/taguig-science-hs.jpg",
       caption: "Graduation, research defense, or campus photo (add later).",
+    },
+    featured: false,
+  },
+  {
+    id: "taguig-science-hs-jhs",
+    institution: "Taguig Science High School",
+    degree: "Junior High School",
+    field: "Science High School Curriculum",
+    period: "2020 — 2024",
+    location: "Taguig City, Philippines",
+    honors: "With Honors · Best in TVL–ICT · Leadership Awardee",
+    summary:
+      "Built early foundations in ICT, mathematics, science research, and student club leadership, alongside community and national programs.",
+    coursework: [
+      "Technical-Vocational — ICT",
+      "Research & Statistics",
+      "Mathematics",
+      "Natural Sciences",
+    ],
+    media: {
+      src: null,
+      alt: "Taguig Science High School Junior High milestone photo placeholder",
+      placeholderHint: "/images/education/taguig-science-hs-jhs.jpg",
+      caption: "Junior High milestone photo (optional).",
     },
     featured: false,
   },
@@ -176,6 +223,51 @@ export const recognitions: RecognitionItem[] = [
     description:
       "Individual mathematical modeling study integrating positional risk, relative anatomical size, and volume load for Ventricular Septal Defect stratification.",
   },
+  {
+    id: "rec-academic-honors",
+    title: "With High Honors & JHS Academic Honors",
+    issuer: "Taguig Science High School",
+    year: "2020 — 2025",
+    kind: "Honor",
+    description:
+      "With High Honors (2024–2025), With Honors (2020–2024), Best in Technical-Vocational – ICT (2023–2024), and Leadership Awardee (2023–2024).",
+  },
+  {
+    id: "rec-dstf-2025",
+    title: "2nd Place — Division Science & Technology Fair",
+    issuer: "SDO-TAPAT · Mathematics & Computational Science (Individual)",
+    year: "2025",
+    kind: "Honor",
+    description:
+      "Placed 2nd in the Mathematics and Computational Science individual category at the Division Science and Technology Fair 2025.",
+  },
+];
+
+export const seminars: SeminarItem[] = [
+  {
+    id: "sem-bls-2025",
+    title: "Basic Life Support Training",
+    organizer: "Philippine Heart Association",
+    year: "2025",
+  },
+  {
+    id: "sem-mstr-2025",
+    title: "STEM Enrichment Program",
+    organizer: "Our Lady of Lourdes MSTR Class",
+    year: "2025",
+  },
+  {
+    id: "sem-ja-2024",
+    title: "Business Skills Pass Program",
+    organizer: "JA Philippines",
+    year: "2024–2025",
+  },
+  {
+    id: "sem-nyha-2023",
+    title: "NYHA Robotics 3-Day Learning Program",
+    organizer: "NYHA Robotics",
+    year: "2023",
+  },
 ];
 
 export const stackGroups: StackGroup[] = [
@@ -186,20 +278,20 @@ export const stackGroups: StackGroup[] = [
   },
   {
     id: "ai-data",
-    category: "AI & Research",
+    category: "AI & Applied Math",
     items: [
       "AI Quantization",
       "PyTorch",
       "Edge Impulse",
       "MobileNetV2",
       "ResNet-18",
+      "Statistical Modeling",
       "Pandas",
-      "Google Colab",
     ],
   },
   {
     id: "systems-edge",
-    category: "Systems & Edge",
+    category: "Systems & Robotics",
     items: [
       "Parallel Computing",
       "Arduino Uno Q",
@@ -216,8 +308,8 @@ export const stackGroups: StackGroup[] = [
   },
 ];
 
-// Competitions and hackathons kept intentionally understated at /experience#competitions
-// (never spotlighted on Home or hero).
+// Competitions and olympiads kept intentionally understated at /experience#competitions
+// (never spotlighted on Home or hero). Shows first 5 with a "Show all" toggle.
 export const competitions: CompetitionItem[] = [
   {
     id: "pjdsc-2026",
@@ -230,6 +322,13 @@ export const competitions: CompetitionItem[] = [
     link: "https://github.com/Rellebruhh/SureCure",
   },
   {
+    id: "ppo-2026",
+    event: "Philippine Physics Olympiad 2026",
+    organizer: "PPO",
+    year: "2026",
+    outcome: "Merit Awardee",
+  },
+  {
     id: "brainiac-vox",
     event: "BRAINIAC: Clash of the Sci-Tech Champs",
     organizer: "Robotics · Advanced Level Category",
@@ -240,6 +339,13 @@ export const competitions: CompetitionItem[] = [
     link: "/papers/vox-medical-transport-box.pdf",
   },
   {
+    id: "dstf-2025",
+    event: "Division Science and Technology Fair 2025",
+    organizer: "SDO-TAPAT · Mathematics & Computational Science (Individual)",
+    year: "2025",
+    outcome: "2nd Place",
+  },
+  {
     id: "rstf-2025",
     event: "Regional Science and Technology Fair 2025",
     organizer: "MCSI – DO15",
@@ -248,5 +354,41 @@ export const competitions: CompetitionItem[] = [
     outcome: "Presented Study",
     note: "Presented the Hemodynamic Load (HL) score mathematical modeling study for Ventricular Septal Defect stratification.",
     link: "/papers/vsd-hemodynamic-load-math-paper.pdf",
+  },
+  {
+    id: "iso-2025",
+    event: "International Science Olympiad 2025",
+    organizer: "International",
+    year: "2025",
+    outcome: "Rank 84",
+  },
+  {
+    id: "noi-2025",
+    event: "National Olympiad in Informatics Philippines 2025",
+    organizer: "NOI.PH",
+    year: "2025",
+    outcome: "Rank 112",
+  },
+  {
+    id: "ikmc-2025",
+    event: "International Kangaroo Mathematics Competition 2025",
+    organizer: "IKMC",
+    year: "2025",
+    outcome: "Bronze Medalist",
+  },
+  {
+    id: "uplb-nmc-2025",
+    event: "UPLB National Mathematics Challenge 2025",
+    organizer: "University of the Philippines Los Baños",
+    year: "2025",
+    outcome: "Finalist",
+  },
+  {
+    id: "ja-coy-2025",
+    event: "JA Philippines Company of the Year 2025",
+    organizer: "JA Philippines",
+    year: "2025",
+    track: "CEO",
+    outcome: "Finalist",
   },
 ];
