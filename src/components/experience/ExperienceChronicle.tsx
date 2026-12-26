@@ -21,6 +21,7 @@ import {
   MapPin,
 } from "lucide-react";
 import {
+  certificationGroups,
   competitions,
   education,
   experiences,
@@ -464,6 +465,78 @@ export function ExperienceChronicle() {
             );
           })}
         </div>
+
+        {/* Verified Certifications Ledger (grouped by track/issuer) */}
+        {certificationGroups.length > 0 && (
+          <div className="mt-14 border-t border-hairline pt-10">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-rune-gold">
+                  Licenses &amp; Certifications
+                </p>
+                <h3 className="mt-1 font-serif text-2xl font-medium tracking-tight text-bone">
+                  Verified{" "}
+                  <span className="italic text-ember">credentials.</span>
+                </h3>
+              </div>
+              <p className="font-mono text-[11px] tabular-nums text-muted-text">
+                {certificationGroups.reduce(
+                  (total, group) => total + group.items.length,
+                  0
+                )}{" "}
+                certifications
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {certificationGroups.map((group) => (
+                <div
+                  key={group.id}
+                  className="kindled-card rounded-2xl p-6"
+                >
+                  <div className="mb-4 flex items-center justify-between gap-3 border-b border-hairline pb-3">
+                    <h4 className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-bone/90">
+                      <BadgeCheck
+                        className="h-3.5 w-3.5 shrink-0 text-ember"
+                        aria-hidden="true"
+                      />
+                      <span>{group.label}</span>
+                    </h4>
+                    <span className="shrink-0 font-mono text-[10px] tabular-nums text-muted-text">
+                      {String(group.items.length).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  <ul role="list" className="divide-y divide-hairline/70">
+                    {group.items.map((cert) => (
+                      <li key={cert.id} className="py-3 first:pt-0 last:pb-0">
+                        <div className="flex items-start justify-between gap-3">
+                          <span className="text-sm font-medium leading-snug text-bone/90">
+                            {cert.title}
+                          </span>
+                          <span className="shrink-0 font-mono text-[10px] tabular-nums text-muted-text">
+                            {cert.issued}
+                          </span>
+                        </div>
+                        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10.5px] text-muted-text">
+                          <span className="text-ash-text">{cert.issuer}</span>
+                          {cert.credentialId && (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span className="break-all">
+                                ID {cert.credentialId}
+                              </span>
+                            </>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* IV. Technical Stack Matrix */}
