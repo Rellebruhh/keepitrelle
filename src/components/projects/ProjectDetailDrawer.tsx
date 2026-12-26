@@ -162,7 +162,8 @@ export function ProjectDetailDrawer({
             exit={{ x: "100%", opacity: 0.96 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              "relative z-10 flex h-full w-full flex-col sm:max-w-2xl",
+              "relative z-10 flex h-full w-full flex-col",
+              item.pdf ? "sm:max-w-3xl" : "sm:max-w-2xl",
               "border-l border-hairline bg-obsidian shadow-2xl shadow-black/70",
             )}
           >
@@ -251,23 +252,41 @@ export function ProjectDetailDrawer({
                   </p>
                 </div>
 
-                {/* Primary 16:10 cover image */}
-                <figure className="overflow-hidden rounded-xl border border-hairline bg-ash">
-                  <PortfolioImage
-                    src={item.coverImage.src}
-                    alt={item.coverImage.alt}
-                    placeholderHint={item.coverImage.placeholderHint}
-                    aspect="16/10"
-                    sizes="(min-width: 640px) 600px, 100vw"
-                    label={isResearch ? "Research Figure" : "Project Cover"}
-                    className="rounded-none border-0"
-                  />
-                  {item.coverImage.caption && (
-                    <figcaption className="border-t border-hairline px-4 py-2.5 text-xs leading-relaxed text-muted-text">
-                      {item.coverImage.caption}
-                    </figcaption>
-                  )}
-                </figure>
+                {/* Native PDF viewer (when paper PDF is bundled) or 16:10 cover image */}
+                {item.pdf ? (
+                  <div className="overflow-hidden rounded-xl border border-hairline bg-obsidian">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline bg-ash px-4 py-2.5">
+                      <span className="truncate font-mono text-[11px] text-bone">
+                        {item.pdf.fileName}
+                      </span>
+                      <span className="font-mono text-[10px] tabular-nums text-muted-text">
+                        {item.pdf.pages} pp · {item.pdf.sizeLabel}
+                      </span>
+                    </div>
+                    <iframe
+                      src={`${item.pdf.url}#toolbar=1&navpanes=0&view=FitH`}
+                      title={`PDF viewer for ${item.title}`}
+                      className="block h-[480px] w-full border-0 bg-[#1b1f27] sm:h-[560px]"
+                    />
+                  </div>
+                ) : (
+                  <figure className="overflow-hidden rounded-xl border border-hairline bg-ash">
+                    <PortfolioImage
+                      src={item.coverImage.src}
+                      alt={item.coverImage.alt}
+                      placeholderHint={item.coverImage.placeholderHint}
+                      aspect="16/10"
+                      sizes="(min-width: 640px) 600px, 100vw"
+                      label={isResearch ? "Research Figure" : "Project Cover"}
+                      className="rounded-none border-0"
+                    />
+                    {item.coverImage.caption && (
+                      <figcaption className="border-t border-hairline px-4 py-2.5 text-xs leading-relaxed text-muted-text">
+                        {item.coverImage.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
 
                 {/* Overview / Abstract */}
                 {item.description.length > 0 && (

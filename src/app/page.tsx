@@ -214,15 +214,23 @@ export default function HomePage() {
                 />
 
                 <figure className="ember-float relative rounded-sm border border-hairline bg-ash/85 p-2.5 shadow-[0_32px_90px_-28px_rgba(0,0,0,0.88)] backdrop-blur-sm">
-                  <PortfolioImage
-                    src={siteConfig.portrait.src}
-                    alt={siteConfig.portrait.alt}
-                    placeholderHint={siteConfig.portrait.placeholderHint}
-                    aspect="4/5"
-                    priority
-                    sizes="(max-width: 640px) 90vw, (max-width: 1024px) 368px, 392px"
-                    label="Portrait"
-                  />
+                  <div className="relative overflow-hidden rounded-sm ring-1 ring-inset ring-hairline">
+                    <PortfolioImage
+                      src={siteConfig.portrait.src}
+                      alt={siteConfig.portrait.alt}
+                      placeholderHint={siteConfig.portrait.placeholderHint}
+                      aspect="square"
+                      priority
+                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 368px, 392px"
+                      label="Portrait"
+                      className="rounded-none border-0"
+                      imgClassName="object-top brightness-[0.94] contrast-[1.03] saturate-[0.93]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 shadow-[inset_0_0_48px_rgba(11,14,20,0.42)]"
+                    />
+                  </div>
                   <figcaption className="flex items-center justify-between px-1.5 pb-1 pt-3 text-xs">
                     <span className="font-serif italic text-bone/85">
                       {siteConfig.name}
@@ -245,9 +253,9 @@ export default function HomePage() {
       >
         <SectionReveal>
           <SectionHeading
-            eyebrow="II / SUMMARY"
-            title="Summary &"
-            accent="disciplines."
+            eyebrow="II / FOCUS"
+            title="Interests &"
+            accent="fields."
           />
         </SectionReveal>
 

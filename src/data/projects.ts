@@ -1,21 +1,33 @@
-// TODO: Replace these 6 template entries with your real engineering projects and
-// research papers. Keep exactly 1 project and 1 research item marked `featured: true`
-// so the Home page surfaces a balanced pair of teasers.
-// Drop cover and gallery images into `public/images/projects/` and replace `src: null`.
+// Real projects, ongoing research, and research papers with embedded native PDFs.
+// Add cover/gallery images into `public/images/projects/` later and replace `src: null`.
+// Keep exactly 1 project and 1 research item marked `featured: true` for the Home page.
 
 export type WorkCategory = "project" | "research";
 
 export type WorkStatus =
   | "Published"
   | "In Progress"
+  | "Early Development"
   | "Completed"
-  | "Open Source";
+  | "Open Source"
+  | "Planned";
 
 export interface ProjectImageSlot {
   src: string | null;
   alt: string;
   placeholderHint: string;
   caption?: string;
+}
+
+export interface PaperPdfMeta {
+  url: string;
+  fileName: string;
+  pages: number;
+  sizeLabel: string;
+  venue?: string;
+  authors?: string[];
+  adviser?: string;
+  doi?: string;
 }
 
 export interface ProjectItem {
@@ -27,12 +39,15 @@ export interface ProjectItem {
   role: string;
   status?: WorkStatus;
   featured: boolean;
+  /** Highlights this item in the dedicated center spotlight on /projects. */
+  spotlight?: boolean;
   summary: string;
   description: string[];
   highlights: string[];
   tags: string[];
   coverImage: ProjectImageSlot;
   gallery?: ProjectImageSlot[];
+  pdf?: PaperPdfMeta;
   links: {
     github?: string;
     demo?: string;
@@ -41,255 +56,402 @@ export interface ProjectItem {
 }
 
 export const projects: ProjectItem[] = [
+  /* ------------------------------------------------------------------ */
+  /*  Center Spotlight (Renshu)                                          */
+  /* ------------------------------------------------------------------ */
   {
-    id: "project-01",
-    slug: "template-evaluation-workbench",
-    title: "Model Evaluation Workbench",
+    id: "renshu",
+    slug: "renshu",
+    title: "Renshu",
     category: "project",
-    // TODO: Update year, role, status, and title with your flagship engineering build.
     year: "2026",
-    role: "Lead Engineer [Placeholder]",
-    status: "Open Source",
-    featured: true,
-    summary:
-      "Placeholder template card: an interactive workspace for running regression suites, comparing model checkpoints, and inspecting failure slices side by side.",
-    description: [
-      "Replace this paragraph with the concrete problem your flagship project solved, who used it, and the core architectural constraint that shaped your design decisions.",
-      "Replace this second paragraph with implementation highlights — how data moved through the system, which bottlenecks you measured, and what you would refine in a subsequent iteration.",
-    ],
-    highlights: [
-      "Placeholder metric: reduced evaluation turnaround time by X% through batched caching.",
-      "Placeholder architecture note: typed ingestion schema supporting reproducible run manifests.",
-      "Placeholder outcome: adopted by [N] collaborators or open-source contributors.",
-    ],
-    tags: ["TypeScript", "Next.js", "Python", "Evaluation", "Data Pipelines"],
-    coverImage: {
-      // TODO: Add image at `public/images/projects/project-01.jpg`.
-      src: null,
-      alt: "Cover image placeholder for Model Evaluation Workbench",
-      placeholderHint: "/images/projects/project-01.jpg",
-      caption: "Primary dashboard screenshot or architecture diagram.",
-    },
-    gallery: [
-      {
-        src: null,
-        alt: "Detail view placeholder for Model Evaluation Workbench run comparison",
-        placeholderHint: "/images/projects/project-01-detail-a.jpg",
-        caption: "Side-by-side checkpoint comparison view (placeholder).",
-      },
-      {
-        src: null,
-        alt: "Detail view placeholder for Model Evaluation Workbench pipeline diagram",
-        placeholderHint: "/images/projects/project-01-detail-b.jpg",
-        caption: "End-to-end evaluation pipeline diagram (placeholder).",
-      },
-    ],
-    // TODO: Replace with real repository and live demo URLs, or remove unused keys.
-    links: {
-      github: "https://github.com/your-github-handle/project-one-placeholder",
-      demo: "https://example.com/project-one-demo",
-    },
-  },
-  {
-    id: "project-02",
-    slug: "template-distributed-task-engine",
-    title: "Distributed Job Scheduler",
-    category: "project",
-    // TODO: Replace with your second engineering project.
-    year: "2025",
-    role: "Systems Developer [Placeholder]",
-    status: "Completed",
-    featured: false,
-    summary:
-      "Placeholder template card: a fault-tolerant scheduling service coordinating background workers, retry policies, and structured telemetry across nodes.",
-    description: [
-      "Describe the workload this system handled, why an off-the-shelf tool fell short, and how you modeled task state transitions and idempotency guarantees.",
-      "Summarize testing methodology — such as fault injection, load benchmarking, or soak tests — that gave you confidence in production readiness.",
-    ],
-    highlights: [
-      "Placeholder metric: sustained X,000 jobs/min with p99 dispatch latency under Y ms.",
-      "Placeholder reliability note: exponential backoff with dead-letter inspection queue.",
-      "Placeholder tooling note: exposed structured logs and health metrics for tracing.",
-    ],
-    tags: ["Systems", "Distributed Systems", "TypeScript", "Data Pipelines"],
-    coverImage: {
-      // TODO: Add image at `public/images/projects/project-02.jpg`.
-      src: null,
-      alt: "Cover image placeholder for Distributed Job Scheduler",
-      placeholderHint: "/images/projects/project-02.jpg",
-      caption: "Topology diagram or latency benchmark chart.",
-    },
-    gallery: [
-      {
-        src: null,
-        alt: "Detail view placeholder for Distributed Job Scheduler trace timeline",
-        placeholderHint: "/images/projects/project-02-detail-a.jpg",
-        caption: "Worker throughput and queue depth plot (placeholder).",
-      },
-    ],
-    links: {
-      // TODO: Replace with real repo link.
-      github: "https://github.com/your-github-handle/project-two-placeholder",
-    },
-  },
-  {
-    id: "project-03",
-    slug: "template-research-knowledge-index",
-    title: "Semantic Paper Index",
-    category: "project",
-    // TODO: Replace with your third engineering project.
-    year: "2024",
-    role: "Full-Stack Developer [Placeholder]",
+    role: "Creator · Building with Codex",
     status: "In Progress",
     featured: false,
+    spotlight: true,
     summary:
-      "Placeholder template card: a lightweight search and citation tool combining lexical filtering with vector retrieval over curated technical literature.",
+      "Something new is currently being built with Codex. Reserved center spotlight — full write-up, screenshots, and repository link coming soon.",
     description: [
-      "Outline the document corpus, indexing pipeline, and hybrid ranking strategy used to keep retrieval fast and citations traceable to exact passages.",
-      "Explain the interface decisions that helped readers verify claims quickly without noisy clutter.",
+      "Renshu is an active project currently in the oven with Codex. This spotlight stays intentionally minimal until the first working build is ready to share publicly.",
     ],
     highlights: [
-      "Placeholder feature: hybrid BM25 + dense embedding retrieval with source highlighting.",
-      "Placeholder metric: indexed X,000 document chunks with sub-second query response.",
-      "Placeholder roadmap: adding BibTeX export and collaborative reading lists.",
+      "Active build in progress with Codex.",
+      "Architecture notes, demo, and preview imagery will be added upon release.",
     ],
-    tags: ["Next.js", "NLP", "Python", "Evaluation"],
+    tags: ["In Progress", "Codex"],
     coverImage: {
-      // TODO: Add image at `public/images/projects/project-03.jpg`.
+      // TODO: Drop a preview image at `public/images/projects/renshu.jpg`.
       src: null,
-      alt: "Cover image placeholder for Semantic Paper Index",
-      placeholderHint: "/images/projects/project-03.jpg",
-      caption: "Search results interface or retrieval recall curve.",
+      alt: "Preview image placeholder for Renshu",
+      placeholderHint: "/images/projects/renshu.jpg",
+      caption: "Renshu preview — coming soon.",
     },
-    links: {
-      // TODO: Replace with real demo or repository links.
-      demo: "https://example.com/project-three-demo",
-    },
+    links: {},
   },
+
+  /* ------------------------------------------------------------------ */
+  /*  Research Papers (with native scrollable PDF viewer)                */
+  /* ------------------------------------------------------------------ */
   {
-    id: "research-01",
-    slug: "template-robustness-benchmark-study",
-    title: "Robustness Under Distribution Shift",
+    id: "eyedrivesafe",
+    slug: "eyedrivesafe",
+    title: "EyeDriveSafe: Edge AI Driver Drowsiness Detection",
     category: "research",
-    // TODO: Replace with your flagship paper, thesis, or primary research project.
     year: "2026",
-    role: "Primary Author [Placeholder]",
+    role: "Lead Proponent & ML/IoT Engineer",
     status: "Published",
     featured: true,
     summary:
-      "Placeholder research card: an empirical study measuring calibration drift, failure modes, and lightweight adaptation strategies across shifted evaluation domains.",
+      "Portable, IoT-enabled driver drowsiness detector deploying MobileNetV2 0.35 transfer learning on Arduino Uno Q for real-time facial behavioral analysis.",
     description: [
-      "Replace with your abstract opening: state the research question, why existing benchmarks obscure the failure mode, and the core contribution or empirical finding.",
-      "Replace with methodology and takeaways: summarize datasets, baselines, ablation controls, and practical implications for deploying models reliably.",
+      "Drowsy driving remains a major road safety hazard in the Philippines. EyeDriveSafe deploys a compact MobileNetV2 0.35 CNN trained on 8,930 images via Edge Impulse onto an Arduino Uno Q, computing rolling Drowsy Frame Ratio (DFR) and Drowsy Episode Count (DEC) metrics to drive a three-tier AWAKE–WARNING–ALERT state machine.",
+      "Beyond on-device inference, the system streams live telemetry to a local Flask + Socket.IO dashboard, syncs with Arduino IoT Cloud via MQTT, and generates post-session fatigue reports via GPT-4.1-mini. The viewer includes only the III Paper tab (51 pages).",
     ],
     highlights: [
-      "Placeholder finding: quantified a X-point calibration gap under mild covariate shift.",
-      "Placeholder artifact: released reproducible evaluation protocol and baseline scripts.",
-      "Placeholder venue: [Conference / Workshop / Journal Name, Year].",
+      "97.7% validation accuracy, 0.07 validation loss, and 0.98 AUC-ROC (70% controlled simulation accuracy).",
+      "Rated 4.54 / 5 across 30 survey respondents; honestly flags low-light detection as a key limitation.",
+      "Published codebase and paper archived under Zenodo DOI 10.5281/zenodo.20680096.",
     ],
-    tags: ["PyTorch", "Evaluation", "Benchmarks", "Interpretability"],
+    tags: ["Computer Vision", "Edge AI", "MobileNetV2", "IoT", "Arduino"],
     coverImage: {
-      // TODO: Add image at `public/images/projects/research-01.jpg`.
+      // TODO: Drop a cover/hardware photo at `public/images/projects/eyedrivesafe.jpg`.
       src: null,
-      alt: "Cover figure placeholder for Robustness Under Distribution Shift",
-      placeholderHint: "/images/projects/research-01.jpg",
-      caption: "Key paper figure or experimental setup diagram.",
+      alt: "EyeDriveSafe hardware prototype placeholder",
+      placeholderHint: "/images/projects/eyedrivesafe.jpg",
+      caption: "EyeDriveSafe hardware prototype and dashboard (image coming later).",
     },
-    gallery: [
-      {
-        src: null,
-        alt: "Figure placeholder comparing calibration curves across shifts",
-        placeholderHint: "/images/projects/research-01-figure-a.jpg",
-        caption: "Figure 1: Calibration curve comparison across domains (placeholder).",
-      },
-      {
-        src: null,
-        alt: "Figure placeholder summarizing ablation results",
-        placeholderHint: "/images/projects/research-01-figure-b.jpg",
-        caption: "Figure 2: Ablation study summary table or plot (placeholder).",
-      },
-    ],
-    // TODO: Replace with real PDF/arXiv/DOI and companion code links.
+    pdf: {
+      url: "/papers/eyedrivesafe-paper.pdf",
+      fileName: "eyedrivesafe-paper.pdf",
+      pages: 51,
+      sizeLabel: "1.1 MB",
+      venue: "Taguig Science High School · STEM Quantitative Research (III Paper Tab)",
+      authors: [
+        "Jonrelle Mae B. Gabrinao",
+        "Anwar G. Abdullah",
+        "Jarell S. Alegre",
+        "Fernando Miguel T. Cantor",
+        "Dongjin M. Constante",
+        "James Brian B. Engay",
+        "Azriel Henrix J. Erfe",
+        "Eugenio Dave A. Tamiao",
+      ],
+      adviser: "Kristoffer Paulo L. Ramirez",
+      doi: "https://doi.org/10.5281/zenodo.20680096",
+    },
     links: {
-      paper: "https://arxiv.org/abs/0000.00000",
-      github: "https://github.com/your-github-handle/research-one-placeholder",
+      github:
+        "https://github.com/Rellebruhh/EyeDriveSafe-Transfer-Learning-Facial-Behavioral-Analysis-for-Driver-Drowsiness-",
+      paper: "/papers/eyedrivesafe-paper.pdf",
     },
   },
   {
-    id: "research-02",
-    slug: "template-grounded-language-evaluation",
-    title: "Citation Fidelity in Long-Context Models",
+    id: "vsd-hl-score",
+    slug: "vsd-hemodynamic-load-model",
+    title: "Hemodynamic Load (HL) Score Modelling for VSD Stratification",
     category: "research",
-    // TODO: Replace with your second research paper, preprint, or technical report.
     year: "2025",
-    role: "Co-Author [Placeholder]",
-    status: "In Progress",
-    featured: false,
-    summary:
-      "Placeholder research card: a diagnostic framework testing whether synthesized answers accurately reflect cited source spans in lengthy technical documents.",
-    description: [
-      "Summarize the gap between surface fluency and verifiable grounding, and describe how your evaluation taxonomy separates unsupported claims from partial paraphrases.",
-      "Detail human annotation agreement, automated verifier performance, and limitations left open for future work.",
-    ],
-    highlights: [
-      "Placeholder dataset: curated X annotated claim-source pairs across [N] domains.",
-      "Placeholder finding: error rates rise sharply when evidence sits in middle contexts.",
-      "Placeholder status: draft manuscript in revision — replace with actual venue.",
-    ],
-    tags: ["NLP", "Benchmarks", "PyTorch", "Evaluation"],
-    coverImage: {
-      // TODO: Add image at `public/images/projects/research-02.jpg`.
-      src: null,
-      alt: "Cover figure placeholder for Citation Fidelity in Long-Context Models",
-      placeholderHint: "/images/projects/research-02.jpg",
-      caption: "Positional accuracy heatmap or taxonomy overview.",
-    },
-    gallery: [
-      {
-        src: null,
-        alt: "Figure placeholder showing positional accuracy trends",
-        placeholderHint: "/images/projects/research-02-figure-a.jpg",
-        caption: "Evidence-position accuracy analysis across context lengths (placeholder).",
-      },
-    ],
-    links: {
-      // TODO: Replace with preprint or lab report URL.
-      paper: "https://example.com/research-two-preprint",
-    },
-  },
-  {
-    id: "research-03",
-    slug: "template-efficient-vision-representations",
-    title: "Compact Representations for Edge Vision",
-    category: "research",
-    // TODO: Replace with your third research entry or capstone investigation.
-    year: "2024",
-    role: "Undergraduate Researcher [Placeholder]",
+    role: "Sole Student Researcher",
     status: "Completed",
     featured: false,
     summary:
-      "Placeholder research card: investigating pruning and distillation trade-offs to preserve spatial accuracy under tight memory and latency budgets.",
+      "Mathematical model combining positional risk, relative anatomical size, and volume load into a single index for Ventricular Septal Defect risk stratification.",
     description: [
-      "Describe the target hardware constraint, student-teacher training setup, and baseline comparisons against standard compressed backbones.",
-      "Reflect on what transferred cleanly across datasets and where aggressive compression degraded edge-case sensitivity.",
+      "Risk assessment for Ventricular Septal Defect (VSD) typically relies on separate echocardiographic metrics. This Regional Science and Technology Fair 2025 study (MCSI – DO15) proposes a unified Hemodynamic Load (HL) score integrating location-based risk (Lλ), relative defect-to-aortic ratio (αVSD/αAo), and volume load (Qp/Qs).",
+      "Positional risk weights were calibrated from published outcome data (Cox et al., 2020; n = 350 infants) and evaluated across 200 generated virtual patient cohorts using independent-samples t-tests to test stratification between surgical and conservative profiles.",
     ],
     highlights: [
-      "Placeholder metric: reduced parameter count by X% within Y points of baseline accuracy.",
-      "Placeholder method: compared structured pruning against feature-level distillation.",
-      "Placeholder deliverable: final technical report and reproducible training configs.",
+      "Calibrated subtype-specific Lλ ranges from 0.4–0.6 (muscular) up to 1.3–1.5 (supracristal/malalignment).",
+      "Demonstrated statistically significant separation between high- and low-risk virtual cohorts.",
+      "Explicitly frames prospective patient-level clinical validation as required before adoption.",
     ],
-    tags: ["Computer Vision", "PyTorch", "Systems", "Interpretability"],
+    tags: ["Mathematical Modeling", "Computational Medicine", "Statistics"],
     coverImage: {
-      // TODO: Add image at `public/images/projects/research-03.jpg`.
+      // TODO: Drop a key figure/plot at `public/images/projects/vsd-hl-score.jpg`.
       src: null,
-      alt: "Cover figure placeholder for Compact Representations for Edge Vision",
-      placeholderHint: "/images/projects/research-03.jpg",
-      caption: "Accuracy-versus-latency Pareto frontier plot.",
+      alt: "VSD Hemodynamic Load model figure placeholder",
+      placeholderHint: "/images/projects/vsd-hl-score.jpg",
+      caption: "Key model curve or stratification chart (image coming later).",
+    },
+    pdf: {
+      url: "/papers/vsd-hemodynamic-load-math-paper.pdf",
+      fileName: "vsd-hemodynamic-load-math-paper.pdf",
+      pages: 41,
+      sizeLabel: "640 KB",
+      venue: "Regional Science and Technology Fair 2025 · MCSI – DO15",
+      authors: ["Jonrelle Mae B. Gabrinao"],
+      adviser: "Kristoffer Paulo L. Ramirez, PhD",
     },
     links: {
-      // TODO: Replace with thesis repository, PDF, or code URL.
-      github: "https://github.com/your-github-handle/research-three-placeholder",
-      paper: "https://example.com/research-three-report",
+      paper: "/papers/vsd-hemodynamic-load-math-paper.pdf",
+    },
+  },
+  {
+    id: "vox-transport-box",
+    slug: "vox-medical-transport-box",
+    title: "VOX: Multi-Energy Powered Medical Transport Box",
+    category: "research",
+    year: "2026",
+    role: "Co-Author & Embedded Systems Builder",
+    status: "Completed",
+    featured: false,
+    summary:
+      "Active thermoelectric medical cooler with AC/battery/solar switching, ESP32 sensor telemetry, and rapid visual temperature-compliance indicators.",
+    description: [
+      "Built for BRAINIAC: Clash of the Sci-Tech Champs (Robotics, Advanced Level), VOX targets cold-chain reliability during short medical transport transitions in tropical, resource-constrained Philippine settings.",
+      "The prototype combines a TEC1-12706 Peltier module, passive insulation, AC/battery/solar multi-source switching, DHT22 sensing, and an I2C LCD with an integrity score indicator.",
+    ],
+    highlights: [
+      "Achieved ≤2 s mobile monitoring latency (≤10 s target), ≤5 s LCD compliance checks, and seamless power switching.",
+      "Passed condensation control, internal organizer stability, and simulated transport stress tests.",
+      "Documented real hardware limits: chamber reached 8–15 °C (vs. 2–8 °C target) and ≤4 h battery endurance (vs. ≥8 h).",
+    ],
+    tags: ["Robotics", "Embedded Systems", "ESP32", "IoT"],
+    coverImage: {
+      // TODO: Drop a VOX prototype photo at `public/images/projects/vox.jpg`.
+      src: null,
+      alt: "VOX medical transport box prototype placeholder",
+      placeholderHint: "/images/projects/vox.jpg",
+      caption: "VOX enclosure and wiring diagram (image coming later).",
+    },
+    pdf: {
+      url: "/papers/vox-medical-transport-box.pdf",
+      fileName: "vox-medical-transport-box.pdf",
+      pages: 13,
+      sizeLabel: "376 KB",
+      venue: "BRAINIAC: Clash of the Sci-Tech Champs · Robotics (Advanced Level)",
+      authors: [
+        "Jonrelle Mae Gabrinao",
+        "Gin Xerxes Guevarra",
+        "Qwynzy Gien Solinap",
+      ],
+      adviser: "Kristoffer Paulo Ramirez",
+    },
+    links: {
+      paper: "/papers/vox-medical-transport-box.pdf",
+    },
+  },
+
+  /* ------------------------------------------------------------------ */
+  /*  Ongoing Research                                                   */
+  /* ------------------------------------------------------------------ */
+  {
+    id: "shrinkitdown",
+    slug: "shrinkitdown",
+    title: "ShrinkItDown",
+    category: "research",
+    year: "2026",
+    role: "Researcher · Ongoing Study",
+    status: "In Progress",
+    featured: false,
+    summary:
+      "Ongoing research study exploring model compression and AI quantization. Manuscript, benchmarks, and results will be published here as experiments progress.",
+    description: [
+      "ShrinkItDown is an active, ongoing research effort tied to my current focus on AI quantization and efficient computing.",
+      "TODO: Add problem statement, experimental setup, baseline precision formats, and manuscript PDF once the initial draft is ready.",
+    ],
+    highlights: [
+      "Status: active research in progress — no PDF attached yet.",
+      "Aligned with current interests in AI Quantization and hardware-aware compute.",
+    ],
+    tags: ["AI Quantization", "Model Compression", "In Progress"],
+    coverImage: {
+      // TODO: Drop a cover/plot at `public/images/projects/shrinkitdown.jpg`.
+      src: null,
+      alt: "ShrinkItDown ongoing research placeholder",
+      placeholderHint: "/images/projects/shrinkitdown.jpg",
+      caption: "ShrinkItDown benchmark figures — coming later.",
+    },
+    links: {},
+  },
+
+  /* ------------------------------------------------------------------ */
+  /*  Open-Source GitHub Projects                                        */
+  /* ------------------------------------------------------------------ */
+  {
+    id: "surecure",
+    slug: "surecure",
+    title: "SureCure",
+    category: "project",
+    year: "2026",
+    role: "ML Lead · PJDSC 2026 Top 10 National Finalist",
+    status: "Open Source",
+    featured: true,
+    summary:
+      "Android screening tool for 20 Philippine OTC medicines and vitamins using ResNet-18, a conformally calibrated Mahalanobis guard, OCR, and FDA PH records.",
+    description: [
+      "Built for the Philippine Junior Data Science Challenge 2026 (Top 10 National Finalists), SureCure gives consumers a fast way to screen common over-the-counter medicines and vitamins for suspected counterfeits.",
+      "Users capture the pack front and barcode/lot/expiry panel. A fine-tuned ResNet-18 identifies the product, a conformally calibrated Mahalanobis distance guard flags unsupported packs, and on-device OCR cross-checks extracted codes against Food and Drug Administration (FDA) Philippines records.",
+    ],
+    highlights: [
+      "Top 10 National Finalist at the Philippine Junior Data Science Challenge 2026.",
+      "Combines fine-tuned ResNet-18 classification with conformal Mahalanobis out-of-distribution rejection.",
+      "On-device OCR and structured comparison against FDA Philippines reference tables.",
+    ],
+    tags: ["Computer Vision", "PyTorch", "ResNet-18", "Python", "Open Source"],
+    coverImage: {
+      // TODO: Drop a SureCure screenshot at `public/images/projects/surecure.jpg`.
+      src: null,
+      alt: "SureCure mobile app and model pipeline placeholder",
+      placeholderHint: "/images/projects/surecure.jpg",
+      caption: "SureCure app flow and evaluation curves (image coming later).",
+    },
+    links: {
+      github: "https://github.com/Rellebruhh/SureCure",
+    },
+  },
+  {
+    id: "similaire",
+    slug: "similaire",
+    title: "Similaire",
+    category: "project",
+    year: "2026",
+    role: "Author & Systems Builder",
+    status: "Early Development",
+    featured: false,
+    summary:
+      "A catalog indexing software across 19 public sources with a Go harvester and Rust deduplication/safety engine to help builders map existing ideas.",
+    description: [
+      "Similaire aims to catalog software across public indexes, APIs, and launch sites so builders can inspect existing solutions before starting something new.",
+      "Currently in early development: the data contract, safety policy, and fixture suites are in place. A Go harvester (`services/harvester/`) gathers metadata while a network-free Rust engine (`services/engine/`) cleans text, enforces safety gates, and merges duplicates.",
+    ],
+    highlights: [
+      "Strict separation between Go network harvesting and a sandboxed, no-network Rust processing engine.",
+      "Contract-first schema and policy-as-code takedown/safety rules reviewed via pull requests.",
+      "Planned web frontend and MCP server layers under active development.",
+    ],
+    tags: ["Rust", "Go", "Systems", "Data Pipelines", "Open Source"],
+    coverImage: {
+      // TODO: Drop a Similaire architecture diagram at `public/images/projects/similaire.jpg`.
+      src: null,
+      alt: "Similaire system architecture placeholder",
+      placeholderHint: "/images/projects/similaire.jpg",
+      caption: "Harvester and Rust safety-engine pipeline (image coming later).",
+    },
+    links: {
+      github: "https://github.com/Rellebruhh/Similaire",
+    },
+  },
+  {
+    id: "server-anything-you-want",
+    slug: "server-anything-you-want",
+    title: "ServerAnythingYouWant",
+    category: "project",
+    year: "2026",
+    role: "Creator & Systems Developer",
+    status: "Early Development",
+    featured: false,
+    summary:
+      "Turns existing Linux or Android devices into self-hosted home servers with interactive RAM allocation and encrypted remote access.",
+    description: [
+      "ServerAnythingYouWant (`sayw`) simplifies repurposing hardware you already own instead of renting cloud instances. It targets Debian 13 and Ubuntu 24.04+ on x86-64 and ARM64.",
+      "A local browser dashboard (`sayw open`) visualizes device RAM so users can allocate memory sliders, pick a website folder or app, toggle servers on and off, and expose links over encrypted connections.",
+    ],
+    highlights: [
+      "Built in Rust with `.deb` packaging via `packaging/build.sh` for x86-64 and ARM64.",
+      "One-time local dashboard links with automatic 15-minute idle shutdown while servers keep running.",
+      "Private-by-default server lifecycle with full CLI parity.",
+    ],
+    tags: ["Rust", "Systems", "Linux", "Self-Hosting", "Open Source"],
+    coverImage: {
+      // TODO: Drop a sayw dashboard screenshot at `public/images/projects/sayw.jpg`.
+      src: null,
+      alt: "ServerAnythingYouWant dashboard placeholder",
+      placeholderHint: "/images/projects/sayw.jpg",
+      caption: "sayw RAM allocation dashboard (image coming later).",
+    },
+    links: {
+      github: "https://github.com/Rellebruhh/ServerAnythingYouWant",
+    },
+  },
+  {
+    id: "research-access-window",
+    slug: "research-access-window-prototype",
+    title: "Research Access Window Prototype",
+    category: "project",
+    year: "2026",
+    role: "Builder · UP Diliman Speech 30",
+    status: "Completed",
+    featured: false,
+    summary:
+      "Self-contained offline web prototype illustrating a tiered health-dataset access window with catalog search, open CSV previews, and application workflows.",
+    description: [
+      "Created for a 7-minute persuasive speech in Speech 30 at UP Diliman to make an abstract public-data proposal concrete and interactive.",
+      "Demonstrates three parts: a searchable public catalog, an open tier with instant sample CSV downloads, and an application tier for de-identified sensitive datasets with a fixed 10-working-day response commitment (sample data only; not affiliated with DOH, PhilHealth, or FDA).",
+    ],
+    highlights: [
+      "Zero-dependency single HTML file running offline across desktop and Android browsers.",
+      "Clearly scoped student concept prototype with explicit sample-data disclaimers.",
+    ],
+    tags: ["Web", "HTML", "UX Prototype", "Open Source"],
+    coverImage: {
+      // TODO: Drop a prototype screenshot at `public/images/projects/research-access-window.jpg`.
+      src: null,
+      alt: "Research Access Window prototype placeholder",
+      placeholderHint: "/images/projects/research-access-window.jpg",
+      caption: "Offline health-data portal mockup (image coming later).",
+    },
+    links: {
+      github:
+        "https://github.com/Rellebruhh/research-access-window-prototype",
+    },
+  },
+  {
+    id: "backend-assignment-1",
+    slug: "minimal-backend-ai-api",
+    title: "Minimal Backend AI API",
+    category: "project",
+    year: "2026",
+    role: "Backend Track Intern",
+    status: "Completed",
+    featured: false,
+    summary:
+      "Zero-dependency Python HTTP service exposing `/system` and `/metrics` JSON endpoints for the Flyrank AI Internship Backend Engineering Track.",
+    description: [
+      "A lightweight server built directly on Python's standard library (`BaseHTTPRequestHandler`) to practice clean HTTP routing, request handling, and structured JSON telemetry without external web frameworks.",
+    ],
+    highlights: [
+      "Serves `/system` service status and `/metrics` hardware metrics on port 8000.",
+      "Runs cleanly with zero third-party packages.",
+    ],
+    tags: ["Python", "Systems", "Open Source"],
+    coverImage: {
+      src: null,
+      alt: "Minimal Backend AI API placeholder",
+      placeholderHint: "/images/projects/backend-api.jpg",
+      caption: "Endpoint response snapshot (image coming later).",
+    },
+    links: {
+      github: "https://github.com/Rellebruhh/backend-assignment-1",
+    },
+  },
+  {
+    id: "retracing-computers",
+    slug: "retracing-computers",
+    title: "Retracing Computers",
+    category: "project",
+    year: "Future",
+    role: "Personal Side Project (Upcoming)",
+    status: "Planned",
+    featured: false,
+    summary:
+      "A future fun project revisiting milestones in computing history — a placeholder repo parked for a later throwback build.",
+    description: [
+      "Planned personal exploration tracing how computing architectures, hardware, and programming paradigms evolved over time. Not yet started — kept here as a creative bookmark.",
+    ],
+    highlights: [
+      "Queued as a future fun side project.",
+      "Repository created to hold notes and throwback experiments.",
+    ],
+    tags: ["Computing History", "Planned", "Open Source"],
+    coverImage: {
+      src: null,
+      alt: "Retracing Computers future project placeholder",
+      placeholderHint: "/images/projects/retracing-computers.jpg",
+      caption: "Future computing-history throwback project.",
+    },
+    links: {
+      github: "https://github.com/Rellebruhh/Retracing-Computers",
     },
   },
 ];

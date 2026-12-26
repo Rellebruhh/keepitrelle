@@ -7,15 +7,18 @@ import {
   ArrowUpRight,
   AtSign,
   Briefcase,
+  Camera,
   Check,
   CheckCircle2,
   Code2,
   Copy,
   FileDown,
+  Globe,
   GraduationCap,
   Loader2,
   Mail,
   MapPin,
+  PlayCircle,
   RotateCcw,
   Send,
 } from "lucide-react";
@@ -117,6 +120,12 @@ function getPlatformIcon(platform: SocialLink["platform"]) {
       return Code2;
     case "linkedin":
       return Briefcase;
+    case "facebook":
+      return Globe;
+    case "youtube":
+      return PlayCircle;
+    case "instagram":
+      return Camera;
     case "scholar":
       return GraduationCap;
     case "email":

@@ -1,6 +1,5 @@
-// TODO: Replace all placeholder roles, institutions, credentials, metrics, and
-// image paths with your real academic and career history. Drop photos into
-// `public/images/experience/` and `public/images/education/` and update `src`.
+// TODO: Confirm exact dates, add personal photos into `public/images/experience/`
+// and `public/images/education/`, and replace `src: null` when your images are ready.
 
 export interface MediaSlot {
   src: string | null;
@@ -65,258 +64,189 @@ export interface CompetitionItem {
 
 export const experiences: ExperienceItem[] = [
   {
-    id: "role-01",
-    // TODO: Replace with your most recent role, organization, dates, and location.
-    role: "Research / Software Engineer [Placeholder]",
-    organization: "Organization or Research Lab Name",
-    type: "Full-Time",
-    period: "YYYY — Present",
-    location: "City, Country [Placeholder]",
-    summary:
-      "Placeholder role summary: outline the team's mission, the systems or studies you owned, and the measurable outcomes delivered during this tenure.",
-    highlights: [
-      "Placeholder impact: designed and shipped [system/pipeline] serving [users/experiments].",
-      "Placeholder impact: improved benchmark accuracy, latency, or reliability by X%.",
-      "Placeholder collaboration: documented experiments and mentored [N] teammates or peers.",
-    ],
-    stack: ["Python", "PyTorch", "TypeScript", "PostgreSQL"],
-    media: {
-      // TODO: Add a team, lab, or workspace photo at `public/images/experience/role-01.jpg`.
-      src: null,
-      alt: "Workspace or team photo placeholder for role 01",
-      placeholderHint: "/images/experience/role-01.jpg",
-      caption: "Optional lab, office, or project demo snapshot (placeholder).",
-    },
-  },
-  {
-    id: "role-02",
-    // TODO: Replace with a prior internship, assistantship, or engineering role.
-    role: "Machine Learning Intern [Placeholder]",
-    organization: "Company or Institute Name",
+    id: "nyha-robotics",
+    // TODO: Confirm exact start/end months and add concrete impact bullets from your CV.
+    role: "AI & Automation Intern (Former)",
+    organization: "NYHA Robotics",
     type: "Internship",
-    period: "Month YYYY — Month YYYY",
-    location: "Remote / City, Country",
+    period: "Dates TBD",
+    location: "Philippines",
     summary:
-      "Placeholder internship summary: describe the scoped technical problem you tackled over the term and how your prototype transitioned into review or production.",
+      "Worked across AI and automation workflows supporting NYHA Robotics — add specific deliverables and metrics here once your CV details are finalized.",
     highlights: [
-      "Placeholder impact: built an automated evaluation workflow replacing manual checks.",
-      "Placeholder impact: profiled inference bottlenecks and reduced memory footprint by X%.",
-      "Placeholder deliverable: presented findings to engineering and research leads.",
+      "TODO: Add 2–3 concise bullets summarizing systems, pipelines, or automations shipped during your internship.",
     ],
-    stack: ["Python", "Next.js", "Docker", "GitHub Actions"],
+    stack: ["Python", "AI & Automation", "Docker", "n8n"],
     media: {
-      // TODO: Add an internship or presentation photo at `public/images/experience/role-02.jpg`.
+      // TODO: Drop a photo at `public/images/experience/nyha-robotics.jpg`.
       src: null,
-      alt: "Presentation or team photo placeholder for role 02",
-      placeholderHint: "/images/experience/role-02.jpg",
-      caption: "Optional internship presentation or summit photo (placeholder).",
+      alt: "NYHA Robotics internship photo placeholder",
+      placeholderHint: "/images/experience/nyha-robotics.jpg",
+      caption: "Optional team, workshop, or robotics lab photo.",
     },
   },
   {
-    id: "role-03",
-    // TODO: Replace with a teaching assistantship, student researcher role, or freelance project.
-    role: "Teaching or Lab Assistant [Placeholder]",
-    organization: "University Department Name",
-    type: "Part-Time",
-    period: "YYYY — YYYY",
-    location: "Campus / City, Country",
+    id: "flyrank-backend",
+    // TODO: Confirm exact track dates/status from your Flyrank AI Internship assignment.
+    role: "Backend AI Engineering Track",
+    organization: "Flyrank AI",
+    type: "Internship Track",
+    period: "2026",
+    location: "Remote",
     summary:
-      "Placeholder summary: highlight mentoring, grading rubrics, lab sessions led, or technical infrastructure maintained for peers and coursework.",
+      "Built minimal Python HTTP API services exposing system status and hardware metrics endpoints as part of the Backend AI Engineering track.",
     highlights: [
-      "Placeholder impact: supported [N] students across weekly lab sessions and office hours.",
-      "Placeholder impact: authored reproducible starter notebooks and testing guides.",
+      "Implemented `/system` and `/metrics` JSON endpoints using Python's standard library (`BaseHTTPRequestHandler`).",
     ],
-    stack: ["Python", "SQL", "Linux", "LaTeX"],
-    // TODO: Uncomment and drop a photo at `public/images/experience/role-03.jpg` if you want media here too.
-    // media: {
-    //   src: null,
-    //   alt: "Lab session photo placeholder for role 03",
-    //   placeholderHint: "/images/experience/role-03.jpg",
-    //   caption: "Optional lab or seminar photo.",
-    // },
+    stack: ["Python", "HTTP APIs", "Backend Engineering"],
   },
 ];
 
 export const education: EducationItem[] = [
   {
-    id: "edu-01",
-    // TODO: Replace with your primary university, degree, field, dates, honors, and coursework.
-    institution: "University Name [Placeholder]",
-    degree: "Bachelor / Master of Science",
-    field: "Computer Science [Placeholder]",
-    period: "YYYY — YYYY",
-    location: "City, Country [Placeholder]",
-    honors: "Honors / GPA Placeholder",
+    id: "up-diliman",
+    // TODO: Add your exact entry year, expected graduation year, honors, and coursework.
+    institution: "University of the Philippines Diliman",
+    degree: "Bachelor of Science",
+    field: "Physics",
+    period: "Present",
+    location: "Quezon City, Philippines",
     summary:
-      "Placeholder academic summary: highlight your specialization, capstone or thesis direction, research laboratories joined, and key communities or student leadership roles.",
-    thesisTitle:
-      "Placeholder Thesis or Capstone Title — replace with your actual research title.",
+      "Undergraduate physics training grounding current interests in statistical mechanics, parallel computing, and AI quantization.",
     coursework: [
-      "Machine Learning",
-      "Algorithms & Complexity",
-      "Operating Systems",
-      "Distributed Systems",
-      "Statistical Inference",
-      "Database Systems",
+      "Statistical Mechanics",
+      "Mathematical Physics",
+      "Computational Physics",
+      "Linear Algebra",
     ],
     media: {
-      // TODO: Add your campus, library, or graduation photo at `public/images/education/university-campus.jpg`.
+      // TODO: Drop a campus photo at `public/images/education/up-diliman.jpg`.
       src: null,
-      alt: "Campus or graduation photo placeholder for primary university",
-      placeholderHint: "/images/education/university-campus.jpg",
-      caption: "Campus, department building, or graduation portrait (placeholder).",
+      alt: "University of the Philippines Diliman campus photo placeholder",
+      placeholderHint: "/images/education/up-diliman.jpg",
+      caption: "Campus or National Institute of Physics photo (add later).",
     },
     featured: true,
   },
   {
-    id: "edu-02",
-    // TODO: Replace with a second degree, exchange program, fellowship, or earlier academic milestone.
-    institution: "Prior Institution or Exchange Program [Placeholder]",
-    degree: "Program / Diploma",
-    field: "Academic Track [Placeholder]",
-    period: "YYYY — YYYY",
-    location: "City, Country [Placeholder]",
-    honors: "Distinction Placeholder",
+    id: "taguig-science-hs",
+    // TODO: Confirm exact SHS years and any honors/awards you want listed.
+    institution: "Taguig Science High School",
+    degree: "Senior High School Diploma",
+    field: "STEM Strand",
+    period: "Graduated 2026",
+    location: "Taguig City, Philippines",
     summary:
-      "Placeholder summary: describe foundational coursework, exchange studies, or specialized training that complemented your primary degree.",
+      "Completed quantitative, computational, and robotics research spanning edge AI drowsiness detection, mathematical hemodynamic modeling, and multi-energy cold-chain transport.",
+    thesisTitle:
+      "EyeDriveSafe: Transfer Learning-Based Facial Behavioral Analysis for Driver Drowsiness Detection",
     coursework: [
-      "Linear Algebra",
-      "Probability & Statistics",
-      "Data Structures",
-      "Computer Architecture",
+      "Quantitative Research",
+      "Robotics & Embedded Systems",
+      "Calculus & Statistics",
+      "Physics & Chemistry",
     ],
     media: {
-      // TODO: Add an academic milestone photo at `public/images/education/academic-milestone.jpg`.
+      // TODO: Drop a school/graduation photo at `public/images/education/taguig-science-hs.jpg`.
       src: null,
-      alt: "Academic milestone photo placeholder",
-      placeholderHint: "/images/education/academic-milestone.jpg",
-      caption: "Exchange term, cohort, or academic milestone photo (placeholder).",
+      alt: "Taguig Science High School milestone photo placeholder",
+      placeholderHint: "/images/education/taguig-science-hs.jpg",
+      caption: "Graduation, research defense, or campus photo (add later).",
     },
     featured: false,
   },
 ];
 
-// TODO: Replace with real awards, certifications, publications, or grants.
 export const recognitions: RecognitionItem[] = [
   {
-    id: "rec-01",
-    title: "Academic Honor or Fellowship [Placeholder]",
-    issuer: "University or Foundation Name",
+    id: "rec-eyedrivesafe-doi",
+    title: "EyeDriveSafe (Zenodo Record)",
+    issuer: "Zenodo · Taguig Science High School",
     year: "2026",
-    kind: "Honor",
+    kind: "Publication",
     description:
-      "Placeholder description noting selection criteria, cohort size, or academic achievement recognized.",
+      "Archived quantitative research paper, MobileNetV2 Edge Impulse model, and IoT drowsiness detection codebase (DOI: 10.5281/zenodo.20680096).",
   },
   {
-    id: "rec-02",
-    title: "Conference Paper or Preprint [Placeholder]",
-    issuer: "Workshop / Journal Venue",
+    id: "rec-vsd-rstf",
+    title: "VSD Hemodynamic Load (HL) Score Modelling",
+    issuer: "Regional Science and Technology Fair 2025 (MCSI – DO15)",
     year: "2025",
     kind: "Publication",
     description:
-      "Placeholder description summarizing paper contribution and co-authorship status.",
-  },
-  {
-    id: "rec-03",
-    title: "Technical Certification [Placeholder]",
-    issuer: "Issuing Organization",
-    year: "2025",
-    kind: "Certification",
-    description:
-      "Placeholder description referencing domain covered (e.g., cloud architecture, ML systems, or security).",
-  },
-  {
-    id: "rec-04",
-    title: "Research or Travel Grant [Placeholder]",
-    issuer: "Department or Sponsor Name",
-    year: "2024",
-    kind: "Grant",
-    description:
-      "Placeholder description outlining compute credits, conference attendance, or project funding awarded.",
+      "Individual mathematical modeling study integrating positional risk, relative anatomical size, and volume load for Ventricular Septal Defect stratification.",
   },
 ];
 
-// TODO: Customize these 4 groups to reflect the languages, frameworks, and tools you use daily.
 export const stackGroups: StackGroup[] = [
   {
     id: "languages",
     category: "Languages",
-    items: ["Python", "TypeScript", "SQL", "C / C++", "Bash", "LaTeX"],
+    items: ["Python", "C", "C++", "Rust", "JavaScript", "TypeScript", "HTML5"],
   },
   {
-    id: "ai-research",
+    id: "ai-data",
     category: "AI & Research",
     items: [
+      "AI Quantization",
       "PyTorch",
-      "scikit-learn",
-      "Hugging Face",
-      "NumPy / pandas",
-      "Experiment Tracking",
-      "Benchmarking",
+      "Edge Impulse",
+      "MobileNetV2",
+      "ResNet-18",
+      "Pandas",
+      "Google Colab",
     ],
   },
   {
-    id: "systems-web",
-    category: "Systems & Web",
+    id: "systems-edge",
+    category: "Systems & Edge",
     items: [
-      "Next.js",
-      "React",
-      "Node.js",
-      "FastAPI",
-      "Tailwind CSS",
-      "REST / JSON APIs",
+      "Parallel Computing",
+      "Arduino Uno Q",
+      "ESP32",
+      "Flask & Socket.IO",
+      "MQTT / IoT Cloud",
+      "Linux / Ubuntu",
     ],
   },
   {
-    id: "data-tooling",
-    category: "Data & Tooling",
-    items: [
-      "PostgreSQL",
-      "Docker",
-      "Git & GitHub Actions",
-      "Linux",
-      "Vercel",
-      "Observability",
-    ],
+    id: "tooling-web",
+    category: "Tooling & Web",
+    items: ["Next.js", "Tailwind CSS", "Docker", "n8n", "Git & GitHub", "Vercel"],
   },
 ];
 
-// TODO: Replace with hackathons, contests, and community competitions you joined.
-// Kept intentionally understated on /experience (never spotlighted on Home or hero).
+// Competitions and hackathons kept intentionally understated at /experience#competitions
+// (never spotlighted on Home or hero).
 export const competitions: CompetitionItem[] = [
   {
-    id: "comp-01",
-    event: "National Hackathon or Innovation Challenge [Placeholder]",
-    organizer: "Organizer / Host Organization",
+    id: "pjdsc-2026",
+    event: "Philippine Junior Data Science Challenge 2026",
+    organizer: "PJDSC",
     year: "2026",
-    track: "Applied AI / Systems",
-    outcome: "Finalist",
-    note: "Brief optional context: team role, prototype built, or problem statement tackled over the event window.",
+    track: "SureCure — Counterfeit Medicine Screening",
+    outcome: "Top 10 National Finalist",
+    note: "Served as ML Lead on SureCure: an Android screening tool for 20 common Philippine OTC medicines and vitamins using a fine-tuned ResNet-18, conformally calibrated Mahalanobis guard, OCR, and FDA Philippines verification.",
+    link: "https://github.com/Rellebruhh/SureCure",
   },
   {
-    id: "comp-02",
-    event: "University Programming or Data Contest [Placeholder]",
-    organizer: "Department / Student Chapter",
+    id: "brainiac-vox",
+    event: "BRAINIAC: Clash of the Sci-Tech Champs",
+    organizer: "Robotics · Advanced Level Category",
+    year: "2026",
+    track: "VOX — Medical Transport Box",
+    outcome: "Final Paper Presented",
+    note: "Co-developed VOX, a multi-energy (AC, battery, solar) thermoelectric medical transport box with ESP32 real-time monitoring and integrity indicators.",
+    link: "/papers/vox-medical-transport-box.pdf",
+  },
+  {
+    id: "rstf-2025",
+    event: "Regional Science and Technology Fair 2025",
+    organizer: "MCSI – DO15",
     year: "2025",
-    track: "Algorithms / ML",
-    outcome: "Participant",
-    note: "Optional 1-line note on team setup, dataset, or key takeaway.",
-  },
-  {
-    id: "comp-03",
-    event: "Robotics or Hardware Build Challenge [Placeholder]",
-    organizer: "Organizer Name",
-    year: "2025",
-    track: "Embedded / Robotics",
-    outcome: "Shortlisted",
-    note: "Optional note covering sensor integration, control loop, or team contribution.",
-  },
-  {
-    id: "comp-04",
-    event: "Open Engineering or Pitch Event [Placeholder]",
-    organizer: "Community / Cohort Name",
-    year: "2024",
-    track: "Prototype Demo",
-    outcome: "Participant",
+    track: "Mathematical & Computational Sciences",
+    outcome: "Presented Study",
+    note: "Presented the Hemodynamic Load (HL) score mathematical modeling study for Ventricular Septal Defect stratification.",
+    link: "/papers/vsd-hemodynamic-load-math-paper.pdf",
   },
 ];
