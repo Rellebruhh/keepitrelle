@@ -108,8 +108,8 @@ export const projects: ProjectItem[] = [
       "Beyond on-device inference, the system streams live telemetry to a local Flask + Socket.IO dashboard, syncs with Arduino IoT Cloud via MQTT, and generates post-session fatigue reports via GPT-4.1-mini. The viewer includes only the III Paper tab (51 pages).",
     ],
     highlights: [
-      "97.7% validation accuracy, 0.07 validation loss, and 0.98 AUC-ROC (70% controlled simulation accuracy).",
-      "Rated 4.54 / 5 across 30 survey respondents; honestly flags low-light detection as a key limitation.",
+      "Best STM Research Award (UST SHS TUKLAS 2026) and Best in Research Award (Taguig Science High School).",
+      "97.7% validation accuracy, 0.07 validation loss, and 0.98 AUC-ROC (70% controlled simulation accuracy); rated 4.54 / 5 across 30 respondents.",
       "Published codebase and paper archived under Zenodo DOI 10.5281/zenodo.20680096.",
     ],
     tags: ["Computer Vision", "Edge AI", "MobileNetV2", "IoT", "Arduino"],
@@ -202,8 +202,8 @@ export const projects: ProjectItem[] = [
       "The prototype combines a TEC1-12706 Peltier module, passive insulation, AC/battery/solar multi-source switching, DHT22 sensing, and an I2C LCD with an integrity score indicator.",
     ],
     highlights: [
+      "2nd Runner-Up at BRAINIAC: Clash of the Sci-Tech Champs (Robotics, Advanced Level).",
       "Achieved ≤2 s mobile monitoring latency (≤10 s target), ≤5 s LCD compliance checks, and seamless power switching.",
-      "Passed condensation control, internal organizer stability, and simulated transport stress tests.",
       "Documented real hardware limits: chamber reached 8–15 °C (vs. 2–8 °C target) and ≤4 h battery endurance (vs. ≥8 h).",
     ],
     tags: ["Robotics", "Embedded Systems", "ESP32", "IoT"],

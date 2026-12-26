@@ -81,7 +81,7 @@ export const siteConfig: SiteConfig = {
     label: "Available for freelance, research & collaborations",
     active: true,
   },
-  location: "Metro Manila, Philippines",
+  location: "Philippines",
   email: "jmgabrinao78@gmail.com",
   // TODO: Upload a redacted public CV PDF (without home address or reference phone numbers)
   // to `public/resume.pdf` and set this value to "/resume.pdf".
@@ -92,7 +92,7 @@ export const siteConfig: SiteConfig = {
     placeholderHint: "/images/profile/portrait.jpg",
   },
   bioParagraphs: [
-    "I'm Jonrelle Gabrinao, a freelancing engineer and developer, BS Physics student at the University of the Philippines Diliman, and AI & Automation intern at NYHA Robotics. My work spans machine learning research, edge/embedded inference, robotics, and systems programming in Python, C/C++, and Rust.",
+    "I'm Jonrelle Gabrinao, a freelancing engineer and developer, BS Physics student at the University of the Philippines Diliman, Fellow at the UP Data Science Society, Academic Affairs Member of the UP Physics Association, and AI & Automation intern / Learning Development Mentee at NYHA Robotics by Sentience Solutions Inc.",
     "Right now my curiosity pulls toward three connected threads: compressing neural networks without losing rigor, writing parallel code that respects hardware, and grounding intuition in statistical mechanics — shipping open-source and client work along the way.",
   ],
   quickStats: [
