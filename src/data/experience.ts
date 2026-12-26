@@ -649,16 +649,6 @@ export const competitions: CompetitionItem[] = [
     outcome: "2nd Place · Best in Display Board",
   },
   {
-    id: "rstf-2025",
-    event: "Regional Science and Technology Fair 2025",
-    organizer: "MCSI – DO15",
-    year: "2025",
-    track: "Mathematical & Computational Sciences",
-    outcome: "Presented Study",
-    note: "Presented the Hemodynamic Load (HL) score mathematical modeling study for Ventricular Septal Defect stratification.",
-    link: "/papers/vsd-hemodynamic-load-math-paper.pdf",
-  },
-  {
     id: "iaac-2025",
     event: "International Astronomy and Astrophysics Competition 2025",
     organizer: "IAAC · International",
