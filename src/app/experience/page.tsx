@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ExperienceChronicle } from "@/components/experience/ExperienceChronicle";
 
-export const metadata: Metadata = {
-  title: "Experience",
-  description:
-    "Career timeline, research roles, education, recognitions, and technical stack.",
-};
+export const metadata = pageMetadata(
+  "/experience",
+  "Experience",
+  "Engineering roles, volunteer coaching, education and research at UP Diliman and Taguig Science High School.",
+);
 
 const JUMP_LINKS = [
   { numeral: "01", label: "Career Timeline", href: "#career" },
@@ -24,7 +24,7 @@ export default function ExperiencePage() {
           eyebrow="I / CHRONICLE"
           title="Experience &"
           accent="education."
-          subtitle="A chronological record of engineering roles, academic foundations, honors, and the tools I build with."
+          subtitle="Where I’ve worked, what I’ve studied and how I give back."
           as="h1"
         />
 
@@ -36,7 +36,7 @@ export default function ExperiencePage() {
             <a
               key={link.href}
               href={link.href}
-              className="group inline-flex items-center gap-2 rounded-full border border-hairline bg-ash/70 px-3.5 py-1.5 text-xs text-ash-text transition-colors duration-200 hover:border-hairline-ember hover:text-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+              className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-ash/70 px-3.5 py-1.5 text-xs text-ash-text transition-colors duration-200 hover:border-hairline-ember hover:text-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
             >
               <span className="font-mono text-[10px] tracking-wider text-muted-text transition-colors duration-200 group-hover:text-ember">
                 {link.numeral}

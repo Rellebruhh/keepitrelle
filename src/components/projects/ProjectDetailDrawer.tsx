@@ -7,7 +7,19 @@ import type { ProjectItem } from "@/data/projects";
 import { RuneDivider } from "@/components/souls/RuneDivider";
 import { PortfolioImage } from "@/components/ui/PortfolioImage";
 import { cn } from "@/lib/utils";
-import { PdfReader } from "./PdfReader";
+import dynamic from "next/dynamic";
+import { Trailer, LaunchRenshu } from "./RenshuSpotlight";
+
+const PdfReader = dynamic(
+  () => import("./PdfReader").then((module) => module.PdfReader),
+  {
+    loading: () => (
+      <p role="status" className="p-5">
+        Opening paper…
+      </p>
+    ),
+  },
+);
 
 interface ProjectDetailDrawerProps {
   item: ProjectItem | null;
@@ -47,6 +59,8 @@ export function ProjectDetailDrawer({
           requestAnimationFrame(() => {
             trigger.focus({ preventScroll: true });
           });
+        } else {
+          document.getElementById("archive")?.focus({ preventScroll: true });
         }
       }
       return;
@@ -130,7 +144,9 @@ export function ProjectDetailDrawer({
 
   const isResearch = item?.category === "research";
   const hasLinks = Boolean(
-    item && (item.links.github || item.links.demo || item.links.paper),
+    item &&
+    !item.trailer &&
+    (item.links.github || item.links.demo || item.links.paper),
   );
 
   return (
@@ -185,7 +201,11 @@ export function ProjectDetailDrawer({
                   )}
                 />
                 <span className="truncate font-mono text-[11px] uppercase tracking-[0.18em] text-ash-text">
-                  {isResearch ? "Research Entry" : "Project Entry"}
+                  {item.pdf
+                    ? "Research paper"
+                    : isResearch
+                      ? "Research"
+                      : "Project details"}
                 </span>
               </div>
 
@@ -198,7 +218,7 @@ export function ProjectDetailDrawer({
                   type="button"
                   onClick={onClose}
                   aria-label="Close entry details"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-ash text-ash-text transition-colors duration-200 hover:border-hairline-ember hover:text-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/70"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-ash text-ash-text transition-colors duration-200 hover:border-hairline-ember hover:text-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/70"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -265,30 +285,37 @@ export function ProjectDetailDrawer({
                       viewportClassName="h-[480px] max-h-[480px] sm:h-[560px] sm:max-h-[560px]"
                     />
                   </div>
+                ) : item.trailer ? (
+                  <>
+                    <Trailer item={item} />
+                    {item.links.demo && <LaunchRenshu url={item.links.demo} />}
+                  </>
                 ) : (
-                  <figure className="overflow-hidden rounded-xl border border-hairline bg-ash">
-                    <PortfolioImage
-                      src={item.coverImage.src}
-                      alt={item.coverImage.alt}
-                      placeholderHint={item.coverImage.placeholderHint}
-                      aspect="16/10"
-                      sizes="(min-width: 640px) 600px, 100vw"
-                      label={isResearch ? "Research Figure" : "Project Cover"}
-                      className="rounded-none border-0"
-                    />
-                    {item.coverImage.caption && (
-                      <figcaption className="border-t border-hairline px-4 py-2.5 text-xs leading-relaxed text-muted-text">
-                        {item.coverImage.caption}
-                      </figcaption>
-                    )}
-                  </figure>
+                  (item.coverImage.src || item.links.github) && (
+                    <figure className="overflow-hidden rounded-xl border border-hairline bg-ash">
+                      <PortfolioImage
+                        repository={Boolean(item.links.github)}
+                        src={item.coverImage.src}
+                        alt={item.coverImage.alt}
+                        aspect="16/10"
+                        sizes="(min-width: 640px) 600px, 100vw"
+                        label={isResearch ? "Research Figure" : "Project Cover"}
+                        className="rounded-none border-0"
+                      />
+                      {item.coverImage.caption && (
+                        <figcaption className="border-t border-hairline px-4 py-2.5 text-xs leading-relaxed text-muted-text">
+                          {item.coverImage.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  )
                 )}
 
                 {/* Overview / Abstract */}
                 {item.description.length > 0 && (
                   <section className="space-y-3.5">
                     <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-rune-gold">
-                      {isResearch ? "Abstract" : "Overview"}
+                      Overview
                     </h3>
                     <div className="space-y-4 text-[15px] leading-relaxed text-ash-text">
                       {item.description.map((paragraph, index) => (
@@ -302,9 +329,7 @@ export function ProjectDetailDrawer({
                 {item.highlights.length > 0 && (
                   <section className="space-y-4">
                     <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-rune-gold">
-                      {isResearch
-                        ? "Key Findings"
-                        : "Engineering Highlights"}
+                      {isResearch ? "Key Findings" : "Engineering Highlights"}
                     </h3>
                     <ul className="space-y-3">
                       {item.highlights.map((highlight, index) => (
@@ -351,13 +376,12 @@ export function ProjectDetailDrawer({
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       {item.gallery.map((media, index) => (
                         <figure
-                          key={`${media.placeholderHint}-${index}`}
+                          key={`${media.src}-${index}`}
                           className="overflow-hidden rounded-lg border border-hairline bg-ash"
                         >
                           <PortfolioImage
                             src={media.src}
                             alt={media.alt}
-                            placeholderHint={media.placeholderHint}
                             aspect="16/10"
                             sizes="(min-width: 640px) 280px, 100vw"
                             label={

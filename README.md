@@ -1,55 +1,44 @@
 # Jonrelle Gabrinao — Portfolio
 
-Personal portfolio built with Next.js (App Router), TypeScript, Tailwind CSS v4, Motion (`motion/react`), and Lucide icons. Designed with an obsidian-and-ember editorial aesthetic inspired by restrained atmospheric fantasy motifs.
+A Next.js App Router portfolio built with TypeScript, Tailwind CSS, Motion and PDF.js. The site has four routes and a personal section at [/#about](http://localhost:3000/#about).
 
-## Stack
+## Local development
 
-- **Framework:** Next.js (App Router) + React + TypeScript
-- **Styling:** Tailwind CSS v4 (`src/app/globals.css` design tokens)
-- **Motion:** `motion` (`motion/react`) with reduced-motion support
-- **Icons:** `lucide-react`
-- **Typography:** Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono (via `next/font/google`)
-
-## Local Development
+Tested with Node.js 22.22.1. The build needs access to Google Fonts. The archive has a local fallback if GitHub is unavailable.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-Useful checks:
+Open [localhost:3000](http://localhost:3000). To check the production version, stop the development server and run the following commands.
 
 ```bash
-npm run typecheck   # tsc --noEmit
-npm run lint        # ESLint
-npm run build       # Production build
+npm run typecheck
+npm run lint
+npm run build
+npm start
 ```
 
-## Editing Content
+## Updating the portfolio
 
-All portfolio copy, links, projects, research, experience, and education live in structured TypeScript files under `src/data/`:
+| File | What it controls |
+| --- | --- |
+| [Site](src/data/site.ts) | Introduction, availability, focus areas, email addresses and social links |
+| [Projects](src/data/projects.ts) | Featured work, Renshu media, project details and paper metadata |
+| [Experience](src/data/experience.ts) | Employment, volunteering, education, recognition, skills and competitions |
+| [Personal](src/data/personal.ts) | Ordered Letterboxd favorites, games and Q&A. Update the four films here when they change. |
+| [Media guide](public/images/README.md) | Image and video placements |
+| [Metadata](src/lib/metadata.ts) | Site origin, share image and public routes |
 
-- `src/data/site.ts` — Identity, hero headline, bio, quick stats, disciplines, navigation items, social links, portrait slot, and optional `resumeUrl`.
-- `src/data/projects.ts` — Projects and research entries, tags, featured flags, cover/gallery image slots, and external links.
-- `src/data/experience.ts` — Career timeline, education showcase, recognitions/credentials, and technical stack matrix.
+Home and Projects use the same [GitHub merge](src/lib/github-projects.ts), with hourly revalidation. GitHub access works anonymously. An optional server-side `GITHUB_TOKEN` can be supplied in the local environment to raise the rate limit. Keep credentials out of source control. Review new public repositories and the exclusions before a release.
 
-Look for `// TODO:` comments across those files to swap in your real details.
+The bonfire introduction plays on a fresh Home visit once per tab. Use **Rekindle intro** in the footer to replay it. Reduced motion, deep links, reloads and unavailable session storage bypass the automatic introduction.
 
-## Adding Images
+The archive supports category, topic, page and item links. Try [Rust](http://localhost:3000/projects?topic=Rust) or [a paper](http://localhost:3000/projects?item=aquascout). The drawer loads PDF.js on demand. Keep the worker in `public/pdf.worker.min.mjs` aligned with the installed PDF.js version.
 
-Drop photos and screenshots into `public/images/` (`profile/`, `projects/`, `experience/`, `education/`) and update the matching `src` field from `null` to `"/images/..."` in `src/data/`. See [public/images/README.md](public/images/README.md) for recommended filenames and aspect ratios.
+## Contact and release
 
-To enable a downloadable resume link, add `public/resume.pdf` and set `resumeUrl: "/resume.pdf"` in `src/data/site.ts`.
+The contact form creates a local draft. Visitors review it and use their own email app to send it. The separate [validation endpoint](src/app/api/contact/route.ts) accepts small JSON drafts and has no delivery or storage service.
 
-## Contact Form Delivery
-
-The contact endpoint at `src/app/api/contact/route.ts` validates incoming messages and runs in stub mode out of the box (returning a clear confirmation with a pre-filled `mailto:` fallback). To enable live delivery on Vercel, uncomment the Resend or Formspree block in `src/app/api/contact/route.ts` and configure `RESEND_API_KEY` or `FORMSPREE_ENDPOINT` in your environment variables.
-
-## Deploying to Vercel
-
-1. Push this repository to GitHub (or GitLab / Bitbucket).
-2. Import the project in [Vercel](https://vercel.com/new) — `vercel.json` is preconfigured for Next.js.
-3. Add any optional environment variables (`RESEND_API_KEY` or `FORMSPREE_ENDPOINT`).
-4. Deploy.
+Only publish material cleared for public use. A file under `public/` is accessible even when it has no visible link or carries a noindex header. Keep the résumé disabled until a redacted copy is available.

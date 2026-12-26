@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 
 import { ContactView } from "@/components/contact/ContactView";
 import { RuneDivider } from "@/components/souls/RuneDivider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Get in touch for research collaborations, engineering opportunities, or direct correspondence.",
-};
+export const metadata = pageMetadata(
+  "/contact",
+  "Contact",
+  "Contact Jonrelle Gabrinao about freelance work, engineering projects or research.",
+);
 
 export default function ContactPage() {
   return (
@@ -19,7 +19,7 @@ export default function ContactPage() {
           eyebrow="I / CORRESPONDENCE"
           title="Leave a"
           accent="sign."
-          subtitle="For research collaborations, engineering opportunities, or direct correspondence."
+          subtitle="Have a project in mind? Tell me what you’re working on and how I can help."
         />
       </header>
 

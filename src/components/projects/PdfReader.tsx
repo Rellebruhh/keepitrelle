@@ -12,7 +12,10 @@ import {
   Plus,
   RotateCcw,
 } from "lucide-react";
-import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist/types/src/display/api";
+import type {
+  PDFDocumentProxy,
+  RenderTask,
+} from "pdfjs-dist/types/src/display/api";
 import { cn } from "@/lib/utils";
 
 interface PdfReaderProps {
@@ -34,6 +37,7 @@ interface PdfPageCanvasProps {
   zoom: number;
   scrollRoot: HTMLElement | null;
   onBecomeVisible: (pageNumber: number) => void;
+  onRenderError: () => void;
 }
 
 function PdfPageCanvas({
@@ -43,6 +47,7 @@ function PdfPageCanvas({
   zoom,
   scrollRoot,
   onBecomeVisible,
+  onRenderError,
 }: PdfPageCanvasProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -106,7 +111,10 @@ function PdfPageCanvas({
         const canvas = canvasRef.current;
         if (!canvas || cancelled) return;
         const context = canvas.getContext("2d");
-        if (!context) return;
+        if (!context) {
+          onRenderError();
+          return;
+        }
 
         canvas.width = Math.floor(viewport.width);
         canvas.height = Math.floor(viewport.height);
@@ -124,7 +132,7 @@ function PdfPageCanvas({
           setRenderedKey(renderKey);
         }
       } catch {
-        // Ignore cancelled renders during rapid zoom/scroll changes.
+        if (!cancelled) onRenderError();
       }
     };
 
@@ -140,7 +148,15 @@ function PdfPageCanvas({
         }
       }
     };
-  }, [containerWidth, pageNumber, pdfDoc, renderKey, shouldRender, targetWidth]);
+  }, [
+    containerWidth,
+    pageNumber,
+    onRenderError,
+    pdfDoc,
+    renderKey,
+    shouldRender,
+    targetWidth,
+  ]);
 
   const isCurrentRendered = renderedKey === renderKey;
 
@@ -158,6 +174,8 @@ function PdfPageCanvas({
         }}
       >
         <canvas
+          aria-label={"Page " + pageNumber}
+          role="img"
           ref={canvasRef}
           className={cn(
             "block w-full transition-opacity duration-200",
@@ -176,7 +194,7 @@ function PdfPageCanvas({
         )}
       </div>
 
-      <span className="font-mono text-[10px] tabular-nums tracking-[0.14em] text-muted-text/80">
+      <span className="font-mono text-xs tabular-nums tracking-[0.14em] text-muted-text">
         {String(pageNumber).padStart(2, "0")}
       </span>
     </div>
@@ -238,6 +256,7 @@ export function PdfReader({
     const load = async () => {
       try {
         const pdfjs = await import("pdfjs-dist");
+        if (!active) return;
         pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 
         const loadingTask = pdfjs.getDocument({ url });
@@ -283,6 +302,8 @@ export function PdfReader({
     setScrollProgress(Math.max(0, Math.min(1, el.scrollTop / maxScroll)));
   }, []);
 
+  const handleRenderError = useCallback(() => setErrorUrl(url), [url]);
+
   const handleBecomeVisible = useCallback((pageNumber: number) => {
     setCurrentPage(pageNumber);
   }, []);
@@ -298,7 +319,10 @@ export function PdfReader({
       if (container && targetEl) {
         container.scrollTo({
           top: Math.max(0, targetEl.offsetTop - 20),
-          behavior: "smooth",
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "instant"
+            : "smooth",
         });
       }
     },
@@ -336,11 +360,11 @@ export function PdfReader({
                 disabled={currentPage <= 1}
                 onClick={() => jumpToPage(currentPage - 1)}
                 aria-label="Previous page"
-                className="inline-flex h-7 w-7 items-center justify-center text-ash-text transition-colors hover:text-bone disabled:cursor-not-allowed disabled:opacity-35"
+                className="inline-flex h-10 w-10 items-center justify-center text-ash-text transition-colors hover:text-bone disabled:cursor-not-allowed disabled:opacity-35"
               >
                 <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
-              <span className="border-x border-hairline px-2 font-mono text-[10.5px] tabular-nums text-bone/90">
+              <span className="border-x border-hairline px-2 font-mono text-xs tabular-nums text-bone/90">
                 {currentPage}
                 <span className="text-muted-text"> / {numPages}</span>
               </span>
@@ -349,7 +373,7 @@ export function PdfReader({
                 disabled={currentPage >= numPages}
                 onClick={() => jumpToPage(currentPage + 1)}
                 aria-label="Next page"
-                className="inline-flex h-7 w-7 items-center justify-center text-ash-text transition-colors hover:text-bone disabled:cursor-not-allowed disabled:opacity-35"
+                className="inline-flex h-10 w-10 items-center justify-center text-ash-text transition-colors hover:text-bone disabled:cursor-not-allowed disabled:opacity-35"
               >
                 <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -358,15 +382,15 @@ export function PdfReader({
         </div>
 
         {/* Right: Zoom controls + Open/Download actions */}
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {!error && (
-            <div className="hidden items-center rounded-md border border-hairline bg-ash/90 sm:inline-flex">
+            <div className="inline-flex items-center rounded-md border border-hairline bg-ash/90">
               <button
                 type="button"
                 disabled={!canZoomOut}
                 onClick={() => setZoomIndex((idx) => Math.max(0, idx - 1))}
                 aria-label="Zoom out"
-                className="inline-flex h-7 w-7 items-center justify-center text-ash-text transition-colors hover:text-bone disabled:cursor-not-allowed disabled:opacity-35"
+                className="inline-flex h-10 w-10 items-center justify-center text-ash-text transition-colors hover:text-bone disabled:cursor-not-allowed disabled:opacity-35"
               >
                 <Minus className="h-3 w-3" aria-hidden="true" />
               </button>
@@ -374,7 +398,7 @@ export function PdfReader({
                 type="button"
                 onClick={() => setZoomIndex(2)}
                 title="Reset zoom to fit width"
-                className="border-x border-hairline px-2 font-mono text-[10.5px] tabular-nums text-ash-text transition-colors hover:text-bone"
+                className="h-10 border-x border-hairline px-2 font-mono text-xs tabular-nums text-ash-text transition-colors hover:text-bone"
               >
                 {Math.round(zoom * 100)}%
               </button>
@@ -382,10 +406,12 @@ export function PdfReader({
                 type="button"
                 disabled={!canZoomIn}
                 onClick={() =>
-                  setZoomIndex((idx) => Math.min(ZOOM_STEPS.length - 1, idx + 1))
+                  setZoomIndex((idx) =>
+                    Math.min(ZOOM_STEPS.length - 1, idx + 1),
+                  )
                 }
                 aria-label="Zoom in"
-                className="inline-flex h-7 w-7 items-center justify-center text-ash-text transition-colors hover:text-bone disabled:cursor-not-allowed disabled:opacity-35"
+                className="inline-flex h-10 w-10 items-center justify-center text-ash-text transition-colors hover:text-bone disabled:cursor-not-allowed disabled:opacity-35"
               >
                 <Plus className="h-3 w-3" aria-hidden="true" />
               </button>
@@ -403,7 +429,7 @@ export function PdfReader({
             download={fileName}
             title="Download PDF"
             aria-label={`Download ${title} PDF`}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-hairline bg-ash/90 text-ash-text transition-colors hover:border-hairline-ember hover:text-ember-glow"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-hairline bg-ash/90 text-ash-text transition-colors hover:border-hairline-ember hover:text-ember-glow"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
@@ -414,7 +440,7 @@ export function PdfReader({
             rel="noopener noreferrer"
             title="Open full PDF in new tab"
             aria-label={`Open ${title} PDF in new tab`}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-hairline bg-ash/90 text-ash-text transition-colors hover:border-hairline-ember hover:text-ember-glow"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-hairline bg-ash/90 text-ash-text transition-colors hover:border-hairline-ember hover:text-ember-glow"
           >
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
@@ -434,6 +460,9 @@ export function PdfReader({
 
       {/* Scrollable obsidian reading well (explicit height so it never expands to fit all pages) */}
       <div
+        aria-label={"Read " + title}
+        role="region"
+        tabIndex={0}
         ref={setScrollNode}
         onScroll={handleScroll}
         className={cn(
@@ -449,7 +478,7 @@ export function PdfReader({
               aria-hidden="true"
             />
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ash-text">
-              Rendering manuscript…
+              Opening paper…
             </p>
           </div>
         )}
@@ -457,8 +486,7 @@ export function PdfReader({
         {error && !loading && (
           <div className="flex h-full min-h-[320px] flex-col items-center justify-center gap-4 text-center">
             <p className="max-w-sm text-sm text-ash-text">
-              Inline canvas preview could not initialize for this document. Open
-              or download the PDF directly below.
+              This paper couldn’t load here. Try opening the PDF in a new tab.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               <a
@@ -493,6 +521,7 @@ export function PdfReader({
                 zoom={zoom}
                 scrollRoot={scrollRoot}
                 onBecomeVisible={handleBecomeVisible}
+                onRenderError={handleRenderError}
               />
             ))}
           </div>

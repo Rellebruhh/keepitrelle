@@ -68,7 +68,11 @@ function SocialGlyph({ platform }: { platform: SocialLink["platform"] }) {
           strokeLinejoin="round"
         >
           <rect width="20" height="14" x="2" y="5" rx="4" />
-          <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
+          <polygon
+            points="10 9 15 12 10 15 10 9"
+            fill="currentColor"
+            stroke="none"
+          />
         </svg>
       );
     case "instagram":
@@ -85,7 +89,13 @@ function SocialGlyph({ platform }: { platform: SocialLink["platform"] }) {
         >
           <rect width="20" height="20" x="2" y="2" rx="5" />
           <circle cx="12" cy="12" r="4" />
-          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+          <circle
+            cx="17.5"
+            cy="6.5"
+            r="0.8"
+            fill="currentColor"
+            stroke="none"
+          />
         </svg>
       );
     case "scholar":
@@ -163,6 +173,14 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/#about"
+                  className="text-sm text-ash-text hover:text-bone"
+                >
+                  Get to know me
+                </Link>
+              </li>
             </ul>
           </div>
 

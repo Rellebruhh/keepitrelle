@@ -1,12 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import {
   ArrowRight,
-  Check,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Code2,
@@ -42,8 +40,6 @@ interface TagOption {
 
 interface ProjectsArchiveProps {
   items?: ProjectItem[];
-  liveSynced?: boolean;
-  syncedNewCount?: number;
 }
 
 const MAX_VISIBLE_TAGS = 3;
@@ -51,44 +47,13 @@ const ITEMS_PER_PAGE = 6;
 
 export function ProjectsArchive({
   items = defaultProjects,
-  liveSynced = false,
-  syncedNewCount = 0,
 }: ProjectsArchiveProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [selectedTag, setSelectedTag] = useState<string>("all");
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const selectedTag = searchParams.get("topic") || "all";
   const gridSectionRef = useRef<HTMLElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-
-  useEffect(() => {
-    if (!dropdownOpen) return;
-
-    const handlePointerDown = (event: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        setDropdownOpen(false);
-      }
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setDropdownOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [dropdownOpen]);
 
   const rawCategory = searchParams.get("category");
   const activeCategory: CategoryFilter =
@@ -108,6 +73,7 @@ export function ProjectsArchive({
   const updateQueryParams = useCallback(
     (updates: {
       category?: CategoryFilter;
+      topic?: string;
       item?: string | null;
       page?: number;
     }) => {
@@ -119,6 +85,11 @@ export function ProjectsArchive({
         } else {
           nextParams.set("category", updates.category);
         }
+      }
+
+      if (updates.topic !== undefined) {
+        if (updates.topic === "all") nextParams.delete("topic");
+        else nextParams.set("topic", updates.topic);
       }
 
       if (updates.page !== undefined) {
@@ -140,10 +111,19 @@ export function ProjectsArchive({
       const query = nextParams.toString();
       const nextUrl = query ? `${pathname}?${query}` : pathname;
       const currentQuery = searchParams.toString();
-      const currentUrl = currentQuery ? `${pathname}?${currentQuery}` : pathname;
+      const currentUrl = currentQuery
+        ? `${pathname}?${currentQuery}`
+        : pathname;
 
       if (nextUrl !== currentUrl) {
-        window.history.replaceState(null, "", nextUrl);
+        if (updates.item === null)
+          window.history.replaceState(null, "", nextUrl);
+        else
+          window.history.pushState(
+            { archiveItem: !!updates.item },
+            "",
+            nextUrl,
+          );
       }
     },
     [pathname, searchParams],
@@ -213,7 +193,7 @@ export function ProjectsArchive({
   const allGridItems = useMemo(() => {
     const spotlightId =
       activeCategory === "all" || activeCategory === "project"
-        ? spotlightItem?.id ?? null
+        ? (spotlightItem?.id ?? null)
         : null;
     const pdfIds = new Set(pdfPapers.map((paper) => paper.id));
     return filteredProjects.filter(
@@ -221,7 +201,10 @@ export function ProjectsArchive({
     );
   }, [activeCategory, filteredProjects, pdfPapers, spotlightItem]);
 
-  const totalPages = Math.max(1, Math.ceil(allGridItems.length / ITEMS_PER_PAGE));
+  const totalPages = Math.max(
+    1,
+    Math.ceil(allGridItems.length / ITEMS_PER_PAGE),
+  );
   const currentPage = Math.min(requestedPage, totalPages);
 
   const pageStartIndex = (currentPage - 1) * ITEMS_PER_PAGE;
@@ -241,18 +224,7 @@ export function ProjectsArchive({
 
   const handleCategoryChange = useCallback(
     (nextCategory: CategoryFilter) => {
-      setSelectedTag("all");
-      setDropdownOpen(false);
-      updateQueryParams({ category: nextCategory, page: 1 });
-    },
-    [updateQueryParams],
-  );
-
-  const handleSelectTag = useCallback(
-    (nextTag: string) => {
-      setSelectedTag(nextTag);
-      setDropdownOpen(false);
-      updateQueryParams({ page: 1 });
+      updateQueryParams({ category: nextCategory, topic: "all", page: 1 });
     },
     [updateQueryParams],
   );
@@ -261,12 +233,9 @@ export function ProjectsArchive({
     (nextPage: number) => {
       const clamped = Math.max(1, Math.min(nextPage, totalPages));
       updateQueryParams({ page: clamped });
-      if (gridSectionRef.current) {
-        gridSectionRef.current.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }
+      requestAnimationFrame(() => {
+        gridSectionRef.current?.scrollIntoView({ block: "start" });
+      });
     },
     [totalPages, updateQueryParams],
   );
@@ -294,9 +263,7 @@ export function ProjectsArchive({
   );
 
   const handleResetFilters = useCallback(() => {
-    setSelectedTag("all");
-    setDropdownOpen(false);
-    updateQueryParams({ category: "all", page: 1 });
+    updateQueryParams({ category: "all", topic: "all", page: 1 });
   }, [updateQueryParams]);
 
   const handleOpenItem = useCallback(
@@ -308,19 +275,51 @@ export function ProjectsArchive({
   );
 
   const handleCloseDrawer = useCallback(() => {
-    updateQueryParams({ item: null });
+    if (window.history.state?.archiveItem) window.history.back();
+    else updateQueryParams({ item: null });
   }, [updateQueryParams]);
 
   const hasActiveFilters =
     activeCategory !== "all" || effectiveSelectedTag !== "all";
 
-  const activeTagCount =
-    effectiveSelectedTag === "all"
-      ? categoryScopedItems.length
-      : tagOptions.find((opt) => opt.tag === effectiveSelectedTag)?.count ?? 0;
+  // These targets are inside a Suspense boundary and may miss the browser's initial scroll.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id === "archive" || id.startsWith("paper-")) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    }
+  }, []);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+    if (selectedTag !== effectiveSelectedTag) params.delete("topic");
+    if (activeCategory === "all") params.delete("category");
+    if (!selectedItem) params.delete("item");
+    if (currentPage === 1) params.delete("page");
+    else params.set("page", String(currentPage));
+    if (url.href !== window.location.href) {
+      window.history.replaceState(
+        { archiveItem: !!window.history.state?.archiveItem },
+        "",
+        url,
+      );
+    }
+  }, [
+    selectedTag,
+    effectiveSelectedTag,
+    activeCategory,
+    selectedItem,
+    currentPage,
+  ]);
 
   return (
-    <section aria-label="Projects and research archive" className="space-y-8">
+    <section
+      id="archive"
+      tabIndex={-1}
+      aria-label="Projects and research archive"
+      className="space-y-8"
+    >
       {/* Category tabs + Topic dropdown */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div
@@ -345,10 +344,8 @@ export function ProjectsArchive({
                 onClick={() => handleCategoryChange(tab.id)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
                 className={cn(
-                  "relative flex flex-1 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/70 sm:flex-initial",
-                  isActive
-                    ? "text-bone"
-                    : "text-ash-text hover:text-bone/90",
+                  "relative flex flex-1 items-center justify-center min-h-10 gap-1 rounded-md px-1 py-2 text-xs font-medium min-[380px]:gap-2 min-[380px]:text-sm sm:px-4 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/70 sm:flex-initial",
+                  isActive ? "text-bone" : "text-ash-text hover:text-bone/90",
                 )}
               >
                 {isActive && (
@@ -373,132 +370,29 @@ export function ProjectsArchive({
           })}
         </div>
 
-        {/* Right controls: compact topic dropdown + live status + reset */}
+        {/* Right controls: compact topic dropdown + reset */}
         <div className="flex flex-wrap items-center justify-between gap-3 lg:justify-end">
-          <div ref={dropdownRef} className="relative w-full sm:w-auto">
-            <button
-              type="button"
-              aria-haspopup="listbox"
-              aria-expanded={dropdownOpen}
+          <label className="flex min-h-11 min-w-0 items-center gap-2 rounded-md border border-hairline bg-ash px-3 text-sm text-bone">
+            <Filter
+              aria-hidden="true"
+              className="size-4 shrink-0 text-rune-gold"
+            />
+            <select
               aria-label="Filter by topic"
-              onClick={() => setDropdownOpen((prev) => !prev)}
-              className={cn(
-                "flex w-full min-w-[14rem] items-center justify-between gap-3 rounded-lg border px-3.5 py-2 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/70 sm:w-auto",
-                effectiveSelectedTag !== "all" || dropdownOpen
-                  ? "border-hairline-ember bg-slate-surface text-bone"
-                  : "border-hairline bg-ash text-ash-text hover:border-hairline-ember hover:text-bone",
-              )}
+              className="min-w-0 flex-1 bg-ash py-2.5 pr-2 sm:max-w-60"
+              value={effectiveSelectedTag}
+              onChange={(event) =>
+                updateQueryParams({ topic: event.target.value, page: 1 })
+              }
             >
-              <span className="flex min-w-0 items-center gap-2">
-                <Filter
-                  className={cn(
-                    "h-3.5 w-3.5 shrink-0",
-                    effectiveSelectedTag !== "all"
-                      ? "text-ember-glow"
-                      : "text-muted-text",
-                  )}
-                  aria-hidden="true"
-                />
-                <span className="truncate font-medium">
-                  {effectiveSelectedTag === "all"
-                    ? "All topics"
-                    : effectiveSelectedTag}
-                </span>
-                <span className="shrink-0 rounded bg-obsidian/70 px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-muted-text">
-                  {activeTagCount}
-                </span>
-              </span>
-              <ChevronDown
-                className={cn(
-                  "h-4 w-4 shrink-0 text-muted-text transition-transform duration-200",
-                  dropdownOpen && "rotate-180 text-ember-glow",
-                )}
-                aria-hidden="true"
-              />
-            </button>
-
-            <AnimatePresence>
-              {dropdownOpen && (
-                <motion.ul
-                  role="listbox"
-                  aria-label="Topics with entry counts"
-                  initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                  transition={{ duration: 0.16, ease: [0.2, 0.8, 0.2, 1] }}
-                  className="absolute left-0 right-0 z-30 mt-2 max-h-72 overflow-y-auto rounded-xl border border-hairline bg-obsidian/98 p-1.5 shadow-2xl shadow-black/75 backdrop-blur-md sm:left-auto sm:min-w-[16rem]"
-                >
-                  <li role="option" aria-selected={effectiveSelectedTag === "all"}>
-                    <button
-                      type="button"
-                      onClick={() => handleSelectTag("all")}
-                      className={cn(
-                        "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors",
-                        effectiveSelectedTag === "all"
-                          ? "bg-slate-surface text-bone"
-                          : "text-ash-text hover:bg-ash hover:text-bone",
-                      )}
-                    >
-                      <span className="flex items-center gap-2">
-                        <Check
-                          className={cn(
-                            "h-3.5 w-3.5 shrink-0",
-                            effectiveSelectedTag === "all"
-                              ? "text-ember-glow opacity-100"
-                              : "opacity-0",
-                          )}
-                          aria-hidden="true"
-                        />
-                        <span>All topics</span>
-                      </span>
-                      <span className="font-mono text-[11px] tabular-nums text-muted-text">
-                        {categoryScopedItems.length}
-                      </span>
-                    </button>
-                  </li>
-
-                  <li
-                    aria-hidden="true"
-                    className="my-1 border-t border-hairline"
-                  />
-
-                  {tagOptions.map(({ tag, count }) => {
-                    const isSelected = effectiveSelectedTag === tag;
-                    return (
-                      <li key={tag} role="option" aria-selected={isSelected}>
-                        <button
-                          type="button"
-                          onClick={() => handleSelectTag(tag)}
-                          className={cn(
-                            "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors",
-                            isSelected
-                              ? "bg-slate-surface text-bone"
-                              : "text-ash-text hover:bg-ash hover:text-bone",
-                          )}
-                        >
-                          <span className="flex min-w-0 items-center gap-2">
-                            <Check
-                              className={cn(
-                                "h-3.5 w-3.5 shrink-0",
-                                isSelected
-                                  ? "text-ember-glow opacity-100"
-                                  : "opacity-0",
-                              )}
-                              aria-hidden="true"
-                            />
-                            <span className="truncate">{tag}</span>
-                          </span>
-                          <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-text">
-                            {count}
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </motion.ul>
-              )}
-            </AnimatePresence>
-          </div>
+              <option value="all">All topics</option>
+              {tagOptions.map(({ tag, count }) => (
+                <option value={tag} key={tag}>
+                  {tag} ({count})
+                </option>
+              ))}
+            </select>
+          </label>
 
           {hasActiveFilters && (
             <button
@@ -513,37 +407,24 @@ export function ProjectsArchive({
         </div>
       </div>
 
-      {/* Subtle summary & GitHub live-sync status line */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4 font-mono text-[11px] text-muted-text">
-        <p aria-live="polite" className="tabular-nums tracking-[0.04em]">
-          Showing{" "}
-          <span className="text-bone">{filteredProjects.length}</span> of{" "}
-          <span className="text-ash-text">{items.length}</span>{" "}
-          {items.length === 1 ? "entry" : "entries"}
-          {effectiveSelectedTag !== "all" && (
-            <>
-              {" "}
-              in <span className="text-ember-glow">{effectiveSelectedTag}</span>
-            </>
-          )}
-        </p>
-
-        {liveSynced && (
-          <span className="inline-flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-ember shadow-[0_0_8px_rgba(232,141,90,0.85)]"
-            />
-            <span>
-              GitHub live sync
-              {syncedNewCount > 0 ? ` · +${syncedNewCount} new` : ""}
-            </span>
-          </span>
+      <p
+        aria-live="polite"
+        className="border-b border-hairline pb-4 font-mono text-xs tabular-nums text-muted-text"
+      >
+        {filteredProjects.length}{" "}
+        {filteredProjects.length === 1 ? "entry" : "entries"}
+        {effectiveSelectedTag !== "all" && (
+          <>
+            {" "}
+            tagged{" "}
+            <span className="text-ember-glow">{effectiveSelectedTag}</span>
+          </>
         )}
-      </div>
+      </p>
 
       {/* Main panel: spotlight, PDF readers, paginated grid, or empty state */}
       <div
+        key={activeCategory + effectiveSelectedTag}
         id="projects-archive-panel"
         role="tabpanel"
         aria-labelledby={`archive-tab-${activeCategory}`}
@@ -582,18 +463,23 @@ export function ProjectsArchive({
           <>
             {/* Center Spotlight — Renshu (Page 1 only) */}
             {showSpotlight && spotlightItem && (
-              <RenshuSpotlight item={spotlightItem} />
+              <RenshuSpotlight item={spotlightItem} paused={!!selectedItem} />
             )}
 
-            {/* Split Research Papers with Native Scrollable PDF Viewer (Page 1 only) */}
-            {showPdfPapers && <ResearchPapersShowcase papers={pdfPapers} />}
+            {/* Paper summaries open the shared drawer (Page 1 only) */}
+            {showPdfPapers && (
+              <ResearchPapersShowcase
+                papers={pdfPapers}
+                onOpen={handleOpenItem}
+              />
+            )}
 
             {/* Paginated Open-Source Projects & Ongoing Research Grid (6 per page) */}
             {allGridItems.length > 0 && (
               <section
                 ref={gridSectionRef}
                 aria-labelledby="archive-grid-heading"
-                className="scroll-mt-24 space-y-6"
+                className="scroll-mt-4 space-y-6"
               >
                 <div className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
                   <div>
@@ -648,7 +534,7 @@ export function ProjectsArchive({
                         <button
                           type="button"
                           data-project-slug={item.slug}
-                          aria-label={`Inspect details for ${item.title}`}
+                          aria-label={`View details for ${item.title}`}
                           onClick={(event) =>
                             handleOpenItem(item.slug, event.currentTarget)
                           }
@@ -656,24 +542,26 @@ export function ProjectsArchive({
                         />
 
                         {/* Cover preview */}
-                        <div className="pointer-events-none relative overflow-hidden border-b border-hairline">
-                          <PortfolioImage
-                            src={item.coverImage.src}
-                            alt={item.coverImage.alt}
-                            placeholderHint={item.coverImage.placeholderHint}
-                            aspect="16/10"
-                            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                            label={
-                              isResearch
-                                ? "Research Figure"
-                                : item.source === "github"
-                                  ? "GitHub Repo"
-                                  : "Project Preview"
-                            }
-                            className="rounded-none border-0"
-                            imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                          />
-                        </div>
+                        {(item.coverImage.src || item.links.github) && (
+                          <div className="pointer-events-none relative overflow-hidden border-b border-hairline">
+                            <PortfolioImage
+                              repository={Boolean(item.links.github)}
+                              src={item.coverImage.src}
+                              alt={item.coverImage.alt}
+                              aspect="16/10"
+                              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                              label={
+                                isResearch
+                                  ? "Research Figure"
+                                  : item.source === "github"
+                                    ? "GitHub Repo"
+                                    : "Project Preview"
+                              }
+                              className="rounded-none border-0"
+                              imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                            />
+                          </div>
+                        )}
 
                         {/* Card body */}
                         <div className="pointer-events-none flex flex-1 flex-col p-6">
@@ -742,8 +630,8 @@ export function ProjectsArchive({
                           {/* Footer actions */}
                           <div className="mt-auto pt-5">
                             <div className="flex items-center justify-between gap-3 border-t border-hairline pt-4">
-                              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-bone/90 transition-colors group-hover:text-ember-glow">
-                                <span>Inspect details</span>
+                              <span className="inline-flex min-h-10 items-center gap-1.5 text-xs font-medium text-bone/90 transition-colors group-hover:text-ember-glow">
+                                <span>View details</span>
                                 <ArrowRight
                                   className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
                                   aria-hidden="true"
@@ -764,7 +652,7 @@ export function ProjectsArchive({
                                       onClick={(event) =>
                                         event.stopPropagation()
                                       }
-                                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-transparent text-muted-text transition-colors hover:border-hairline hover:bg-slate-surface hover:text-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/70"
+                                      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-transparent text-muted-text transition-colors hover:border-hairline hover:bg-slate-surface hover:text-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/70"
                                     >
                                       <Code2
                                         className="h-3.5 w-3.5"
@@ -782,7 +670,7 @@ export function ProjectsArchive({
                                       onClick={(event) =>
                                         event.stopPropagation()
                                       }
-                                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-transparent text-muted-text transition-colors hover:border-hairline hover:bg-slate-surface hover:text-ember-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/70"
+                                      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-transparent text-muted-text transition-colors hover:border-hairline hover:bg-slate-surface hover:text-ember-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/70"
                                     >
                                       <ExternalLink
                                         className="h-3.5 w-3.5"
@@ -800,7 +688,7 @@ export function ProjectsArchive({
                                       onClick={(event) =>
                                         event.stopPropagation()
                                       }
-                                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-transparent text-muted-text transition-colors hover:border-hairline hover:bg-slate-surface hover:text-rune-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/70"
+                                      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-transparent text-muted-text transition-colors hover:border-hairline hover:bg-slate-surface hover:text-rune-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/70"
                                     >
                                       <FileText
                                         className="h-3.5 w-3.5"
@@ -836,7 +724,10 @@ export function ProjectsArchive({
                         onClick={() => handlePageChange(currentPage - 1)}
                         className="inline-flex h-9 items-center gap-1 rounded-lg border border-hairline bg-ash px-3 font-mono text-[11px] text-ash-text transition-colors hover:border-hairline-ember hover:text-bone disabled:cursor-not-allowed disabled:opacity-40"
                       >
-                        <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ChevronLeft
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
                         <span>Prev</span>
                       </button>
 
@@ -868,7 +759,10 @@ export function ProjectsArchive({
                         className="inline-flex h-9 items-center gap-1 rounded-lg border border-hairline bg-ash px-3 font-mono text-[11px] text-ash-text transition-colors hover:border-hairline-ember hover:text-bone disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <span>Next</span>
-                        <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ChevronRight
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
                       </button>
                     </div>
                   </nav>
