@@ -288,7 +288,7 @@ export function ProjectDetailDrawer({
                 ) : item.trailer ? (
                   <>
                     <Trailer item={item} />
-                    {item.links.demo && <LaunchRenshu url={item.links.demo} />}
+                    <LaunchRenshu />
                   </>
                 ) : (
                   (item.coverImage.src || item.links.github) && (
