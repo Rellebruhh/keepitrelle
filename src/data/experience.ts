@@ -53,6 +53,20 @@ export interface SeminarItem {
   year: string;
 }
 
+export interface CertificationEntry {
+  id: string;
+  title: string;
+  issuer: string;
+  issued: string;
+  credentialId?: string;
+}
+
+export interface CertificationGroup {
+  id: string;
+  label: string;
+  items: CertificationEntry[];
+}
+
 export interface StackGroup {
   id: string;
   category: string;
@@ -296,23 +310,143 @@ export const recognitions: RecognitionItem[] = [
     description:
       "With High Honors (2024–2025), With Honors (2020–2024), Outstanding Performance in TVL–ICT ('23–'24), and Leadership Award ('23–'24).",
   },
+];
+
+export const certificationGroups: CertificationGroup[] = [
   {
-    id: "rec-cert-ml",
-    title: "Calculus for ML & Data Science · Advanced Learning Algorithms",
-    issuer: "Online Specialization & Kaggle Python",
-    year: "2025–2026",
-    kind: "Certification",
-    description:
-      "Completed Calculus for Machine Learning and Data Science, Advanced Learning Algorithms, and Kaggle Python.",
+    id: "ai-systems-quant",
+    label: "AI Systems & Quantization",
+    items: [
+      {
+        id: "cert-amd-quant",
+        title: "AMD AI Academy: Introduction to Quantization",
+        issuer: "AMD",
+        issued: "Jun 2026",
+        credentialId: "31042",
+      },
+      {
+        id: "cert-jax-llm",
+        title: "Build and Train an LLM with JAX",
+        issuer: "DeepLearning.AI",
+        issued: "Jul 2026",
+        credentialId: "4e550b66-0c87-457a-8a19-eca6c2aaa526",
+      },
+      {
+        id: "cert-claude-code-101",
+        title: "Claude Code 101",
+        issuer: "Anthropic",
+        issued: "Jul 2026",
+        credentialId: "ethjt2cczuo9-1783523607",
+      },
+    ],
   },
   {
-    id: "rec-cert-n8n",
-    title: "n8n101 & n8n103 — Workflow & AI Automation",
-    issuer: "n8n Academy",
-    year: "2026",
-    kind: "Certification",
-    description:
-      "Completed N8N101 (Essentials: Your First Workflows) and n8n103 (In Practice: AI, Testing, and Best Practices).",
+    id: "stanford-ml",
+    label: "Machine Learning — Stanford Online",
+    items: [
+      {
+        id: "cert-ml-spec",
+        title: "Machine Learning Specialization",
+        issuer: "Stanford Online",
+        issued: "Jul 2026",
+        credentialId: "34b359e3-1aef-45bb-b912-13da79208798",
+      },
+      {
+        id: "cert-supervised-ml",
+        title: "Supervised Machine Learning: Regression and Classification",
+        issuer: "Stanford Online",
+        issued: "Jul 2026",
+        credentialId: "9cebe0a5-546f-43fb-9a53-816293365c30",
+      },
+      {
+        id: "cert-advanced-algos",
+        title: "Advanced Learning Algorithms",
+        issuer: "Stanford Online",
+        issued: "Jul 2026",
+        credentialId: "a2987c0a-3102-45d7-8efb-1daef56b0c9b",
+      },
+      {
+        id: "cert-unsupervised-rl",
+        title: "Unsupervised Learning, Recommenders, Reinforcement Learning",
+        issuer: "Stanford Online",
+        issued: "Jul 2026",
+        credentialId: "5d72b040-02c6-42e6-b34c-1a3831707470",
+      },
+    ],
+  },
+  {
+    id: "math-python",
+    label: "Mathematics & Python — DeepLearning.AI / Kaggle",
+    items: [
+      {
+        id: "cert-math-ml-spec",
+        title: "Mathematics for Machine Learning and Data Science",
+        issuer: "DeepLearning.AI",
+        issued: "Jul 2026",
+        credentialId: "7a7dd3e6-d055-416f-ba11-d165e27753d0",
+      },
+      {
+        id: "cert-linear-algebra",
+        title: "Linear Algebra for Machine Learning and Data Science",
+        issuer: "DeepLearning.AI",
+        issued: "Jul 2026",
+        credentialId: "2c7bbedc-fdde-44a6-9abe-93a59547fd09",
+      },
+      {
+        id: "cert-calculus-ml",
+        title: "Calculus for Machine Learning and Data Science",
+        issuer: "DeepLearning.AI",
+        issued: "Jul 2026",
+        credentialId: "c87b4330-a096-4ed9-914a-1390cb12d210",
+      },
+      {
+        id: "cert-prob-stats-ml",
+        title: "Probability & Statistics for Machine Learning & Data Science",
+        issuer: "DeepLearning.AI",
+        issued: "Jul 2026",
+        credentialId: "0c549f6b-7517-4281-80e1-cd1e5c9236c8",
+      },
+      {
+        id: "cert-ai-python",
+        title: "AI Python for Beginners",
+        issuer: "DeepLearning.AI",
+        issued: "Jul 2026",
+        credentialId: "e9195bf4-a35c-4636-abde-5a90fe5b1fea",
+      },
+      {
+        id: "cert-kaggle-python",
+        title: "Kaggle Python",
+        issuer: "Kaggle",
+        issued: "Jul 2026",
+      },
+    ],
+  },
+  {
+    id: "n8n-automation",
+    label: "Workflow Automation — n8n",
+    items: [
+      {
+        id: "cert-n8n-101",
+        title: "N8N101 - Essentials: Your First Workflows",
+        issuer: "n8n",
+        issued: "Jun 2026",
+        credentialId: "20636412",
+      },
+      {
+        id: "cert-n8n-102",
+        title: "n8n102 - Integrations: APIs and Connected Workflows",
+        issuer: "n8n",
+        issued: "Jul 2026",
+        credentialId: "20673646",
+      },
+      {
+        id: "cert-n8n-103",
+        title: "n8n103 — In Practice: AI, Testing, and Best Practices",
+        issuer: "n8n",
+        issued: "Jul 2026",
+        credentialId: "20720229",
+      },
+    ],
   },
 ];
 
@@ -355,6 +489,7 @@ export const stackGroups: StackGroup[] = [
     items: [
       "AI Quantization",
       "PyTorch",
+      "JAX",
       "OpenCV",
       "NumPy",
       "Pandas",
