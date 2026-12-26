@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #0B0E14;
+  --color-ash: #121620;
+  --color-slate-surface: #181E2B;
+  --color-ember: #D97742;
+  --color-ember-glow: #E88D5A;
+  --color-ember-dim: #9F4E24;
+  --color-rune-gold: #C6A46C;
+  --color-bone: #EFEAE2;
+  --color-ash-text: #A6A096;
+  --color-muted-text: #8A8F99;
+  --color-hairline: rgba(239, 234, 226, 0.08);
+  --color-hairline-ember: rgba(217, 119, 66, 0.28);
+
+  --font-serif: var(--font-cormorant-garamond), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-obsidian);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(217, 119, 66, 0.28);
+    color: var(--color-bone);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-obsidian);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(239, 234, 226, 0.14);
+    border-radius: 9999px;
+    border: 2px solid var(--color-obsidian);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(217, 119, 66, 0.45);
+  }
+
+  @supports (scrollbar-color: auto) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(239, 234, 226, 0.16) var(--color-obsidian);
+    }
+  }
+}
+
+@layer components {
+  .kindled-card {
+    background-color: var(--color-ash);
+    border: 1px solid var(--color-hairline);
+    transition:
+      border-color 300ms ease,
+      background-color 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  .kindled-card:hover {
+    border-color: var(--color-hairline-ember);
+    box-shadow: 0 12px 40px -24px rgba(217, 119, 66, 0.22);
+  }
+
+  .fog-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+    opacity: 0.032;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ember-rise {
+    0% {
+      transform: translate3d(0, 0, 0) scale(0.8);
+      opacity: 0;
+    }
+    15% {
+      opacity: var(--mote-opacity, 0.55);
+    }
+    65% {
+      transform: translate3d(var(--mote-drift, 14px), calc(var(--mote-rise, 180px) * -0.65), 0) scale(1);
+      opacity: var(--mote-opacity, 0.45);
+    }
+    100% {
+      transform: translate3d(calc(var(--mote-drift, 14px) * -0.6), calc(var(--mote-rise, 180px) * -1), 0) scale(0.45);
+      opacity: 0;
+    }
+  }
+
+  @keyframes ember-pulse {
+    0%,
+    100% {
+      opacity: 0.65;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+  }
+
+  .ember-mote {
+    animation: ember-rise var(--mote-duration, 9s) ease-in-out var(--mote-delay, 0s) infinite;
+    will-change: transform, opacity;
+  }
+
+  .ember-pulse {
+    animation: ember-pulse 3.6s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ember-mote {
+    opacity: 0;
+    animation: none;
+  }
+
+  .ember-pulse {
+    animation: none;
+  }
+}
