@@ -182,9 +182,10 @@ export function ContactView() {
     submitted: FieldValues;
   } | null>(null);
 
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">(
-    "idle",
-  );
+  const [copyState, setCopyState] = useState<{
+    email: string | null;
+    status: "idle" | "copied" | "error";
+  }>({ email: null, status: "idle" });
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -195,16 +196,16 @@ export function ContactView() {
     };
   }, []);
 
-  const handleCopyEmail = async () => {
+  const handleCopyEmail = async (targetEmail: string) => {
     if (copyTimerRef.current) {
       clearTimeout(copyTimerRef.current);
     }
 
-    const ok = await copyTextWithFallback(siteConfig.email);
-    setCopyState(ok ? "copied" : "error");
+    const ok = await copyTextWithFallback(targetEmail);
+    setCopyState({ email: targetEmail, status: ok ? "copied" : "error" });
 
     copyTimerRef.current = setTimeout(() => {
-      setCopyState("idle");
+      setCopyState({ email: null, status: "idle" });
       copyTimerRef.current = null;
     }, 2200);
   };
@@ -355,64 +356,81 @@ export function ContactView() {
 
           <div className="space-y-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-text">
-              Email
+              Emails
             </p>
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-hairline bg-obsidian/70 px-4 py-3">
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="break-all font-mono text-sm text-bone transition-colors hover:text-ember-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
-              >
-                {siteConfig.email}
-              </a>
+            {[
+              { label: "Primary", address: siteConfig.email },
+              ...(siteConfig.secondaryEmail
+                ? [{ label: "Academic · UP", address: siteConfig.secondaryEmail }]
+                : []),
+            ].map(({ label, address }) => {
+              const isCopied =
+                copyState.status === "copied" && copyState.email === address;
+              return (
+                <div
+                  key={address}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-hairline bg-obsidian/70 px-4 py-3"
+                >
+                  <div className="min-w-0">
+                    <span className="block font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted-text">
+                      {label}
+                    </span>
+                    <a
+                      href={`mailto:${address}`}
+                      className="break-all font-mono text-sm text-bone transition-colors hover:text-ember-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+                    >
+                      {address}
+                    </a>
+                  </div>
 
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className={cn(
-                  "inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian",
-                  copyState === "copied"
-                    ? "border-hairline-ember bg-ember/15 text-ember-glow"
-                    : "border-hairline bg-ash text-ash-text hover:border-hairline-ember hover:text-bone",
-                )}
-                aria-label={
-                  copyState === "copied"
-                    ? "Email address copied"
-                    : `Copy ${siteConfig.email}`
-                }
-              >
-                <AnimatePresence mode="wait" initial={false}>
-                  {copyState === "copied" ? (
-                    <motion.span
-                      key="copied"
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.9 }}
-                      transition={{ duration: 0.16 }}
-                      className="inline-flex items-center gap-1.5"
-                    >
-                      <Check className="h-3.5 w-3.5 text-ember-glow" aria-hidden="true" />
-                      Copied
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="copy"
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.9 }}
-                      transition={{ duration: 0.16 }}
-                      className="inline-flex items-center gap-1.5"
-                    >
-                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                      Copy
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </button>
-            </div>
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyEmail(address)}
+                    className={cn(
+                      "inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian",
+                      isCopied
+                        ? "border-hairline-ember bg-ember/15 text-ember-glow"
+                        : "border-hairline bg-ash text-ash-text hover:border-hairline-ember hover:text-bone",
+                    )}
+                    aria-label={
+                      isCopied ? `${address} copied` : `Copy ${address}`
+                    }
+                  >
+                    <AnimatePresence mode="wait" initial={false}>
+                      {isCopied ? (
+                        <motion.span
+                          key="copied"
+                          initial={{ opacity: 0, scale: 0.9 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.9 }}
+                          transition={{ duration: 0.16 }}
+                          className="inline-flex items-center gap-1.5"
+                        >
+                          <Check className="h-3.5 w-3.5 text-ember-glow" aria-hidden="true" />
+                          Copied
+                        </motion.span>
+                      ) : (
+                        <motion.span
+                          key="copy"
+                          initial={{ opacity: 0, scale: 0.9 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.9 }}
+                          transition={{ duration: 0.16 }}
+                          className="inline-flex items-center gap-1.5"
+                        >
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          Copy
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </button>
+                </div>
+              );
+            })}
             <p className="min-h-[1rem] text-xs text-muted-text" aria-live="polite">
-              {copyState === "copied"
-                ? "Email address copied to your clipboard."
-                : copyState === "error"
+              {copyState.status === "copied"
+                ? `${copyState.email} copied to your clipboard.`
+                : copyState.status === "error"
                   ? "Clipboard access unavailable. Select the email address to copy it manually."
                   : ""}
             </p>

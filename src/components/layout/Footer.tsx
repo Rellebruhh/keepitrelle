@@ -189,13 +189,24 @@ export function Footer() {
                 );
               })}
             </div>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-ash-text transition-colors hover:text-ember-glow focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ember"
-            >
-              <span>{siteConfig.email}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            <div className="flex flex-col items-start gap-1.5">
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-ash-text transition-colors hover:text-ember-glow focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ember"
+              >
+                <span>{siteConfig.email}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              {siteConfig.secondaryEmail && (
+                <a
+                  href={`mailto:${siteConfig.secondaryEmail}`}
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-text transition-colors hover:text-ember-glow focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ember"
+                >
+                  <span>{siteConfig.secondaryEmail}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              )}
+            </div>
           </div>
         </div>
 
