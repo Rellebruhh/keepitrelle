@@ -183,14 +183,14 @@ export function ResearchPapersShowcase({
                 </div>
 
                 {/* Right: Custom obsidian/ember scrollable PDF reader */}
-                <div className="flex flex-col lg:col-span-7">
+                <div className="flex min-w-0 flex-col lg:col-span-7">
                   <PdfReader
                     url={pdf.url}
                     fileName={pdf.fileName}
                     title={paper.title}
                     pageCountHint={pdf.pages}
                     sizeLabel={pdf.sizeLabel}
-                    viewportClassName="h-[480px] sm:h-[540px] lg:h-[600px]"
+                    viewportClassName="h-[480px] max-h-[480px] sm:h-[540px] sm:max-h-[540px] lg:h-[700px] lg:max-h-[700px]"
                   />
                 </div>
               </div>

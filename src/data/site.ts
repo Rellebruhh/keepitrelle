@@ -78,7 +78,7 @@ export const siteConfig: SiteConfig = {
   tagline:
     "Freelancing engineer and developer studying BS Physics at UP Diliman — exploring AI quantization, parallel programming, and statistical mechanics while shipping resilient systems.",
   availability: {
-    label: "Available for freelance, research & collaborations",
+    label: "Open for freelance & collabs",
     active: true,
   },
   location: "Philippines",
