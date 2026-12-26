@@ -654,8 +654,7 @@ export function ExperienceChronicle() {
                 <span className="italic text-ash-text">participation.</span>
               </h2>
               <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-muted-text sm:text-sm">
-                Hackathons, contests, and community events joined along the way
-                — logged quietly for completeness rather than as CV spotlights.
+                Results from research congresses, olympiads, robotics contests and quiz bowls.
               </p>
             </div>
             <p className="font-mono text-[11px] tabular-nums text-muted-text">

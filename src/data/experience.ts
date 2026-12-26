@@ -238,7 +238,7 @@ export const education: EducationItem[] = [
     location: "Taguig City, Philippines",
     honors: "With High Honors · Best in Research Award",
     summary:
-      "I worked on three research projects here. I built a driver alert system, modeled blood flow through a heart defect and helped design a portable cooler for medical supplies.",
+      "Throughout senior high, I competed in physics olympiads, quiz bowls and robotics contests. I presented my own mathematical model of blood flow at the regional science fair and helped build VOX, a portable medical cooler. Our team’s driver alert system, EyeDriveSafe, won the Best STM Research Award at UST SHS TUKLAS 2026.",
     thesisTitle:
       "EyeDriveSafe: Transfer Learning-Based Facial Behavioral Analysis for Driver Drowsiness Detection",
     coursework: [
@@ -281,12 +281,12 @@ export const education: EducationItem[] = [
 export const recognitions: RecognitionItem[] = [
   {
     id: "rec-ust-tuklas-2026",
-    title: "Best STM Research Award — TUKLAS 2026",
+    title: "Best STM Research Award — UST SHS TUKLAS 2026",
     issuer: "University of Santo Tomas — SHS Research Congress",
     year: "2026",
     kind: "Honor",
     description:
-      "Awarded Best Science, Technology, and Mathematics Research for EyeDriveSafe; also recognized with the Best in Research Award at Taguig Science High School.",
+      "Our team won the Science, Technology, and Mathematics research award for EyeDriveSafe. Taguig Science High School also named it Best in Research.",
   },
   {
     id: "rec-eyedrivesafe-doi",
@@ -560,6 +560,15 @@ export const competitions: CompetitionItem[] = [
     outcome: "Top 10 National Finalist",
     note: "Served as ML Lead on SureCure (Nov 2026): an Android screening tool for 20 common Philippine OTC medicines and vitamins using a fine-tuned ResNet-18, conformally calibrated Mahalanobis guard, OCR, and FDA Philippines verification.",
     link: "https://github.com/Rellebruhh/SureCure",
+  },
+  {
+    id: "ust-shs-tuklas-2026",
+    event: "UST SHS TUKLAS 2026",
+    organizer: "University of Santo Tomas Senior High School Research Congress",
+    year: "2026",
+    track: "EyeDriveSafe",
+    outcome: "Best STM Research Award",
+    note: "As lead proponent and machine learning engineer, I helped build a device that detects signs of drowsiness and alerts the driver.",
   },
   {
     id: "iphyc-2025",
