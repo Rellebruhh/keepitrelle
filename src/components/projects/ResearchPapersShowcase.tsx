@@ -6,10 +6,10 @@ import {
   Code2,
   Download,
   ExternalLink,
-  FileText,
 } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 import { cn } from "@/lib/utils";
+import { PdfReader } from "./PdfReader";
 
 const EASE_OUT = [0.2, 0.8, 0.2, 1] as const;
 const VIEWPORT = { once: true, amount: "some" as const };
@@ -51,8 +51,6 @@ export function ResearchPapersShowcase({
         {papers.map((paper, idx) => {
           const pdf = paper.pdf;
           if (!pdf) return null;
-
-          const pdfViewerUrl = `${pdf.url}#toolbar=1&navpanes=0&view=FitH`;
 
           return (
             <motion.article
@@ -184,48 +182,16 @@ export function ResearchPapersShowcase({
                   </div>
                 </div>
 
-                {/* Right: Native scrollable PDF viewer */}
-                <div className="flex flex-col bg-obsidian/70 lg:col-span-7">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline bg-obsidian px-4 py-2.5">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <FileText
-                        className="h-3.5 w-3.5 shrink-0 text-rune-gold"
-                        aria-hidden="true"
-                      />
-                      <span className="truncate font-mono text-[11px] text-bone/90">
-                        {pdf.fileName}
-                      </span>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-3 font-mono text-[10px] tabular-nums text-muted-text">
-                      <span>{pdf.pages} pp</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{pdf.sizeLabel}</span>
-                      <a
-                        href={pdf.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-ash-text transition-colors hover:text-ember-glow"
-                        aria-label={`Open ${paper.title} PDF in new tab`}
-                      >
-                        <span className="hidden sm:inline">Pop out</span>
-                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="relative flex-1 bg-[#1b1f27]">
-                    <iframe
-                      src={pdfViewerUrl}
-                      title={`PDF viewer for ${paper.title}`}
-                      loading="lazy"
-                      className="block h-[480px] w-full border-0 sm:h-[540px] lg:h-full lg:min-h-[580px]"
-                    />
-                  </div>
-
-                  <p className="border-t border-hairline bg-obsidian px-4 py-2 font-mono text-[10px] text-muted-text lg:hidden">
-                    Scroll inside the viewer, or tap &ldquo;Open full PDF&rdquo;
-                    if your mobile browser collapses inline PDFs.
-                  </p>
+                {/* Right: Custom obsidian/ember scrollable PDF reader */}
+                <div className="flex flex-col lg:col-span-7">
+                  <PdfReader
+                    url={pdf.url}
+                    fileName={pdf.fileName}
+                    title={paper.title}
+                    pageCountHint={pdf.pages}
+                    sizeLabel={pdf.sizeLabel}
+                    viewportClassName="h-[480px] sm:h-[540px] lg:h-[600px]"
+                  />
                 </div>
               </div>
             </motion.article>
