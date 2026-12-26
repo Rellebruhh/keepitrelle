@@ -74,17 +74,58 @@
 
 @layer components {
   .kindled-card {
-    background-color: var(--color-ash);
-    border: 1px solid var(--color-hairline);
+    position: relative;
+    background:
+      linear-gradient(var(--color-ash), var(--color-ash)) padding-box,
+      linear-gradient(
+        135deg,
+        rgba(239, 234, 226, 0.11),
+        rgba(239, 234, 226, 0.05) 55%,
+        rgba(217, 119, 66, 0.12)
+      ) border-box;
+    border: 1px solid transparent;
     transition:
-      border-color 300ms ease,
-      background-color 300ms ease,
-      box-shadow 300ms ease;
+      background 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .kindled-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 28%,
+      rgba(232, 141, 90, 0.055) 48%,
+      transparent 68%
+    );
+    background-size: 240% 100%;
+    background-position: 130% 0;
+    opacity: 0;
+    transition:
+      opacity 320ms ease,
+      background-position 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .kindled-card:hover {
-    border-color: var(--color-hairline-ember);
-    box-shadow: 0 12px 40px -24px rgba(217, 119, 66, 0.22);
+    background:
+      linear-gradient(var(--color-ash), var(--color-ash)) padding-box,
+      linear-gradient(
+        135deg,
+        rgba(217, 119, 66, 0.36),
+        rgba(239, 234, 226, 0.1) 52%,
+        rgba(198, 164, 108, 0.24)
+      ) border-box;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 46px -28px rgba(217, 119, 66, 0.26);
+  }
+
+  .kindled-card:hover::after {
+    opacity: 1;
+    background-position: -30% 0;
   }
 
   .fog-grain {
@@ -127,6 +168,16 @@
     }
   }
 
+  @keyframes ember-float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -6px, 0);
+    }
+  }
+
   .ember-mote {
     animation: ember-rise var(--mote-duration, 9s) ease-in-out var(--mote-delay, 0s) infinite;
     will-change: transform, opacity;
@@ -134,6 +185,11 @@
 
   .ember-pulse {
     animation: ember-pulse 3.6s ease-in-out infinite;
+  }
+
+  .ember-float {
+    animation: ember-float 7.5s ease-in-out infinite;
+    will-change: transform;
   }
 }
 
@@ -143,7 +199,16 @@
     animation: none;
   }
 
-  .ember-pulse {
+  .ember-pulse,
+  .ember-float {
     animation: none;
+  }
+
+  .kindled-card:hover {
+    transform: none;
+  }
+
+  .kindled-card::after {
+    display: none;
   }
 }

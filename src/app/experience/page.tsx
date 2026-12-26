@@ -13,6 +13,7 @@ const JUMP_LINKS = [
   { numeral: "02", label: "Education", href: "#education" },
   { numeral: "03", label: "Recognition", href: "#recognition" },
   { numeral: "04", label: "Technical Stack", href: "#stack" },
+  { numeral: "05", label: "Competitions", href: "#competitions" },
 ] as const;
 
 export default function ExperiencePage() {
