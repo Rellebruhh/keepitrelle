@@ -7,6 +7,7 @@ import type { ProjectItem } from "@/data/projects";
 import { RuneDivider } from "@/components/souls/RuneDivider";
 import { PortfolioImage } from "@/components/ui/PortfolioImage";
 import { cn } from "@/lib/utils";
+import { PdfReader } from "./PdfReader";
 
 interface ProjectDetailDrawerProps {
   item: ProjectItem | null;
@@ -252,21 +253,16 @@ export function ProjectDetailDrawer({
                   </p>
                 </div>
 
-                {/* Native PDF viewer (when paper PDF is bundled) or 16:10 cover image */}
+                {/* Custom obsidian PDF reader (when paper PDF is bundled) or 16:10 cover image */}
                 {item.pdf ? (
                   <div className="overflow-hidden rounded-xl border border-hairline bg-obsidian">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline bg-ash px-4 py-2.5">
-                      <span className="truncate font-mono text-[11px] text-bone">
-                        {item.pdf.fileName}
-                      </span>
-                      <span className="font-mono text-[10px] tabular-nums text-muted-text">
-                        {item.pdf.pages} pp · {item.pdf.sizeLabel}
-                      </span>
-                    </div>
-                    <iframe
-                      src={`${item.pdf.url}#toolbar=1&navpanes=0&view=FitH`}
-                      title={`PDF viewer for ${item.title}`}
-                      className="block h-[480px] w-full border-0 bg-[#1b1f27] sm:h-[560px]"
+                    <PdfReader
+                      url={item.pdf.url}
+                      fileName={item.pdf.fileName}
+                      title={item.title}
+                      pageCountHint={item.pdf.pages}
+                      sizeLabel={item.pdf.sizeLabel}
+                      viewportClassName="h-[480px] sm:h-[560px]"
                     />
                   </div>
                 ) : (

@@ -41,6 +41,10 @@ export interface ProjectItem {
   featured: boolean;
   /** Highlights this item in the dedicated center spotlight on /projects. */
   spotlight?: boolean;
+  /** Origin of this entry (curated locally or auto-synced from GitHub). */
+  source?: "curated" | "github";
+  /** Optional GitHub star count populated by live server sync. */
+  stars?: number;
   summary: string;
   description: string[];
   highlights: string[];

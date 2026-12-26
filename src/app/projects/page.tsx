@@ -3,11 +3,14 @@ import { Suspense } from "react";
 import { ProjectsArchive } from "@/components/projects/ProjectsArchive";
 import { RuneDivider } from "@/components/souls/RuneDivider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { getMergedProjects } from "@/lib/github-projects";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Projects & Research",
   description:
-    "Selected engineering builds, open-source systems, and academic research publications.",
+    "Selected engineering builds, live-synced open-source GitHub repositories, and academic research publications.",
 };
 
 function ProjectsArchiveFallback() {
@@ -15,16 +18,7 @@ function ProjectsArchiveFallback() {
     <div aria-busy="true" aria-label="Loading archive" className="space-y-10">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="inline-flex h-11 w-full max-w-sm rounded-lg border border-hairline bg-ash p-1" />
-        <div className="h-4 w-36 rounded bg-ash" />
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-        {Array.from({ length: 6 }).map((_, index) => (
-          <div
-            key={index}
-            className="h-7 w-20 rounded-full border border-hairline bg-ash/70"
-          />
-        ))}
+        <div className="h-10 w-56 rounded-lg border border-hairline bg-ash" />
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -55,7 +49,9 @@ function ProjectsArchiveFallback() {
   );
 }
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const { items, liveSynced, syncedNewCount } = await getMergedProjects();
+
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-16 md:px-10 md:py-24">
       <header className="max-w-3xl">
@@ -63,7 +59,7 @@ export default function ProjectsPage() {
           eyebrow="I / ARCHIVE"
           title="Projects &"
           accent="research."
-          subtitle="A curated archive uniting engineered systems, applied software builds, and scholarly inquiries. Filter by discipline or topic, and open any entry for full notes, highlights, and artifacts."
+          subtitle="A curated archive uniting engineered systems, live-synced open-source repositories from GitHub, and research papers readable directly in the browser. Paginated 6 entries per page."
           as="h1"
         />
       </header>
@@ -71,7 +67,11 @@ export default function ProjectsPage() {
       <RuneDivider glyph="diamond" className="my-10 md:my-12" />
 
       <Suspense fallback={<ProjectsArchiveFallback />}>
-        <ProjectsArchive />
+        <ProjectsArchive
+          items={items}
+          liveSynced={liveSynced}
+          syncedNewCount={syncedNewCount}
+        />
       </Suspense>
     </div>
   );
