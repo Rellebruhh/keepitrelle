@@ -262,7 +262,7 @@ export function ProjectDetailDrawer({
                       title={item.title}
                       pageCountHint={item.pdf.pages}
                       sizeLabel={item.pdf.sizeLabel}
-                      viewportClassName="h-[480px] sm:h-[560px]"
+                      viewportClassName="h-[480px] max-h-[480px] sm:h-[560px] sm:max-h-[560px]"
                     />
                   </div>
                 ) : (

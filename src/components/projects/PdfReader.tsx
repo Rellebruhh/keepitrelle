@@ -219,8 +219,8 @@ export function PdfReader({
     if (!el) return;
 
     const measure = () => {
-      // Account for horizontal padding inside the scroll well
-      const inner = Math.max(240, el.clientWidth - 40);
+      // Account for horizontal padding + thin scrollbar inside the scroll well
+      const inner = Math.max(220, el.clientWidth - 48);
       setContainerWidth(Math.min(inner, 760));
     };
 
@@ -291,10 +291,16 @@ export function PdfReader({
     (targetPage: number) => {
       const clamped = Math.max(1, Math.min(targetPage, numPages || 1));
       setCurrentPage(clamped);
-      const targetEl = scrollRef.current?.querySelector<HTMLElement>(
+      const container = scrollRef.current;
+      const targetEl = container?.querySelector<HTMLElement>(
         `[data-pdf-page="${clamped}"]`,
       );
-      targetEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (container && targetEl) {
+        container.scrollTo({
+          top: Math.max(0, targetEl.offsetTop - 20),
+          behavior: "smooth",
+        });
+      }
     },
     [numPages],
   );
@@ -305,7 +311,7 @@ export function PdfReader({
   return (
     <div
       className={cn(
-        "flex h-full flex-col overflow-hidden bg-[#090C11]",
+        "flex w-full min-h-0 flex-col overflow-hidden bg-[#090C11]",
         className,
       )}
     >
@@ -426,13 +432,14 @@ export function PdfReader({
         </div>
       </div>
 
-      {/* Scrollable obsidian reading well */}
+      {/* Scrollable obsidian reading well (explicit height so it never expands to fit all pages) */}
       <div
         ref={setScrollNode}
         onScroll={handleScroll}
         className={cn(
-          "relative flex-1 overflow-auto overscroll-contain bg-[radial-gradient(ellipse_at_top,rgba(24,30,43,0.45),#090C11_62%)] px-4 py-6 sm:px-5",
-          viewportClassName ?? "h-[480px] sm:h-[540px] lg:h-[600px]",
+          "relative w-full shrink-0 overflow-y-auto overflow-x-auto overscroll-contain bg-[radial-gradient(ellipse_at_top,rgba(24,30,43,0.45),#090C11_62%)] px-4 py-6 sm:px-5",
+          viewportClassName ??
+            "h-[480px] max-h-[480px] sm:h-[540px] sm:max-h-[540px] lg:h-[600px] lg:max-h-[600px]",
         )}
       >
         {loading && (
